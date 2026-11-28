@@ -736,7 +736,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     subtitle: 'המשפחה גדלה והבית צריך לגדול איתה? מתכננים תוספת שנראית כאילו הייתה שם תמיד.',
     tagline: ['עוד חדר,', 'עוד קומה', 'או בית', 'שמתחדש', 'מבפנים'],
     hero: SITE_IMAGES.serviceResidential,
-    cardImage: SITE_IMAGES.serviceResidential,
+    cardImage: SITE_IMAGES.terraceHouse,
     cardDescription: 'תכנון, היתר וליווי לתוספת בנייה ולשיפוץ בית קיים',
     icon: 'building',
     intro: {
