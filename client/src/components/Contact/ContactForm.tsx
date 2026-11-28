@@ -18,13 +18,19 @@ const PREVIEW_NOTICE = 'זו גרסת תצוגה — הטופס לא נשלח.';
 /**
  * The lead form: name, phone, email, message. Sends to the inbox (EmailJS) and
  * the admin's contacts list at once; either one landing counts as sent.
+ *
+ * `compact` drops the message box and lays the fields out in one row from
+ * `md` up — for a page's first screen, where a tall form reads like the end
+ * of the page.
  */
 export function ContactForm({
   submitLabel = 'שליחה',
   className,
+  compact = false,
 }: {
   submitLabel?: string;
   className?: string;
+  compact?: boolean;
 }) {
   const {
     register,
@@ -68,7 +74,11 @@ export function ContactForm({
         : null;
 
   return (
-    <form className={cn('flex flex-col gap-3', className)} onSubmit={handleSubmit(onSubmit)} noValidate>
+    <form
+      className={cn(compact ? 'grid gap-3 md:grid-cols-[1fr_1fr_1fr_auto] md:items-start' : 'flex flex-col gap-3', className)}
+      onSubmit={handleSubmit(onSubmit)}
+      noValidate
+    >
       <Input label='שם מלא' required autoComplete='name' {...register('name')} error={errors.name} />
       <Input
         label='טלפון'
@@ -80,9 +90,11 @@ export function ContactForm({
         error={errors.phoneNumber}
       />
       <Input label='אימייל' type='email' autoComplete='email' {...register('email')} error={errors.email} />
-      <Input as='textarea' label='הודעה (אופציונלי)' rows={3} {...register('context')} error={errors.context} />
+      {!compact && (
+        <Input as='textarea' label='הודעה (אופציונלי)' rows={3} {...register('context')} error={errors.context} />
+      )}
 
-      <Button type='submit' arrow fullWidth disabled={status === 'sending'} className='mt-1'>
+      <Button type='submit' arrow fullWidth disabled={status === 'sending'} className={compact ? 'md:h-full md:min-h-12' : 'mt-1'}>
         {status === 'sending' ? 'שולח…' : submitLabel}
       </Button>
 
@@ -91,6 +103,7 @@ export function ContactForm({
         aria-live='polite'
         className={cn(
           'min-h-5 text-center text-small',
+          compact && 'md:col-span-4',
           status === 'failed' ? 'text-danger' : 'text-success',
         )}
       >
