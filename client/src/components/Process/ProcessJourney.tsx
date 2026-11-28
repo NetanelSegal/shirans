@@ -243,21 +243,35 @@ const MONTH_MARKS = PROCESS_STEPS.reduce<number[]>(
 const STEP_INDEXES = MONTH_MARKS.map((_, i) => i);
 const TOTAL_MONTHS = Math.round(MONTH_MARKS[MONTH_MARKS.length - 1]);
 
+const ABOUT_YEARS: Record<number, string> = { 1: 'שנה', 2: 'שנתיים', 3: 'שלוש שנים', 4: 'ארבע שנים' };
+const yearsText = (y: number) => (y === 1 ? 'שנה' : y === 2 ? 'שנתיים' : `${y} שנים`);
+const monthsText = (m: number) => (m === 1 ? 'חודש' : m === 2 ? 'חודשיים' : `${m} חודשים`);
+
+/** "8 חודשים", "שנה", "שנה וחודשיים", "שנתיים ו־5 חודשים". */
+function formatElapsed(total: number): string {
+  if (total <= 0) return 'יוצאים לדרך';
+  const years = Math.floor(total / 12);
+  const months = total % 12;
+  if (years === 0) return monthsText(months);
+  if (months === 0) return yearsText(years);
+  // A digit after the "ו" takes a maqaf: "ו־5", but "וחודשיים".
+  const joiner = months > 2 ? 'ו־' : 'ו';
+  return `${yearsText(years)} ${joiner}${monthsText(months)}`;
+}
+
+/** How long since the first meeting: a badge over the drawing, hard to miss. */
 function MonthCounter({ p }: { p: MotionValue<number> }) {
   const months = useTransform(p, STEP_INDEXES, MONTH_MARKS);
   const [shown, setShown] = useState(0);
   useMotionValueEvent(months, 'change', (v) => setShown(Math.round(v)));
   return (
-    <p className='text-small text-ink-muted'>
-      {shown === 0 ? (
-        'יוצאים לדרך'
-      ) : (
-        <>
-          חודש <strong className='font-semibold tabular-nums text-ink'>{shown}</strong> מתוך כ־
-          <span className='tabular-nums'>{TOTAL_MONTHS}</span>
-        </>
-      )}
-    </p>
+    <div className='flex items-baseline gap-3 self-start rounded-full bg-primary px-5 py-2 text-on-dark shadow-raised'>
+      <span className='text-small text-on-dark/75'>{shown === 0 ? 'מתחילים' : 'עברו'}</span>
+      <span className='text-h3 font-semibold tabular-nums' aria-live='polite'>
+        {formatElapsed(shown)}
+      </span>
+      <span className='hidden text-small text-on-dark/75 sm:inline'>מתוך כ{ABOUT_YEARS[Math.round(TOTAL_MONTHS / 12)] ?? yearsText(Math.round(TOTAL_MONTHS / 12))}</span>
+    </div>
   );
 }
 
@@ -281,11 +295,11 @@ export function ProcessJourney() {
   return (
     <div className='grid gap-x-16 md:grid-cols-2'>
       <div className='sticky top-[var(--nav-height)] z-10 -mx-[var(--gutter)] flex h-[40svh] flex-col self-start bg-surface/95 px-[var(--gutter)] pb-2 pt-1 backdrop-blur-sm md:top-[calc(var(--nav-height)+1rem)] md:mx-0 md:h-[80svh] md:bg-transparent md:p-0 md:backdrop-blur-none'>
+        <MonthCounter p={p} />
         <div className='min-h-0 flex-1'>
           <HouseDrawing p={p} />
         </div>
-        <div className='flex items-center justify-between gap-4 pb-1'>
-          <MonthCounter p={p} />
+        <div className='flex items-center justify-center gap-4 pb-1'>
           <ol className='flex gap-2' aria-hidden>
             {PROCESS_STEPS.map((s, i) => (
               <li
@@ -320,7 +334,7 @@ export function ProcessJourney() {
               <motion.div
                 className='relative flex flex-col gap-3'
                 initial={false}
-                animate={current ? { opacity: 1, x: 0 } : { opacity: 0.35, x: reduceMotion ? 0 : 24 }}
+                animate={{ opacity: current ? 1 : 0.35 }}
                 transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
               >
                 <p className='text-eyebrow font-semibold tracking-wide text-ink-muted'>
