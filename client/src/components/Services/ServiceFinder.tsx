@@ -83,7 +83,7 @@ export function ServiceFinder() {
   return (
     <div className='grid gap-6 lg:grid-cols-[1fr_1.15fr] lg:gap-10'>
       {/* The choices */}
-      <ul className='grid grid-cols-2 gap-3' role='radiogroup' aria-label='מה המצב שלכם?'>
+      <ul className='grid grid-cols-2 gap-2 self-start sm:gap-3' role='radiogroup' aria-label='מה המצב שלכם?'>
         {SITUATIONS.map((s, index) => {
           const selected = s.id === picked;
           return (
@@ -108,7 +108,7 @@ export function ServiceFinder() {
                   }
                 }}
                 className={cn(
-                  'group flex h-full w-full flex-col items-start gap-3 rounded-card border p-4 text-start sm:p-5',
+                  'group flex h-full w-full items-center gap-2.5 rounded-card border px-3 py-2.5 text-start sm:px-4 sm:py-3',
                   'transition-colors duration-200 ease-out motion-reduce:transition-none',
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-dark',
                   selected
@@ -119,11 +119,11 @@ export function ServiceFinder() {
                 <LineIcon
                   name={s.icon}
                   className={cn(
-                    'size-7 transition-transform duration-300 group-hover:-translate-y-0.5',
+                    'size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5',
                     selected ? 'text-primary' : 'text-on-dark',
                   )}
                 />
-                <span className='text-body font-semibold leading-snug'>{s.label}</span>
+                <span className='text-small font-semibold leading-snug'>{s.label}</span>
               </button>
             </motion.li>
           );
