@@ -1,23 +1,35 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, type Transition } from 'motion/react';
+import { useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+} from 'motion/react';
 import { content as PROCESS_STEPS } from '@/data/process-info';
 import { RichText } from '@/components/Process/ProcessTimeline';
 import { cn } from '@/lib/cn';
 
 /*
- * The process as a journey: a house drawn in isometric lines builds itself as
- * the reader scrolls through the five steps. Plot, then building lines, then
- * walls on paper, then the committee's stamp, then the finished house in colour.
- * Plain SVG and transforms only, so it stays light on phones.
+ * The process as a journey. As the reader scrolls, an isometric house is built
+ * in front of them, continuously rather than in jumps: the plot is surveyed,
+ * the building lines are marked, the info file arrives, the floor plan is
+ * drawn on the ground, the walls rise out of it, the committee stamps it, and
+ * it is finished in colour as the sun goes down and the windows light up.
+ * A month counter runs alongside.
+ *
+ * One number drives it all: `p`, from 0 (top of the steps) to 5 (the end).
+ * Plain SVG and motion values, so it stays light on phones.
  */
 
 // ── Isometric geometry ──────────────────────────────────────────────────────
-const U = 22; // one grid unit, in px
+const U = 22;
 const CX = 200;
-const CY = 150;
+const CY = 160;
 const COS = 0.866;
 
-/** A point on the plot (x, y on the ground, z up) to SVG coordinates. */
 function iso(x: number, y: number, z = 0): [number, number] {
   return [CX + (x - y) * U * COS, CY + (x + y) * U * 0.5 - z * U];
 }
@@ -34,167 +46,218 @@ function box(x0: number, x1: number, y0: number, y1: number, z0: number, z1: num
 
 const PLOT = pts([0, 0], [10, 0], [10, 8], [0, 8]);
 const SETBACK = pts([2, 1], [9, 1], [9, 7], [2, 7]);
-const GROUND = box(3, 8, 2, 6, 0, 3);
-const UPPER = box(3, 6.5, 2, 6, 3, 5.6);
+const FOOTPRINTS = [pts([3, 2], [8, 2], [8, 6], [3, 6]), pts([3, 2], [6.5, 2], [6.5, 6], [3, 6])];
+/** Interior walls of the floor plan, drawn on the ground before the walls rise. */
+const PLAN_LINES = [pts([5.5, 2], [5.5, 6]), pts([3, 4.2], [5.5, 4.2]), pts([5.5, 3.6], [8, 3.6])];
+const POOL = pts([4, 6.6], [8.4, 6.6], [8.4, 7.6], [4, 7.6]);
+const PATH = pts([1.2, 6], [3, 6], [3, 6.4], [1.2, 6.4]);
+const PERGOLA_TOP = box(8, 9.4, 2.4, 5, 2.2, 2.35).top;
+const PERGOLA_POSTS = [
+  [9.4, 2.4],
+  [9.4, 5],
+].map(([x, y]) => [iso(x, y, 0), iso(x, y, 2.2)] as const);
 
-/** Windows: on the front (+y) face, as [x0, x1, z0, z1]; on the side (+x) face, as [y0, y1, z0, z1]. */
-const FRONT_WINDOWS: [number, number, number, number][] = [
-  [3.6, 5.6, 0.4, 2.5],
-  [6.2, 7.5, 1.2, 2.5],
-  [3.6, 6, 3.5, 5.1],
+const WINDOWS = [
+  pts([3.6, 6, 0.4], [5.6, 6, 0.4], [5.6, 6, 2.5], [3.6, 6, 2.5]),
+  pts([6.2, 6, 1.2], [7.5, 6, 1.2], [7.5, 6, 2.5], [6.2, 6, 2.5]),
+  pts([3.6, 6, 3.5], [6, 6, 3.5], [6, 6, 5.1], [3.6, 6, 5.1]),
+  pts([8, 2.6, 0.4], [8, 5.4, 0.4], [8, 5.4, 2.5], [8, 2.6, 2.5]),
+  pts([6.5, 2.6, 3.5], [6.5, 4.2, 3.5], [6.5, 4.2, 5.1], [6.5, 2.6, 5.1]),
 ];
-const SIDE_WINDOWS: [number, number, number, number][] = [
-  [2.6, 5.4, 0.4, 2.5],
-  [2.6, 4.2, 3.5, 5.1],
-];
-const frontWindow = ([x0, x1, z0, z1]: number[]) => pts([x0, 6, z0], [x1, 6, z0], [x1, 6, z1], [x0, 6, z1]);
-const upperSideWindow = ([y0, y1, z0, z1]: number[]) =>
-  pts([6.5, y0, z0], [6.5, y1, z0], [6.5, y1, z1], [6.5, y0, z1]);
-const groundSideWindow = ([y0, y1, z0, z1]: number[]) => pts([8, y0, z0], [8, y1, z0], [8, y1, z1], [8, y0, z1]);
-
+const DOOR = pts([5.8, 6, 0], [6.1, 6, 0], [6.1, 6, 3], [5.8, 6, 3]);
 const TREES: [number, number][] = [
   [1, 6.8],
   [9.2, 1.2],
-  [8.8, 7.2],
+  [0.4, 5],
 ];
 
-// ── The drawing ─────────────────────────────────────────────────────────────
-function HouseDrawing({ stage, reduceMotion }: { stage: number; reduceMotion: boolean }) {
-  const t = (delay = 0): Transition =>
-    reduceMotion ? { duration: 0 } : { duration: 0.9, delay, ease: [0.23, 1, 0.32, 1] };
-  const draw = (on: boolean, delay = 0) => ({
-    initial: false as const,
-    animate: { pathLength: on ? 1 : 0, opacity: on ? 1 : 0 },
-    transition: t(delay),
-  });
-  const fade = (on: boolean, delay = 0) => ({
-    initial: false as const,
-    animate: { opacity: on ? 1 : 0 },
-    transition: t(delay),
-  });
+/** 0 → 1 as `p` goes from a to b, clamped. */
+const useRamp = (p: MotionValue<number>, a: number, b: number) => useTransform(p, [a, b], [0, 1], { clamp: true });
 
-  const lines = stage >= 2; // walls on paper
-  const built = stage >= 4; // the finished house
+const STROKE = { className: 'fill-none stroke-primary', strokeWidth: 1.25, strokeLinejoin: 'round' as const };
 
-  const faces = (b: ReturnType<typeof box>, delay: number) => (
+/** A box whose top rises with `height`: lines always, fill fading in with `colour`. */
+function RisingBox({
+  base,
+  height,
+  colour,
+}: {
+  base: [number, number, number, number, number];
+  height: MotionValue<number>;
+  colour: MotionValue<number>;
+}) {
+  const [x0, x1, y0, y1, z0] = base;
+  const front = useTransform(height, (h) => box(x0, x1, y0, y1, z0, h).front);
+  const side = useTransform(height, (h) => box(x0, x1, y0, y1, z0, h).side);
+  const top = useTransform(height, (h) => box(x0, x1, y0, y1, z0, h).top);
+  return (
     <>
-      <motion.polygon points={b.side} className='fill-surface-sunken' {...fade(built, delay)} />
-      <motion.polygon points={b.front} className='fill-surface-raised' {...fade(built, delay)} />
-      <motion.polygon points={b.top} className='fill-line' {...fade(built, delay + 0.1)} />
-      {(['side', 'front', 'top'] as const).map((face, i) => (
-        <motion.polygon
-          key={face}
-          points={b[face]}
-          className='fill-none stroke-primary'
-          strokeWidth={1.25}
-          strokeLinejoin='round'
-          {...draw(lines, delay + i * 0.15)}
-        />
-      ))}
+      <motion.polygon points={side} className='fill-surface-sunken' style={{ fillOpacity: colour }} />
+      <motion.polygon points={front} className='fill-surface-raised' style={{ fillOpacity: colour }} />
+      <motion.polygon points={top} className='fill-line' style={{ fillOpacity: colour }} />
+      <motion.polygon points={side} {...STROKE} />
+      <motion.polygon points={front} {...STROKE} />
+      <motion.polygon points={top} {...STROKE} />
     </>
   );
+}
+
+// ── The drawing ─────────────────────────────────────────────────────────────
+function HouseDrawing({ p }: { p: MotionValue<number> }) {
+  // 01 the plot is surveyed
+  const plot = useRamp(p, 0, 0.7);
+  const trees = useRamp(p, 0.3, 0.9);
+  // 02 building lines, then the info-file sheet
+  const setback = useTransform(p, [0.9, 1.3, 3.9, 4.3], [0, 1, 1, 0], { clamp: true });
+  const setbackLabel = useTransform(p, [1, 1.3, 2.4, 2.6], [0, 1, 1, 0], { clamp: true });
+  const sheet = useTransform(p, [1.0, 1.4, 1.8, 2.1], [0, 1, 1, 0], { clamp: true });
+  const sheetY = useTransform(p, [1.0, 1.4], [20, 0], { clamp: true });
+  // 03 the floor plan on the ground, then the walls rise out of it
+  const plan = useRamp(p, 1.9, 2.3);
+  const planFade = useTransform(p, [2.3, 2.6], [1, 0], { clamp: true });
+  const groundH = useTransform(p, [2.25, 2.75], [0.02, 3], { clamp: true });
+  const upperH = useTransform(p, [2.7, 3.05], [3.02, 5.6], { clamp: true });
+  const groundOn = useRamp(p, 2.25, 2.3);
+  const upperOn = useRamp(p, 2.7, 2.75);
+  const windows = useRamp(p, 2.95, 3.2);
+  // 04 the committee's stamp
+  const stamp = useTransform(p, [3.2, 3.45, 3.9, 4.1], [0, 1, 1, 0], { clamp: true });
+  const stampScale = useTransform(p, [3.2, 3.45], [1.8, 1], { clamp: true });
+  // 05 built, in colour, as the evening comes
+  const colour = useRamp(p, 4.0, 4.5);
+  const garden = useRamp(p, 4.3, 4.8);
+  const glow = useRamp(p, 4.6, 5);
+  // The camera starts close on the plot and pulls back as the house grows.
+  const zoom = useTransform(p, [0, 2, 5], [1.25, 1.1, 1]);
+  // The sun crosses the sky with the months.
+  const sunX = useTransform(p, [0, 5], [70, 330]);
+  const sunY = useTransform(p, [0, 2.5, 5], [70, 30, 80]);
 
   return (
-    <svg viewBox='0 0 400 380' className='h-full w-full' role='img' aria-label='איור של בית שנבנה שלב אחרי שלב'>
-      {/* 01 — the plot */}
-      <motion.polygon points={PLOT} className='fill-success/10' {...fade(built)} />
-      <motion.polygon
-        points={PLOT}
-        className='fill-none stroke-primary'
-        strokeWidth={1.5}
-        strokeLinejoin='round'
-        {...draw(stage >= 0)}
-      />
+    <svg viewBox='0 0 400 400' className='h-full w-full' role='img' aria-label='איור של בית שנבנה בזמן הגלילה'>
+      <motion.circle cx={sunX} cy={sunY} r={14} className='fill-warning/30 stroke-warning' strokeWidth={1} />
 
-      {/* 02 — the building lines from the info file */}
-      <motion.polygon
-        points={SETBACK}
-        className='fill-none stroke-primary'
-        strokeWidth={1}
-        strokeDasharray='5 5'
-        {...fade(stage >= 1 && !built)}
-      />
-      <motion.text
-        x={iso(9, 1)[0] + 6}
-        y={iso(9, 1)[1] - 6}
-        className='fill-ink-muted text-[10px]'
-        {...fade(stage === 1 || stage === 2)}
-      >
-        קו בניין
-      </motion.text>
+      <motion.g style={{ scale: zoom, transformOrigin: '200px 230px' }}>
+        {/* 01 the plot */}
+        <motion.polygon points={PLOT} className='fill-success/10' style={{ opacity: colour }} />
+        <motion.polygon points={PLOT} {...STROKE} strokeWidth={1.5} style={{ pathLength: plot }} />
 
-      {/* 03 — walls on paper, then 05 — built */}
-      {faces(GROUND, 0)}
-      {faces(UPPER, 0.35)}
+        {/* 02 building lines */}
+        <motion.polygon points={SETBACK} {...STROKE} strokeWidth={1} strokeDasharray='5 5' style={{ opacity: setback }} />
+        <motion.text
+          x={iso(9, 1)[0] + 6}
+          y={iso(9, 1)[1] - 6}
+          className='fill-ink-muted text-[10px]'
+          style={{ opacity: setbackLabel }}
+        >
+          קו בניין
+        </motion.text>
 
-      {/* Windows: drawn with the walls, glazed when built */}
-      {FRONT_WINDOWS.map((w, i) => (
-        <motion.polygon
-          key={`f${i}`}
-          points={frontWindow(w)}
-          className={cn('stroke-primary', built ? 'fill-primary/80' : 'fill-none')}
-          strokeWidth={1}
-          {...draw(lines, 0.6 + i * 0.1)}
-        />
-      ))}
-      <motion.polygon
-        points={groundSideWindow(SIDE_WINDOWS[0])}
-        className={cn('stroke-primary', built ? 'fill-primary/70' : 'fill-none')}
-        strokeWidth={1}
-        {...draw(lines, 0.8)}
-      />
-      <motion.polygon
-        points={upperSideWindow(SIDE_WINDOWS[1])}
-        className={cn('stroke-primary', built ? 'fill-primary/70' : 'fill-none')}
-        strokeWidth={1}
-        {...draw(lines, 0.9)}
-      />
-      {/* A wood panel by the door, once built */}
-      <motion.polygon
-        points={pts([5.8, 6, 0], [6.1, 6, 0], [6.1, 6, 3], [5.8, 6, 3])}
-        className='fill-warning/50'
-        {...fade(built, 0.5)}
-      />
+        {/* 03 the floor plan, drawn on the ground */}
+        <motion.g style={{ opacity: planFade }}>
+          {FOOTPRINTS.map((f) => (
+            <motion.polygon key={f} points={f} {...STROKE} style={{ pathLength: plan }} />
+          ))}
+          {PLAN_LINES.map((l) => (
+            <motion.polyline key={l} points={l} {...STROKE} strokeWidth={1} style={{ pathLength: plan }} />
+          ))}
+        </motion.g>
 
-      {/* Trees: sketched on the plot, green when built */}
-      {TREES.map(([x, y], i) => {
-        const [tx, ty] = iso(x, y);
-        return (
-          <g key={i}>
-            <motion.line x1={tx} y1={ty} x2={tx} y2={ty - 18} className='stroke-primary' strokeWidth={1.25} {...fade(stage >= 0, 0.3)} />
-            <motion.circle
-              cx={tx}
-              cy={ty - 26}
-              r={11}
-              className={cn('stroke-primary', built ? 'fill-success/60' : 'fill-none')}
-              strokeWidth={1.25}
-              {...draw(stage >= 0, 0.4 + i * 0.1)}
-            />
-          </g>
-        );
-      })}
+        {/* 05 the pool and the path */}
+        <motion.polygon points={POOL} className='fill-primary/25 stroke-primary' strokeWidth={1} style={{ opacity: garden }} />
+        <motion.polygon points={PATH} className='fill-line' style={{ opacity: garden }} />
 
-      {/* 04 — the committee's stamp */}
-      <motion.g
-        initial={false}
-        animate={
-          stage === 3
-            ? { opacity: 1, scale: 1, rotate: -12 }
-            : { opacity: 0, scale: reduceMotion ? 1 : 1.6, rotate: -12 }
-        }
-        transition={reduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 260, damping: 18 }}
-        style={{ transformOrigin: '320px 70px' }}
-      >
-        <circle cx={320} cy={70} r={38} className='fill-surface-raised/80 stroke-success' strokeWidth={3} />
-        <circle cx={320} cy={70} r={31} className='fill-none stroke-success' strokeWidth={1} />
-        <text x={320} y={66} textAnchor='middle' className='fill-success text-[15px] font-semibold'>
+        {/* 03 the walls rise */}
+        <motion.g style={{ opacity: groundOn }}>
+          <RisingBox base={[3, 8, 2, 6, 0]} height={groundH} colour={colour} />
+        </motion.g>
+        <motion.g style={{ opacity: upperOn }}>
+          <RisingBox base={[3, 6.5, 2, 6, 3]} height={upperH} colour={colour} />
+        </motion.g>
+
+        {/* Windows and door: outlined, then glazed, then lit at dusk */}
+        <motion.g style={{ opacity: windows }}>
+          {WINDOWS.map((w) => (
+            <g key={w}>
+              <motion.polygon points={w} className='fill-primary/80' style={{ opacity: colour }} />
+              <motion.polygon points={w} className='fill-warning/70' style={{ opacity: glow }} />
+              <polygon points={w} className='fill-none stroke-primary' strokeWidth={1} />
+            </g>
+          ))}
+          <motion.polygon points={DOOR} className='fill-warning/60' style={{ opacity: colour }} />
+        </motion.g>
+
+        {/* The pergola over the terrace */}
+        <motion.g style={{ opacity: garden }}>
+          {PERGOLA_POSTS.map(([a, b], i) => (
+            <line key={i} x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} className='stroke-primary' strokeWidth={1.5} />
+          ))}
+          <polygon points={PERGOLA_TOP} className='fill-warning/40 stroke-primary' strokeWidth={1} />
+        </motion.g>
+
+        {/* Trees: sketched with the plot, green at the end */}
+        {TREES.map(([x, y]) => {
+          const [tx, ty] = iso(x, y);
+          return (
+            <motion.g key={`${x}-${y}`} style={{ opacity: trees }}>
+              <line x1={tx} y1={ty} x2={tx} y2={ty - 18} className='stroke-primary' strokeWidth={1.25} />
+              <motion.circle cx={tx} cy={ty - 26} r={11} className='fill-success/60' style={{ opacity: colour }} />
+              <circle cx={tx} cy={ty - 26} r={11} className='fill-none stroke-primary' strokeWidth={1.25} />
+            </motion.g>
+          );
+        })}
+      </motion.g>
+
+      {/* 02 the info file arrives */}
+      <motion.g style={{ opacity: sheet, y: sheetY }}>
+        <rect x={34} y={260} width={74} height={92} rx={3} className='fill-surface-raised stroke-primary' strokeWidth={1.25} />
+        <text x={71} y={280} textAnchor='middle' className='fill-ink text-[11px] font-semibold'>
+          תיק מידע
+        </text>
+        {[294, 306, 318, 330].map((y) => (
+          <line key={y} x1={46} x2={96} y1={y} y2={y} className='stroke-line' strokeWidth={2} />
+        ))}
+      </motion.g>
+
+      {/* 04 the stamp */}
+      <motion.g style={{ opacity: stamp, scale: stampScale, rotate: -12, transformOrigin: '320px 80px' }}>
+        <circle cx={320} cy={80} r={40} className='fill-surface-raised/85 stroke-success' strokeWidth={3} />
+        <circle cx={320} cy={80} r={33} className='fill-none stroke-success' strokeWidth={1} />
+        <text x={320} y={76} textAnchor='middle' className='fill-success text-[16px] font-semibold'>
           אושר
         </text>
-        <text x={320} y={84} textAnchor='middle' className='fill-success text-[9px]'>
+        <text x={320} y={94} textAnchor='middle' className='fill-success text-[9px]'>
           היתר בנייה
         </text>
       </motion.g>
     </svg>
+  );
+}
+
+// ── Months ──────────────────────────────────────────────────────────────────
+/** Where each step ends, in months from the first meeting (upper bounds). */
+const MONTH_MARKS = PROCESS_STEPS.reduce<number[]>(
+  (acc, step) => [...acc, acc[acc.length - 1] + (step.time?.max ?? 0.5)],
+  [0],
+);
+const STEP_INDEXES = MONTH_MARKS.map((_, i) => i);
+const TOTAL_MONTHS = Math.round(MONTH_MARKS[MONTH_MARKS.length - 1]);
+
+function MonthCounter({ p }: { p: MotionValue<number> }) {
+  const months = useTransform(p, STEP_INDEXES, MONTH_MARKS);
+  const [shown, setShown] = useState(0);
+  useMotionValueEvent(months, 'change', (v) => setShown(Math.round(v)));
+  return (
+    <p className='text-small text-ink-muted'>
+      {shown === 0 ? (
+        'יוצאים לדרך'
+      ) : (
+        <>
+          חודש <strong className='font-semibold tabular-nums text-ink'>{shown}</strong> מתוך כ־
+          <span className='tabular-nums'>{TOTAL_MONTHS}</span>
+        </>
+      )}
+    </p>
   );
 }
 
@@ -204,80 +267,71 @@ const duration = (time?: { min: number; max: number }) => (time ? `${time.min}-$
 
 /**
  * The steps scroll by; the drawing stays in view (beside them on desktop,
- * above them on a phone) and follows whichever step is in the middle of the screen.
+ * above them on a phone) and builds with the scroll.
  */
 export function ProcessJourney() {
-  const [stage, setStage] = useState(0);
+  const listRef = useRef<HTMLOListElement>(null);
   const reduceMotion = !!useReducedMotion();
-  const stepRefs = useRef<(HTMLElement | null)[]>([]);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setStage(Number((entry.target as HTMLElement).dataset.step));
-        }
-      },
-      // A thin band across the middle of the screen: the step crossing it is the current one.
-      { rootMargin: '-45% 0px -45% 0px' },
-    );
-    stepRefs.current.forEach((el) => el && observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ['start 60%', 'end 85%'] });
+  const smooth = useSpring(scrollYProgress, { stiffness: 140, damping: 30, restDelta: 0.0005 });
+  const p = useTransform(reduceMotion ? scrollYProgress : smooth, [0, 1], [0, 5]);
+  const [stage, setStage] = useState(0);
+  useMotionValueEvent(p, 'change', (v) => setStage(Math.min(4, Math.max(0, Math.floor(v)))));
 
   return (
     <div className='grid gap-x-16 md:grid-cols-2'>
-      {/* The drawing. On a phone it sits under the navbar while the steps pass beneath it. */}
-      <div className='sticky top-[var(--nav-height)] z-10 self-start -mx-[var(--gutter)] h-[34svh] bg-surface/95 px-[var(--gutter)] py-2 backdrop-blur-sm md:top-[calc(var(--nav-height)+2rem)] md:mx-0 md:h-[70svh] md:bg-transparent md:p-0 md:backdrop-blur-none'>
-        <HouseDrawing stage={stage} reduceMotion={reduceMotion} />
-        {/* Where we are: five dots under the drawing. */}
-        <ol className='absolute inset-x-0 bottom-1 flex justify-center gap-2 md:bottom-4' aria-hidden>
-          {PROCESS_STEPS.map((s, i) => (
-            <li
-              key={s.title}
-              className={cn(
-                'h-1.5 rounded-full transition-all duration-500 ease-out motion-reduce:transition-none',
-                i === stage ? 'w-6 bg-primary' : i < stage ? 'w-1.5 bg-primary/60' : 'w-1.5 bg-line',
-              )}
-            />
-          ))}
-        </ol>
+      <div className='sticky top-[var(--nav-height)] z-10 -mx-[var(--gutter)] flex h-[40svh] flex-col self-start bg-surface/95 px-[var(--gutter)] pb-2 pt-1 backdrop-blur-sm md:top-[calc(var(--nav-height)+1rem)] md:mx-0 md:h-[80svh] md:bg-transparent md:p-0 md:backdrop-blur-none'>
+        <div className='min-h-0 flex-1'>
+          <HouseDrawing p={p} />
+        </div>
+        <div className='flex items-center justify-between gap-4 pb-1'>
+          <MonthCounter p={p} />
+          <ol className='flex gap-2' aria-hidden>
+            {PROCESS_STEPS.map((s, i) => (
+              <li
+                key={s.title}
+                className={cn(
+                  'h-1.5 rounded-full transition-all duration-500 ease-out motion-reduce:transition-none',
+                  i === stage ? 'w-6 bg-primary' : i < stage ? 'w-1.5 bg-primary/60' : 'w-1.5 bg-line',
+                )}
+              />
+            ))}
+          </ol>
+        </div>
       </div>
 
-      {/* The steps. Each is tall enough to hold the drawing on its stage for a while. */}
-      <ol className='md:col-start-1 md:row-start-1'>
+      <ol ref={listRef} className='md:col-start-1 md:row-start-1'>
         {PROCESS_STEPS.map((step, index) => {
           const time = duration(step.time);
           const current = index === stage;
           return (
-            <li
-              key={step.title}
-              ref={(el) => {
-                stepRefs.current[index] = el;
-              }}
-              data-step={index}
-              className='flex min-h-[70svh] flex-col justify-center gap-3 py-10'
-            >
-              <p
+            <li key={step.title} className='relative flex min-h-[65svh] flex-col justify-center gap-3 py-10 md:min-h-[80svh]'>
+              {/* A big step number behind the words */}
+              <span
+                aria-hidden
+                dir='ltr'
                 className={cn(
-                  'text-eyebrow font-semibold tracking-wide transition-colors duration-500 motion-reduce:transition-none',
-                  current ? 'text-ink' : 'text-ink-muted',
+                  'pointer-events-none absolute top-6 start-0 select-none text-display font-semibold leading-none transition-colors duration-700 motion-reduce:transition-none',
+                  current ? 'text-primary/15' : 'text-primary/5',
                 )}
               >
-                שלב <span dir='ltr'>{pad(index + 1)}</span>
-                {time && <> · {time}</>}
-              </p>
-              <h2
-                className={cn(
-                  'text-h2 transition-colors duration-500 motion-reduce:transition-none',
-                  current ? 'text-ink' : 'text-ink-muted',
-                )}
+                {pad(index + 1)}
+              </span>
+              <motion.div
+                className='relative flex flex-col gap-3'
+                initial={false}
+                animate={current ? { opacity: 1, x: 0 } : { opacity: 0.35, x: reduceMotion ? 0 : 24 }}
+                transition={{ duration: 0.6, ease: [0.23, 1, 0.32, 1] }}
               >
-                {step.title}
-              </h2>
-              <p className='max-w-xl text-body text-ink-muted'>
-                <RichText text={step.longText} />
-              </p>
+                <p className='text-eyebrow font-semibold tracking-wide text-ink-muted'>
+                  שלב <span dir='ltr'>{pad(index + 1)}</span>
+                  {time && <> · {time}</>}
+                </p>
+                <h2 className='text-h2 text-ink'>{step.title}</h2>
+                <p className='max-w-xl text-body text-ink-muted'>
+                  <RichText text={step.longText} />
+                </p>
+              </motion.div>
             </li>
           );
         })}
