@@ -1,7 +1,11 @@
+import { useEffect, useRef, useState } from 'react';
+import { animate, useInView } from 'motion/react';
 import { MessageCircle, Phone, Quote, Star } from 'lucide-react';
 import { optimizeCloudinaryImageUrl, getMainImageUrl } from '@shirans/shared';
 import PageSeo from '@/components/Seo/PageSeo';
 import { Logo } from '@/components/Brand/Logo';
+import EnterAnimation from '@/components/animations/EnterAnimation';
+import HeroVideo from '@/pages/Home/components/HeroVideo';
 import { ContactForm } from '@/components/Contact/ContactForm';
 import { MOBILE_CONTACT_BAR_SPACE, MobileContactBar } from '@/components/Contact/QuickContactLinks';
 import { Faq } from '@/components/ui/Faq';
@@ -17,6 +21,7 @@ import { trackContactClick } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
 import { splitProjectTitle } from '@/utils/projectTitle';
 import Testimonials from '@/pages/Home/components/Testimonials';
+import { HardQuestions } from './HardQuestions';
 import {
   LANDING_ABOUT,
   LANDING_CTA,
@@ -24,7 +29,6 @@ import {
   LANDING_GALLERY,
   LANDING_HERO,
   LANDING_INCLUDES,
-  LANDING_PAINS,
   LANDING_PATH,
   LANDING_QUOTE,
   LANDING_SETTINGS,
@@ -42,6 +46,15 @@ import {
  * large mosaic near the top. Kept out of search results (noindex) so it never
  * competes with the service pages. The copy lives in data/landing-private-house.ts.
  */
+
+/** One photo per step, in order (the process page uses the same five). */
+const STEP_IMAGES = [
+  SITE_IMAGES.processStep1,
+  SITE_IMAGES.processStep2,
+  SITE_IMAGES.processStep3,
+  SITE_IMAGES.processStep4,
+  SITE_IMAGES.processStep5,
+];
 
 const WHATSAPP_HREF = buildWhatsAppHref('היי שירן, הגעתי מהאתר. אנחנו מתכננים לבנות בית פרטי ואשמח לשיחת היכרות.');
 
@@ -67,6 +80,36 @@ function QuickButtons({ placement, className }: { placement: string; className?:
         <span dir='ltr'>{PHONE_DISPLAY}</span>
       </a>
     </div>
+  );
+}
+
+/** A number that counts up once it scrolls into view (static under reduced motion). */
+function CountUp({ value }: { value: string }) {
+  const match = /^(\+?)(\d+(?:\.\d+)?)$/.exec(value);
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true, margin: '-20% 0px' });
+  const prefix = match?.[1] ?? '';
+  const target = match ? Number(match[2]) : 0;
+  const decimals = match?.[2].includes('.') ? 1 : 0;
+  const [shown, setShown] = useState(0);
+
+  const isNumber = Boolean(match);
+  useEffect(() => {
+    if (!isNumber || !inView) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(target);
+      return;
+    }
+    const controls = animate(0, target, { duration: 1.6, ease: 'easeOut', onUpdate: setShown });
+    return () => controls.stop();
+  }, [inView, isNumber, target]);
+
+  if (!match) return <span ref={ref}>{value}</span>;
+  return (
+    <span ref={ref}>
+      {prefix}
+      {shown.toFixed(decimals)}
+    </span>
   );
 }
 
@@ -128,11 +171,10 @@ export default function PrivateHouseLanding() {
 
       {/* Hero: a big photo, the promise, and a slim form across the bottom. */}
       <header className='relative isolate flex min-h-[92svh] flex-col overflow-hidden bg-primary-deep text-on-dark'>
-        <Photo
-          image={SITE_IMAGES.servicePrivate}
-          priority
-          className='absolute inset-0 -z-20 size-full object-cover'
-        />
+        {/* The same showreel as the home page: her houses, moving. */}
+        <div aria-hidden className='absolute inset-0 -z-20'>
+          <HeroVideo />
+        </div>
         <div aria-hidden className='absolute inset-0 -z-10 bg-gradient-to-l from-primary-deep/90 via-primary-deep/60 to-primary-deep/30' />
         <Container className='flex items-center justify-between py-5'>
           <Logo className='h-10 text-on-dark' />
@@ -167,7 +209,7 @@ export default function PrivateHouseLanding() {
             {LANDING_STATS.map((stat) => (
               <div key={stat.label} className='flex flex-col items-center gap-1 text-center'>
                 <span className='text-display leading-none text-on-dark' dir='ltr'>
-                  {stat.value}
+                  <CountUp value={stat.value} />
                 </span>
                 <span className='text-small text-on-dark/80'>{stat.label}</span>
               </div>
@@ -178,26 +220,16 @@ export default function PrivateHouseLanding() {
         {/* Her work carries the page. */}
         <Section aria-labelledby='gallery-heading'>
           <SectionHeading id='gallery-heading' title={LANDING_GALLERY.title} subtitle={LANDING_GALLERY.subtitle} className='mb-10' />
-          <ProjectMosaic />
+          <EnterAnimation>
+            <ProjectMosaic />
+          </EnterAnimation>
         </Section>
 
-        {/* The worries a family brings to the first meeting. */}
-        <Section tone='soft' aria-labelledby='pains-heading'>
-          <SectionHeading id='pains-heading' title={LANDING_PAINS.title} className='mb-10' />
-          <ol className='grid gap-5 md:grid-cols-2'>
-            {LANDING_PAINS.items.map((item, i) => (
-              <li key={item.title} className='flex gap-5 rounded-card bg-surface-raised p-6 shadow-card md:p-8'>
-                <span className='text-display leading-none text-accent' dir='ltr' aria-hidden>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className='flex flex-col gap-2'>
-                  <h3 className='text-h3 text-ink'>{item.title}</h3>
-                  <p className='text-body text-ink-muted'>{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-          <p className='mx-auto mt-12 max-w-2xl text-center text-h3 text-balance text-ink'>{LANDING_PAINS.answer}</p>
+        {/* The questions that keep people up at night, answered straight. */}
+        <Section tone='soft' aria-labelledby='hard-questions-heading'>
+          <EnterAnimation>
+            <HardQuestions />
+          </EnterAnimation>
         </Section>
 
         {/* One real client's words, big, over one of her houses. */}
@@ -206,7 +238,9 @@ export default function PrivateHouseLanding() {
           <div aria-hidden className='absolute inset-0 -z-10 bg-primary-deep/75' />
           <Container className='flex flex-col items-center gap-6 py-24 text-center md:py-32'>
             <Quote className='size-12 -scale-x-100 text-on-dark/70' strokeWidth={1.25} aria-hidden />
-            <blockquote className='max-w-3xl text-h1 text-balance text-on-dark'>{LANDING_QUOTE.text}</blockquote>
+            <EnterAnimation>
+              <blockquote className='max-w-3xl text-h1 text-balance text-on-dark'>{LANDING_QUOTE.text}</blockquote>
+            </EnterAnimation>
             <p className='text-body text-on-dark/80'>— {LANDING_QUOTE.author}</p>
           </Container>
         </section>
@@ -258,12 +292,22 @@ export default function PrivateHouseLanding() {
         {/* The road, as a timeline with honest ranges. */}
         <Section aria-labelledby='steps-heading'>
           <SectionHeading id='steps-heading' title={LANDING_STEPS.title} subtitle={LANDING_STEPS.subtitle} className='mb-12' />
-          <ol className='grid gap-6 md:grid-cols-5 md:gap-4'>
+          <ol className='grid gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4'>
             {LANDING_STEPS.items.map((step, i) => (
-              <li key={step.title} className='relative flex flex-col gap-2 border-t-2 border-accent pt-5'>
-                <span className='text-h2 leading-none text-accent-strong' dir='ltr'>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+              <li key={step.title} className='group flex flex-col gap-3'>
+                <div className='relative aspect-[4/3] overflow-hidden shadow-card'>
+                  <Photo
+                    image={STEP_IMAGES[i]}
+                    sizes='(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw'
+                    className='size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]'
+                  />
+                  <span
+                    className='absolute top-3 start-3 inline-flex size-11 items-center justify-center rounded-full bg-primary-deep text-body font-semibold text-on-dark'
+                    dir='ltr'
+                  >
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                </div>
                 <h3 className='text-h3 text-ink'>{step.title}</h3>
                 {step.time && (
                   <span className='self-start rounded-full bg-surface-sunken px-3 py-1 text-small text-ink-muted'>{step.time}</span>
