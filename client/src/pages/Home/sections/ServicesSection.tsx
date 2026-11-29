@@ -1,6 +1,6 @@
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
-import { ServicesGrid } from '@/components/Services/ServicesGrid';
+import { ServicesShowcase } from '@/components/Services/ServicesShowcase';
 
 export default function ServicesSection() {
   return (
@@ -11,7 +11,7 @@ export default function ServicesSection() {
         subtitle='מענה מקיף לכל שלב בדרך לבית שלכם'
         className='mb-10 md:mb-14'
       />
-      <ServicesGrid />
+      <ServicesShowcase />
     </Section>
   );
 }

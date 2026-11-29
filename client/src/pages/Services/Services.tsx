@@ -1,6 +1,7 @@
 import PageSeo from '@/components/Seo/PageSeo';
 import EnterAnimation from '@/components/animations/EnterAnimation';
 import { ServiceScope } from '@/components/Services/ServiceScope';
+import { ServiceFinder } from '@/components/Services/ServiceFinder';
 import { ButtonLink } from '@/components/ui/Button';
 import { LineIcon } from '@/components/ui/LineIcon';
 import { PageHero } from '@/components/ui/PageHero';
@@ -24,6 +25,18 @@ export default function Services() {
         title='שירותי אדריכלות ועיצוב פנים'
         subtitle='מענה מקיף לכל שלב בדרך לבית שלכם'
       />
+
+      <Section tone='dark' aria-labelledby='finder-heading'>
+        <SectionHeading
+          id='finder-heading'
+          tone='dark'
+          title='מה מתאים לכם?'
+          subtitle='כל שירות נבנה למצב אחר. בחרו את שלכם.'
+          align='start'
+          className='mb-8 md:mb-12'
+        />
+        <ServiceFinder />
+      </Section>
 
       <Section aria-label='השירותים' spacing='tight'>
         <ol className='flex flex-col gap-6 md:gap-8'>
