@@ -15,7 +15,7 @@ export const footerFormSchema = z.object({
   phoneNumber: z
     .string()
     .transform((value) => value.replace(/\D/g, ''))
-    .pipe(z.string().regex(/^0\d{9}$/, 'נא לכתוב מספר טלפון של 10 ספרות, למשל 050-1234567')),
+    .pipe(z.string().regex(/^0\d{9}$/, 'נא לכתוב מספר טלפון תקין (10 ספרות)')),
   email: z.union([z.literal(''), z.email('כתובת האימייל לא תקינה').max(50, 'כתובת האימייל ארוכה מדי')]).optional(),
   context: z.string().optional(),
 });
