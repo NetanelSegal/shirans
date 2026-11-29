@@ -645,8 +645,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     cardTitle: 'בית בנחלה ובמושב',
     subtitle: 'בית למשפחה, בית לדור ההמשך או בית שלישי בנחלה: מתכננים נכון מהיום הראשון.',
     tagline: ['בית שמתאים', 'למשפחה,', 'למגרש', 'ולתקנון', 'של המושב'],
-    hero: SITE_IMAGES.ctaHouse,
-    cardImage: SITE_IMAGES.ctaHouse,
+    hero: SITE_IMAGES.houseDay,
+    cardImage: SITE_IMAGES.houseDay,
     cardDescription: 'בדיקת זכויות, תכנון והיתר לבית בנחלה ובמושב',
     icon: 'leaf',
     intro: {
@@ -736,7 +736,7 @@ export const SERVICE_PAGES: ServicePage[] = [
     subtitle: 'המשפחה גדלה והבית צריך לגדול איתה? מתכננים תוספת שנראית כאילו הייתה שם תמיד.',
     tagline: ['עוד חדר,', 'עוד קומה', 'או בית', 'שמתחדש', 'מבפנים'],
     hero: SITE_IMAGES.serviceResidential,
-    cardImage: SITE_IMAGES.serviceResidential,
+    cardImage: SITE_IMAGES.terraceHouse,
     cardDescription: 'תכנון, היתר וליווי לתוספת בנייה ולשיפוץ בית קיים',
     icon: 'building',
     intro: {
