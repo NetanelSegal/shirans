@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { ERROR_KEYS, footerFormSchema, FooterFormInput } from '@shirans/shared';
+import { ERROR_KEYS, footerFormSchema, type FooterFormInput, type FooterFormOutput } from '@shirans/shared';
 import { getClientErrorMessage } from '@/constants/errorMessages';
 import { isPreviewDeploy } from '@/config/env';
 import { submitContact } from '@/services/contact.service';
@@ -16,7 +16,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed';
 const PREVIEW_NOTICE = 'זו גרסת תצוגה — הטופס לא נשלח.';
 
 /**
- * The lead form: name, phone, email, message. Sends to the inbox (EmailJS) and
+ * The lead form: name and phone (required), email and message (optional). Sends to the inbox (EmailJS) and
  * the admin's contacts list at once; either one landing counts as sent.
  */
 export function ContactForm({
@@ -31,11 +31,11 @@ export function ContactForm({
     handleSubmit,
     reset,
     formState: { errors },
-  } = useForm<FooterFormInput>({ resolver: zodResolver(footerFormSchema) });
+  } = useForm<FooterFormInput, unknown, FooterFormOutput>({ resolver: zodResolver(footerFormSchema) });
   const { sendEmail } = useEmailSend();
   const [status, setStatus] = useState<Status>('idle');
 
-  const onSubmit = async (data: FooterFormInput) => {
+  const onSubmit = async (data: FooterFormOutput) => {
     setStatus('sending');
     const results = await Promise.allSettled([
       sendEmail(data).then((res) => {
@@ -43,7 +43,7 @@ export function ContactForm({
       }),
       submitContact({
         name: data.name,
-        email: data.email,
+        email: data.email ?? '',
         phoneNumber: data.phoneNumber,
         message: data.context ?? '',
       }),
@@ -79,7 +79,7 @@ export function ContactForm({
         {...register('phoneNumber')}
         error={errors.phoneNumber}
       />
-      <Input label='אימייל' type='email' autoComplete='email' {...register('email')} error={errors.email} />
+      <Input label='אימייל (אופציונלי)' type='email' autoComplete='email' {...register('email')} error={errors.email} />
       <Input as='textarea' label='הודעה (אופציונלי)' rows={3} {...register('context')} error={errors.context} />
 
       <Button type='submit' arrow fullWidth disabled={status === 'sending'} className='mt-1'>
