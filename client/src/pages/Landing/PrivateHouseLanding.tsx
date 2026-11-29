@@ -234,7 +234,7 @@ export default function PrivateHouseLanding() {
 
         {/* One real client's words, big, over one of her houses. */}
         <section aria-label='המלצה' className='relative isolate overflow-hidden bg-primary-deep text-on-dark'>
-          <Photo image={SITE_IMAGES.ctaHouse} className='absolute inset-0 -z-20 size-full object-cover' />
+          <Photo image={SITE_IMAGES.houseEvening} className='absolute inset-0 -z-20 size-full object-cover' />
           <div aria-hidden className='absolute inset-0 -z-10 bg-primary-deep/75' />
           <Container className='flex flex-col items-center gap-6 py-24 text-center md:py-32'>
             <Quote className='size-12 -scale-x-100 text-on-dark/70' strokeWidth={1.25} aria-hidden />
