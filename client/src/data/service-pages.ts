@@ -645,8 +645,8 @@ export const SERVICE_PAGES: ServicePage[] = [
     cardTitle: 'בית במושב',
     subtitle: 'מגרש בהרחבה, משק עזר או נחלה: לכל אחד זכויות וכללים משלו. מתכננים נכון מהיום הראשון.',
     tagline: ['בית שמתאים', 'למשפחה,', 'למגרש', 'ולתקנון', 'של המושב'],
-    hero: SITE_IMAGES.ctaHouse,
-    cardImage: SITE_IMAGES.ctaHouse,
+    hero: SITE_IMAGES.houseDay,
+    cardImage: SITE_IMAGES.houseDay,
     cardDescription: 'בדיקת זכויות, תכנון והיתר לבית במגרש במושב או בנחלה',
     icon: 'leaf',
     intro: {
