@@ -59,7 +59,7 @@ export interface ServicePage {
   /** "טוב לדעת" / "טיפ ממני" — signed, on a soft panel. */
   note?: { title: string; body: string };
   faq: ServiceFaq[];
-  /** The design shows a projects strip on these two pages. */
+  /** Pages that show a strip of selected projects. */
   showProjects?: boolean;
   cta: { title: string; subtitle: string };
 }
@@ -385,6 +385,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           'כן. אפשר לקיים את הפגישה בזום בדיוק באותו אופן — ראו את עמוד הליווי האונליין.',
       },
     ],
+    showProjects: true,
     cta: {
       title: 'רוצים להתייעץ לפני שמקדמים?',
       subtitle: 'בואו נדבר על הפרויקט שלכם',
@@ -634,6 +635,7 @@ export const SERVICE_PAGES: ServicePage[] = [
           'עם קבלת ההיתר אפשר להמשיך לליווי הביצוע — נגדיר יחד את היקף הליווי שמתאים לכם.',
       },
     ],
+    showProjects: true,
     cta: {
       title: 'רוצים להתחיל לתכנן את הבית שלכם?',
       subtitle: 'בואו נדבר על הפרויקט שלכם',
