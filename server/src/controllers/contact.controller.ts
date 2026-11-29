@@ -13,6 +13,9 @@ import { validateRequest } from '../utils/validation';
  * Submit a contact form (public)
  * POST /api/contact
  * Body: ContactRequest
+ *
+ * Email is optional (only name and phone are required); an empty email is
+ * stored as ''. The rule lives in `createContactSchema` in `@shirans/shared`.
  */
 export async function submitContact(
   req: Request,

@@ -99,7 +99,10 @@ export default function ContactsManagement() {
     {
       key: 'email',
       header: 'אימייל',
-      render: (row: ContactResponse) => (
+      render: (row: ContactResponse) =>
+        !row.email ? (
+          '—'
+        ) : (
         <a
           href={`mailto:${row.email}`}
           className="text-ink underline hover:text-ink-muted"

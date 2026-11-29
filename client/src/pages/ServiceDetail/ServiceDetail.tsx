@@ -7,6 +7,7 @@ import FavoriteProjects from '@/components/FavoriteProjects';
 import { buttonStyles } from '@/components/ui/Button';
 import { Faq } from '@/components/ui/Faq';
 import { EXPERIENCE_STATS } from '@/data/home-content';
+import Testimonials from '@/pages/Home/components/Testimonials';
 import { IconCircle, LineIcon } from '@/components/ui/LineIcon';
 import { PageHero } from '@/components/ui/PageHero';
 import { Photo } from '@/components/ui/Photo';
@@ -18,6 +19,9 @@ import { getServiceGuide } from '@/data/service-guides';
 import { cn } from '@/lib/cn';
 
 const pad = (n: number) => String(n).padStart(2, '0');
+
+/** The hero proof line: experience, clients, and the Google rating (5.0 on her business profile). */
+const HERO_STATS = [...EXPERIENCE_STATS, { value: '5.0', label: 'בגוגל' }];
 
 /**
  * The layout every service page shares. Which blocks appear is decided by the
@@ -42,7 +46,7 @@ function ServiceDetailPage({ page }: { page: ServicePage }) {
       >
         {/* Visitors from an ad decide on the first screen: proof and a way to act, right here. */}
         <ul className='mt-2 flex flex-wrap gap-x-6 gap-y-2'>
-          {EXPERIENCE_STATS.map((stat) => (
+          {HERO_STATS.map((stat) => (
             <li key={stat.label} className='flex items-baseline gap-2 text-on-dark'>
               <span className='text-h3 font-semibold' dir='ltr'>{stat.value}</span>
               <span className='text-small text-on-dark/85'>{stat.label}</span>
@@ -128,6 +132,14 @@ function ServiceDetailPage({ page }: { page: ServicePage }) {
               </li>
             ))}
           </ol>
+        </EnterAnimation>
+      </Section>
+
+      {/* Clients' own words: visitors from an ad need proof before they call. */}
+      <Section tone='sunken' container='narrow' containerClassName='max-w-5xl' aria-labelledby={`${page.slug}-testimonials-heading`}>
+        <EnterAnimation>
+          <SectionHeading id={`${page.slug}-testimonials-heading`} title='מה אומרים לקוחות' className='mb-10' />
+          <Testimonials />
         </EnterAnimation>
       </Section>
 

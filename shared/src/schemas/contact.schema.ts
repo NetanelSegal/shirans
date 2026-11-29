@@ -8,7 +8,8 @@ export const createContactSchema = z.object({
     .string()
     .min(2, 'Name must be at least 2 characters')
     .max(50, 'Name must be less than 50 characters'),
-  email: z.email('Invalid email address'),
+  /** Optional on the site's form; stored as '' when left empty. */
+  email: z.union([z.literal(''), z.email('Invalid email address')]).optional().default(''),
   phoneNumber: z
     .string()
     .regex(/^[0-9]{10}$/, 'Phone number must be exactly 10 digits'),

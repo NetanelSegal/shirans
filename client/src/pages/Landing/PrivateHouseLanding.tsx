@@ -7,7 +7,6 @@ import { Logo } from '@/components/Brand/Logo';
 import EnterAnimation from '@/components/animations/EnterAnimation';
 import HeroVideo from '@/pages/Home/components/HeroVideo';
 import { ContactForm } from '@/components/Contact/ContactForm';
-import { MOBILE_CONTACT_BAR_SPACE, MobileContactBar } from '@/components/Contact/QuickContactLinks';
 import { Faq } from '@/components/ui/Faq';
 import { LineIcon, type LineIconName } from '@/components/ui/LineIcon';
 import { Photo } from '@/components/ui/Photo';
@@ -372,8 +371,6 @@ export default function PrivateHouseLanding() {
       <footer className='bg-primary-deep py-6 text-center text-small text-on-dark/70'>
         © {new Date().getFullYear()} שירן גלעד — אדריכלות ועיצוב פנים
       </footer>
-      <div aria-hidden className={MOBILE_CONTACT_BAR_SPACE} />
-      <MobileContactBar />
     </>
   );
 }
