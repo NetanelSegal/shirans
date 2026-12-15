@@ -22,7 +22,7 @@ export default function Consultations() {
       <PageHero
         titleId='consultations-hero-title'
         image={SITE_IMAGES.poolHouse}
-        title='פגישות במחיר קבוע'
+        title='שירותים במחיר קבוע'
         subtitle='עזרה ממוקדת בדיוק בשלב שבו אתם נמצאים. מחיר ידוע מראש, בזום או אצלכם, בכל הארץ.'
       />
 

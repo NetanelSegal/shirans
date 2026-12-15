@@ -125,7 +125,7 @@ export const appRoutes = [
   },
   {
     path: 'consultations',
-    title: 'פגישות במחיר קבוע',
+    title: 'שירותים במחיר קבוע',
     element: <Consultations />,
     notNavigateable: true,
   },

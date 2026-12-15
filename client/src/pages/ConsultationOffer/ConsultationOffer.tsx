@@ -186,7 +186,7 @@ function OfferPage({ service }: { service: FixedPriceService }) {
             align='start'
             action={
               <ButtonLink to={CONSULTATIONS_PATH} variant='text' arrow>
-                לכל הפגישות
+                לכל השירותים
               </ButtonLink>
             }
             className='mb-8 md:mb-10'

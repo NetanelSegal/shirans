@@ -359,9 +359,9 @@ export function staticPages(): PrerenderedPage[] {
     ),
     simplePage(
       '/consultations',
-      'פגישות במחיר קבוע',
+      'שירותים במחיר קבוע',
       <>
-        <h1 className='text-h1'>פגישות במחיר קבוע</h1>
+        <h1 className='text-h1'>שירותים במחיר קבוע</h1>
         <p className='text-lead text-ink-muted'>{getPageMeta('/consultations').description}</p>
         {STAGES.map((stage) => (
           <Block key={stage.id} title={stage.label}>
