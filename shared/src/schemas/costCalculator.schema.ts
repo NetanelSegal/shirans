@@ -155,10 +155,10 @@ export const costCalculatorConfigSchema = z.object({
    */
   carpentryPerSqm: z
     .object({ ready: shekels, custom: shekels })
-    .default({ ready: 180, custom: 460 }),
+    .default({ ready: 571, custom: 1_000 }),
   interiorDesignPerSqm: z
     .object({ none: shekels, partial: shekels, full: shekels })
-    .default({ none: 0, partial: 300, full: 900 }),
+    .default({ none: 0, partial: 343, full: 686 }),
   largeOpeningsPerSqm: shekels.default(330),
   /** Flat amounts, added once whatever the size of the house. */
   componentAddons: z.object({
