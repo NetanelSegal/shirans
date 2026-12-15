@@ -36,6 +36,16 @@ export interface BeforeAfterPair {
 export interface OfferLanding {
   /** The hero's headline, sharper than the service's title. */
   headline: string;
+  hero: {
+    eyebrow: string;
+    watermark: string;
+    priceNote: string;
+    detailImage: SiteImage;
+    /** What the client walks away with, in three short items. */
+    deliverables: string[];
+  };
+  /** Which drawn showcase of the deliverables the page gets. */
+  showcase?: 'kitchen';
   mistakes: { title: string; subtitle: string; items: LandingMistake[] };
   gallery: { title: string; subtitle: string; images: SiteImage[] };
   /** Shown only once Shiran supplies real before photos. */
@@ -49,6 +59,14 @@ const photo = (alt: string, src: string): SiteImage => ({ alt, sources: [[1200, 
 export const OFFER_LANDINGS: Record<string, OfferLanding> = {
   'kitchen-planning': {
     headline: 'תכנון מטבח לחיים שלכם, לא למלאי של הספק',
+    hero: {
+      eyebrow: 'תכנון מטבח · מחיר קבוע',
+      watermark: 'מטבח',
+      priceNote: 'פגישת תכנון של שעתיים. תכנון מלא עד החתימה: 5,500 ₪',
+      detailImage: SITE_IMAGES.shiranKitchen,
+      deliverables: ['תוכנית העמדה', 'חזית עם מידות', 'לוח חומרים'],
+    },
+    showcase: 'kitchen',
     mistakes: {
       title: '5 טעויות במטבח שמגלים רק אחרי ההתקנה',
       subtitle: 'כולן נראות קטנות על השרטוט. אף אחת לא קטנה כשמבשלים כל יום.',

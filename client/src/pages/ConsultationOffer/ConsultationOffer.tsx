@@ -20,6 +20,7 @@ import {
   SHARED_FAQ,
   buildOrderMessage,
   getFixedPriceService,
+  lowestPrice,
   offerPath,
   servicesInStage,
   type FixedPriceService,
@@ -30,6 +31,8 @@ import { MistakesSection } from '@/components/FixedPriceServices/landing/Mistake
 import { GallerySection } from '@/components/FixedPriceServices/landing/GallerySection';
 import { PackagesSection } from '@/components/FixedPriceServices/landing/PackagesSection';
 import { StickyOrderBar } from '@/components/FixedPriceServices/landing/StickyOrderBar';
+import { LandingHero } from '@/components/FixedPriceServices/landing/LandingHero';
+import { KitchenDeliverables } from '@/components/FixedPriceServices/landing/kitchen/KitchenDeliverables';
 import { cn } from '@/lib/cn';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -53,41 +56,60 @@ function OfferPage({ service }: { service: FixedPriceService }) {
     <>
       <PageSeo title={meta.title} description={meta.description} path={path} />
       <ServiceStructuredData name={service.title} description={meta.description} path={path} faq={faq} />
-      <PageHero
-        titleId={`${service.slug}-hero-title`}
-        image={SITE_IMAGES[service.image]}
-        title={landing?.headline ?? service.title}
-        subtitle={service.subtitle}
-        size={landing ? 'tall' : 'page'}
-      >
-        <p className='flex flex-wrap items-baseline gap-x-3 gap-y-1 text-on-dark'>
-          {fromPrice && <span className='text-small text-on-dark/85'>החל מ-</span>}
-          <ShekelAmount value={service.prices[0].amount} className='text-h2' />
-          <span className='text-small text-on-dark/85'>{service.format}</span>
-        </p>
-        <ul className='flex flex-wrap gap-x-6 gap-y-2'>
-          {EXPERIENCE_STATS.map((stat) => (
-            <li key={stat.label} className='flex items-baseline gap-2 text-on-dark'>
-              <span className='text-h3 font-semibold' dir='ltr'>{stat.value}</span>
-              <span className='text-small text-on-dark/85'>{stat.label}</span>
-            </li>
-          ))}
-        </ul>
-        <div className='mt-3 flex flex-wrap gap-3'>
-          <ButtonLink to={orderHref} variant='light'>
-            להזמנה בוואטסאפ
-          </ButtonLink>
-          {landing && (
-            <a href='#packages' className={buttonStyles({ variant: 'outline' })}>
-              לחבילות ולמחירים
-            </a>
-          )}
-        </div>
-      </PageHero>
+      {landing ? (
+        <LandingHero
+          titleId={`${service.slug}-hero-title`}
+          eyebrow={landing.hero.eyebrow}
+          title={landing.headline}
+          subtitle={service.subtitle}
+          fromAmount={lowestPrice(service)}
+          priceNote={landing.hero.priceNote}
+          orderHref={orderHref}
+          image={SITE_IMAGES[service.image]}
+          detailImage={landing.hero.detailImage}
+          deliverables={landing.hero.deliverables}
+          watermark={landing.hero.watermark}
+        />
+      ) : (
+        <PageHero
+          titleId={`${service.slug}-hero-title`}
+          image={SITE_IMAGES[service.image]}
+          title={landing?.headline ?? service.title}
+          subtitle={service.subtitle}
+          size={landing ? 'tall' : 'page'}
+        >
+          <p className='flex flex-wrap items-baseline gap-x-3 gap-y-1 text-on-dark'>
+            {fromPrice && <span className='text-small text-on-dark/85'>החל מ-</span>}
+            <ShekelAmount value={service.prices[0].amount} className='text-h2' />
+            <span className='text-small text-on-dark/85'>{service.format}</span>
+          </p>
+          <ul className='flex flex-wrap gap-x-6 gap-y-2'>
+            {EXPERIENCE_STATS.map((stat) => (
+              <li key={stat.label} className='flex items-baseline gap-2 text-on-dark'>
+                <span className='text-h3 font-semibold' dir='ltr'>{stat.value}</span>
+                <span className='text-small text-on-dark/85'>{stat.label}</span>
+              </li>
+            ))}
+          </ul>
+          <div className='mt-3 flex flex-wrap gap-3'>
+            <ButtonLink to={orderHref} variant='light'>
+              להזמנה בוואטסאפ
+            </ButtonLink>
+            {landing && (
+              <a href='#packages' className={buttonStyles({ variant: 'outline' })}>
+                לחבילות ולמחירים
+              </a>
+            )}
+          </div>
+        </PageHero>
+      )}
 
       {landing && <MistakesSection id={`${service.slug}-mistakes-heading`} mistakes={landing.mistakes} />}
+      {landing?.showcase === 'kitchen' && <KitchenDeliverables />}
+      {landing && <PackagesSection id={`${service.slug}-packages-heading`} packages={landing.packages} />}
 
       {/* Why it matters. */}
+      {!landing && (
       <Section aria-labelledby={`${service.slug}-intro-heading`}>
         <EnterAnimation>
           <div className='grid items-center gap-10 md:grid-cols-2 md:gap-16'>
@@ -107,6 +129,7 @@ function OfferPage({ service }: { service: FixedPriceService }) {
           </div>
         </EnterAnimation>
       </Section>
+      )}
 
       {landing && (
         <GallerySection
@@ -115,7 +138,6 @@ function OfferPage({ service }: { service: FixedPriceService }) {
           beforeAfter={landing.beforeAfter}
         />
       )}
-      {landing && <PackagesSection id={`${service.slug}-packages-heading`} packages={landing.packages} />}
 
       {/* What you get. */}
       {!landing && (

@@ -1,4 +1,6 @@
 import { SERVICE_PAGES } from '@/data/service-pages';
+import { CONSULTATIONS_PATH, FIXED_PRICE_SERVICES, offerPath } from '@/data/fixed-price-services';
+import { OFFER_LANDINGS } from '@/data/offer-landings';
 
 /** The site's main navigation, in reading order. Navbar and footer both render it. */
 export const NAV_ITEMS = [
@@ -27,6 +29,9 @@ export const PHOTO_HERO_PATHS = [
   '/calculator',
   '/blog',
   ...SERVICE_PAGES.map((page) => `/${page.slug}`),
+  CONSULTATIONS_PATH,
+  // A promoted service opens on its own cream hero, not a photo.
+  ...FIXED_PRICE_SERVICES.filter((service) => !OFFER_LANDINGS[service.slug]).map(offerPath),
 ];
 
 export const hasPhotoHero = (path: string) =>
