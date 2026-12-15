@@ -1,3 +1,4 @@
+import { CircleSlash } from 'lucide-react';
 import type { CalculatorComponent } from '@shirans/shared';
 import { ChoiceCard } from '../ChoiceCard';
 import type { MultiChoiceStep as MultiChoiceStepDefinition } from '../types';
@@ -32,6 +33,15 @@ export function MultiChoiceStep({
           onSelect={() => toggle(option.value as CalculatorComponent)}
         />
       ))}
+      {/* An explicit way to say "none of these" — an empty list is a valid
+          answer, but without a card for it visitors thought they had to pick. */}
+      <ChoiceCard
+        option={{ value: 'none', label: 'ללא אלמנט מיוחד', icon: CircleSlash }}
+        variant="icon"
+        className="justify-center !text-center"
+        selected={value.length === 0}
+        onSelect={() => onChange([])}
+      />
     </div>
   );
 }

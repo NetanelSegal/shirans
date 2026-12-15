@@ -89,7 +89,7 @@ export const COST_CALCULATOR_STEPS: StepDefinition[] = [
     kind: 'multi',
     id: 'components',
     title: 'אילו מרכיבים תרצו בבית?',
-    subtitle: 'אפשר לבחור יותר מאפשרות אחת.',
+    subtitle: 'אפשר לבחור יותר מאפשרות אחת, או אף אחת.',
     options: [
       { value: 'pool', label: 'בריכה', image: componentPool },
       { value: 'elevator', label: 'מעלית', image: componentElevator },
