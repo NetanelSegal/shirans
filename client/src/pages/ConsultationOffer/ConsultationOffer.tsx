@@ -166,7 +166,7 @@ function OfferPage({ service }: { service: FixedPriceService }) {
         </EnterAnimation>
       </Section>
 
-      <Section tone='sunken' container='narrow' containerClassName='max-w-5xl' aria-labelledby={`${service.slug}-testimonials-heading`}>
+      <Section container='narrow' containerClassName='max-w-5xl' aria-labelledby={`${service.slug}-testimonials-heading`}>
         <EnterAnimation>
           <SectionHeading id={`${service.slug}-testimonials-heading`} title='מה אומרים לקוחות' className='mb-10' />
           <Testimonials />
