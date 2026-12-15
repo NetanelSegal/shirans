@@ -3,6 +3,12 @@ import type { CalculatorComponent } from '@shirans/shared';
 import { ChoiceCard } from '../ChoiceCard';
 import type { MultiChoiceStep as MultiChoiceStepDefinition } from '../types';
 
+/** A house gets one pool: picking either kind drops the other. */
+const EXCLUSIVE_WITH: Partial<Record<CalculatorComponent, CalculatorComponent>> = {
+  pool: 'luxury_pool',
+  luxury_pool: 'pool',
+};
+
 interface MultiChoiceStepProps {
   step: MultiChoiceStepDefinition;
   value: CalculatorComponent[];
@@ -15,11 +21,12 @@ export function MultiChoiceStep({
   onChange,
 }: MultiChoiceStepProps) {
   const toggle = (option: CalculatorComponent) => {
-    onChange(
-      value.includes(option)
-        ? value.filter((item) => item !== option)
-        : [...value, option],
-    );
+    if (value.includes(option)) {
+      onChange(value.filter((item) => item !== option));
+      return;
+    }
+    const rival = EXCLUSIVE_WITH[option];
+    onChange([...value.filter((item) => item !== rival), option]);
   };
 
   return (

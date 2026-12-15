@@ -17,6 +17,7 @@ import levelsOne from '@/assets/calculator/levels-one.webp';
 import levelsTwo from '@/assets/calculator/levels-two.webp';
 import levelsThreeBasement from '@/assets/calculator/levels-three-basement.webp';
 import componentPool from '@/assets/calculator/component-pool.webp';
+import componentLuxuryPool from '@/assets/site/pool-house-800.webp';
 import componentElevator from '@/assets/calculator/component-elevator.webp';
 import componentDecorativePool from '@/assets/calculator/component-decorative-pool.webp';
 import componentLargeOpenings from '@/assets/calculator/component-large-openings.webp';
@@ -91,7 +92,13 @@ export const COST_CALCULATOR_STEPS: StepDefinition[] = [
     title: 'אילו מרכיבים תרצו בבית?',
     subtitle: 'אפשר לבחור יותר מאפשרות אחת, או אף אחת.',
     options: [
-      { value: 'pool', label: 'בריכה', image: componentPool },
+      { value: 'pool', label: 'בריכה', sublabel: 'בריכת שחייה רגילה', image: componentPool },
+      {
+        value: 'luxury_pool',
+        label: 'בריכה יוקרתית',
+        sublabel: 'גדולה, עם ג׳קוזי ואלמנטים',
+        image: componentLuxuryPool,
+      },
       { value: 'elevator', label: 'מעלית', image: componentElevator },
       { value: 'decorative_pool', label: 'בריכת נוי', image: componentDecorativePool },
       { value: 'large_openings', label: 'מפתחים גדולים', image: componentLargeOpenings },
