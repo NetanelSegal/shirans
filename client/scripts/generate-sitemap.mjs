@@ -33,6 +33,7 @@ const STATIC_PAGES = [
   { path: '/about', priority: '0.8' },
   { path: '/contact', priority: '0.7' },
   { path: '/calculator', priority: '0.8' },
+  { path: '/consultations', priority: '0.8' },
   { path: '/blog', priority: '0.8' },
   { path: '/privacy', priority: '0.3' },
 ];

@@ -39,6 +39,7 @@ const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Blog = lazy(() => import('./pages/Blog'));
 const Article = lazy(() => import('./pages/Article'));
 const Privacy = lazy(() => import('./pages/Privacy'));
+const Consultations = lazy(() => import('./pages/Consultations'));
 const ArticlesManagement = lazy(() => import('./pages/Admin/ArticlesManagement'));
 const CalculatorLeadsManagement = lazy(
   () => import('./pages/Admin/CalculatorLeadsManagement')
@@ -119,6 +120,12 @@ export const appRoutes = [
   {
     path: 'blog/:slug',
     element: <Article />,
+    notNavigateable: true,
+  },
+  {
+    path: 'consultations',
+    title: 'פגישות במחיר קבוע',
+    element: <Consultations />,
     notNavigateable: true,
   },
   {

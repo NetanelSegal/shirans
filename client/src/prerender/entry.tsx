@@ -5,6 +5,7 @@ import { aboutHero, aboutServices, aboutStory, aboutVision } from '@/data/about-
 import { content as processSteps } from '@/data/process-info';
 import { SERVICE_PAGES, type ServicePage } from '@/data/service-pages';
 import { getServiceGuide } from '@/data/service-guides';
+import { FIXED_PRICE_GROUPS } from '@/data/fixed-price-services';
 import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from '@/data/privacy-policy';
 import { fallbackTestimonials } from '@/data/shiran.testimonials';
 import { EXPERIENCE_STATS, homeAbout, homeFaq, homeHero } from '@/data/home-content';
@@ -348,6 +349,25 @@ export function staticPages(): PrerenderedPage[] {
       <>
         <h1 className='text-h1'>מחשבון אומדן עלות לבניית בית פרטי</h1>
         <p className='text-lead text-ink-muted'>{getPageMeta('/calculator').description}</p>
+      </>,
+    ),
+    simplePage(
+      '/consultations',
+      'פגישות במחיר קבוע',
+      <>
+        <h1 className='text-h1'>פגישות ושירותים במחיר קבוע</h1>
+        <p className='text-lead text-ink-muted'>{getPageMeta('/consultations').description}</p>
+        {FIXED_PRICE_GROUPS.map((group) => (
+          <Block key={group.id} title={group.title}>
+            <ul className='flex flex-col gap-2'>
+              {group.services.map((service) => (
+                <li key={service.id}>
+                  {service.title}: {service.prices.map((price) => `${price.label ? `${price.label} ` : ''}${price.amount.toLocaleString('he-IL')} ₪`).join(', ')}. {service.forWho}
+                </li>
+              ))}
+            </ul>
+          </Block>
+        ))}
       </>,
     ),
     simplePage(
