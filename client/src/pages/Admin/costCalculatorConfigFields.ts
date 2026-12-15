@@ -82,36 +82,38 @@ export const COST_CALCULATOR_CONFIG_GROUPS: ConfigGroup[] = [
     ],
   },
   {
-    title: 'תוספת נגרות',
-    description: 'סכום קבוע שמתווסף בסוף החישוב, לא מקדם.',
+    title: 'תוספת נגרות (למ״ר)',
+    description: 'מחיר למ״ר בנוי, מוכפל בשטח הבית ומתווסף בסוף החישוב.',
     fields: [
-      shekels('carpentryAddons.ready', CARPENTRY_LABELS.ready),
-      shekels('carpentryAddons.custom', CARPENTRY_LABELS.custom),
+      shekels('carpentryPerSqm.ready', CARPENTRY_LABELS.ready),
+      shekels('carpentryPerSqm.custom', CARPENTRY_LABELS.custom),
     ],
   },
   {
-    title: 'תוספת עיצוב פנים',
+    title: 'תוספת עיצוב פנים (למ״ר)',
     fields: [
-      shekels('interiorDesignAddons.none', INTERIOR_DESIGN_LABELS.none),
-      shekels('interiorDesignAddons.partial', INTERIOR_DESIGN_LABELS.partial),
-      shekels('interiorDesignAddons.full', INTERIOR_DESIGN_LABELS.full),
+      shekels('interiorDesignPerSqm.none', INTERIOR_DESIGN_LABELS.none),
+      shekels('interiorDesignPerSqm.partial', INTERIOR_DESIGN_LABELS.partial),
+      shekels('interiorDesignPerSqm.full', INTERIOR_DESIGN_LABELS.full),
     ],
   },
   {
     title: 'תוספת רכיבים',
-    description: 'נבחרים כמה שרוצים, והסכומים מצטברים.',
+    description:
+      'נבחרים כמה שרוצים, והסכומים מצטברים. פתחים גדולים מחושבים למ״ר, השאר סכום קבוע.',
     fields: [
       shekels('componentAddons.pool', COMPONENT_LABELS.pool),
+      shekels('componentAddons.luxury_pool', COMPONENT_LABELS.luxury_pool),
       shekels('componentAddons.elevator', COMPONENT_LABELS.elevator),
       shekels('componentAddons.decorative_pool', COMPONENT_LABELS.decorative_pool),
-      shekels('componentAddons.large_openings', COMPONENT_LABELS.large_openings),
+      shekels('largeOpeningsPerSqm', `${COMPONENT_LABELS.large_openings} (למ״ר)`),
       shekels('componentAddons.landscaping', COMPONENT_LABELS.landscaping),
     ],
   },
   {
     title: 'הצגת התוצאה',
     description:
-      'האומדן מעוגל לעשרת אלפים הקרובים ומוצג לפני מע״מ. אין כאן שדה לעריכה — העיגול קבוע, והוא מה שמבדיל בין אומדן להצעת מחיר.',
+      'האומדן מעוגל למאה אלף הקרובים ומוצג לפני מע״מ. אין כאן שדה לעריכה — העיגול קבוע, והוא מה שמבדיל בין אומדן להצעת מחיר.',
     // No fields: `vatMultiplier` is stored for reference and read by nothing,
     // and an editable control invites changing a number that has no effect.
     fields: [],

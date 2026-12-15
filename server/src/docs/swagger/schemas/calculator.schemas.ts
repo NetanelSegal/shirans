@@ -2,7 +2,7 @@ const answerEnums = {
   projectStage: ['has_plot', 'buying_plot', 'searching_plot', 'exploring'],
   region: ['north', 'center', 'south'],
   levels: ['one', 'two', 'three_with_basement'],
-  components: ['pool', 'elevator', 'decorative_pool', 'large_openings', 'landscaping', 'other'],
+  components: ['pool', 'luxury_pool', 'elevator', 'decorative_pool', 'large_openings', 'landscaping', 'other'],
   finishLevel: ['standard', 'high', 'premium'],
   carpentry: ['ready', 'custom'],
   interiorDesign: ['none', 'partial', 'full'],
@@ -50,7 +50,7 @@ export const calculatorSchemas = {
       ...answerProperties,
       estimate: {
         type: 'integer',
-        description: 'Computed server-side and rounded to the nearest 10,000',
+        description: 'Computed server-side and rounded to the nearest 100,000',
       },
       isRead: { type: 'boolean' },
       createdAt: { type: 'string', format: 'date-time' },
@@ -72,7 +72,7 @@ export const calculatorSchemas = {
   CalculatorConfig: {
     type: 'object',
     description:
-      'One number per factor, and one number out. The estimate is rounded to the nearest 10,000 and shown pre-VAT.',
+      'One number per factor, and one number out. The estimate is rounded to the nearest 100,000 and shown pre-VAT.',
     properties: {
       builtAreaSqmRange: {
         type: 'object',
@@ -83,9 +83,12 @@ export const calculatorSchemas = {
       regionMultipliers: multipliers(answerEnums.region),
       levelsMultipliers: multipliers(answerEnums.levels),
       finishMultipliers: multipliers(answerEnums.finishLevel),
-      carpentryAddons: multipliers(answerEnums.carpentry),
-      interiorDesignAddons: multipliers(answerEnums.interiorDesign),
-      componentAddons: multipliers(answerEnums.components),
+      carpentryPerSqm: multipliers(answerEnums.carpentry),
+      interiorDesignPerSqm: multipliers(answerEnums.interiorDesign),
+      largeOpeningsPerSqm: { type: 'number', description: 'Added per built sqm when large openings are chosen' },
+      componentAddons: multipliers(
+        answerEnums.components.filter((c) => c !== 'large_openings'),
+      ),
       vatMultiplier: {
         type: 'number',
         description: 'Kept for reference; the displayed estimate is pre-VAT',

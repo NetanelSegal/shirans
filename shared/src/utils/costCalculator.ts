@@ -27,20 +27,23 @@ export const DEFAULT_COST_CALCULATOR_CONFIG: CostCalculatorConfig = {
     high: 1.3,
     premium: 1.65,
   },
-  carpentryAddons: {
-    ready: 45_000,
-    custom: 115_000,
+  // Per built m². Large openings: 115,000 ₪ on a 350 m² house (Shiran).
+  // Carpentry and interior design are provisional until Shiran gives figures.
+  carpentryPerSqm: {
+    ready: 180,
+    custom: 460,
   },
-  interiorDesignAddons: {
+  interiorDesignPerSqm: {
     none: 0,
-    partial: 75_000,
-    full: 225_000,
+    partial: 300,
+    full: 900,
   },
+  largeOpeningsPerSqm: 330,
   componentAddons: {
-    pool: 250_000,
+    pool: 300_000,
+    luxury_pool: 500_000,
     elevator: 200_000,
     decorative_pool: 45_000,
-    large_openings: 115_000,
     landscaping: 225_000,
     other: 0,
   },
@@ -60,7 +63,8 @@ function roundToNearest(value: number, step = 100_000): number {
 }
 
 /**
- * Area × rate, scaled by the multiplier questions, plus the flat add-ons.
+ * Area × rate, scaled by the multiplier questions, plus the add-ons: some
+ * per m² (carpentry, interior design, large openings), the rest flat.
  * Pre-VAT.
  */
 export function calculateCost(
@@ -75,13 +79,22 @@ export function calculateCost(
     config.levelsMultipliers[answers.levels] *
     config.finishMultipliers[answers.finishLevel];
 
-  const addons =
-    config.carpentryAddons[answers.carpentry] +
-    config.interiorDesignAddons[answers.interiorDesign] +
-    answers.components.reduce(
-      (sum, component) => sum + config.componentAddons[component],
-      0,
-    );
+  const perSqm =
+    config.carpentryPerSqm[answers.carpentry] +
+    config.interiorDesignPerSqm[answers.interiorDesign] +
+    (answers.components.includes('large_openings')
+      ? config.largeOpeningsPerSqm
+      : 0);
+
+  const flat = answers.components.reduce(
+    (sum, component) =>
+      component === 'large_openings'
+        ? sum
+        : sum + config.componentAddons[component],
+    0,
+  );
+
+  const addons = answers.builtAreaSqm * perSqm + flat;
 
   return roundToNearest(scaled + addons);
 }
