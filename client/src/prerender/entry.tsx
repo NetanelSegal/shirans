@@ -5,7 +5,13 @@ import { aboutHero, aboutServices, aboutStory, aboutVision } from '@/data/about-
 import { content as processSteps } from '@/data/process-info';
 import { SERVICE_PAGES, type ServicePage } from '@/data/service-pages';
 import { getServiceGuide } from '@/data/service-guides';
-import { FIXED_PRICE_GROUPS } from '@/data/fixed-price-services';
+import {
+  FIXED_PRICE_SERVICES,
+  SHARED_FAQ,
+  STAGES,
+  offerPath,
+  servicesInStage,
+} from '@/data/fixed-price-services';
 import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from '@/data/privacy-policy';
 import { fallbackTestimonials } from '@/data/shiran.testimonials';
 import { EXPERIENCE_STATS, homeAbout, homeFaq, homeHero } from '@/data/home-content';
@@ -355,20 +361,57 @@ export function staticPages(): PrerenderedPage[] {
       '/consultations',
       'פגישות במחיר קבוע',
       <>
-        <h1 className='text-h1'>פגישות ושירותים במחיר קבוע</h1>
+        <h1 className='text-h1'>פגישות במחיר קבוע</h1>
         <p className='text-lead text-ink-muted'>{getPageMeta('/consultations').description}</p>
-        {FIXED_PRICE_GROUPS.map((group) => (
-          <Block key={group.id} title={group.title}>
+        {STAGES.map((stage) => (
+          <Block key={stage.id} title={stage.label}>
+            <p className='text-body text-ink-muted'>{stage.hint}</p>
             <ul className='flex flex-col gap-2'>
-              {group.services.map((service) => (
-                <li key={service.id}>
-                  {service.title}: {service.prices.map((price) => `${price.label ? `${price.label} ` : ''}${price.amount.toLocaleString('he-IL')} ₪`).join(', ')}. {service.forWho}
+              {servicesInStage(stage.id).map((service) => (
+                <li key={service.slug}>
+                  <a href={offerPath(service)}>{service.title}</a>: {service.short}
                 </li>
               ))}
             </ul>
           </Block>
         ))}
       </>,
+    ),
+    ...FIXED_PRICE_SERVICES.map((service) =>
+      simplePage(
+        offerPath(service) as StaticPagePath,
+        service.title,
+        <>
+          <h1 className='text-h1'>{service.title}</h1>
+          <p className='text-lead text-ink-muted'>{service.subtitle}</p>
+          <p className='text-body'>
+            {service.prices
+              .map((price) => `${price.label ? `${price.label}: ` : ''}${price.amount.toLocaleString('he-IL')} ₪`)
+              .join(' · ')}{' '}
+            · {service.format}
+          </p>
+          <Block title={service.intro.title}>
+            <Paragraphs items={service.intro.body} />
+          </Block>
+          <Block title='מה מקבלים'>
+            <ul className='flex flex-col gap-2'>
+              {service.includes.map((item) => (
+                <li key={item.title}>
+                  {item.title}: {item.description}
+                </li>
+              ))}
+            </ul>
+          </Block>
+          <Block title='שאלות נפוצות'>
+            {[...service.faq, ...SHARED_FAQ].map((item) => (
+              <div key={item.question}>
+                <h3 className='text-h3'>{item.question}</h3>
+                <p className='text-body text-ink-muted'>{item.answer}</p>
+              </div>
+            ))}
+          </Block>
+        </>,
+      ),
     ),
     simplePage(
       '/privacy',

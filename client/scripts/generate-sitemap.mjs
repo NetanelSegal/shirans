@@ -34,6 +34,7 @@ const STATIC_PAGES = [
   { path: '/contact', priority: '0.7' },
   { path: '/calculator', priority: '0.8' },
   { path: '/consultations', priority: '0.8' },
+  ...['consultation', 'plot-check', 'plan-second-opinion', 'kitchen-planning', 'carpentry-planning', 'bathroom-planning', 'lighting-plan', 'facade-materials', 'suppliers-day'].map((slug) => ({ path: `/consultations/${slug}`, priority: '0.7' })),
   { path: '/blog', priority: '0.8' },
   { path: '/privacy', priority: '0.3' },
 ];
