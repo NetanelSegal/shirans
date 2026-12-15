@@ -25,6 +25,11 @@ import {
   type FixedPriceService,
 } from '@/data/fixed-price-services';
 import Testimonials from '@/pages/Home/components/Testimonials';
+import { getOfferLanding } from '@/data/offer-landings';
+import { MistakesSection } from '@/components/FixedPriceServices/landing/MistakesSection';
+import { GallerySection } from '@/components/FixedPriceServices/landing/GallerySection';
+import { PackagesSection } from '@/components/FixedPriceServices/landing/PackagesSection';
+import { StickyOrderBar } from '@/components/FixedPriceServices/landing/StickyOrderBar';
 import { cn } from '@/lib/cn';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -40,6 +45,9 @@ function OfferPage({ service }: { service: FixedPriceService }) {
   const orderHref = buildWhatsAppHref(buildOrderMessage(service));
   const faq = [...service.faq, ...SHARED_FAQ];
   const related = servicesInStage(service.stage).filter((s) => s.slug !== service.slug);
+  /** A promoted service gets the selling blocks; the rest keep the plain page. */
+  const landing = getOfferLanding(service.slug);
+  const fromPrice = service.prices.length > 1;
 
   return (
     <>
@@ -48,11 +56,12 @@ function OfferPage({ service }: { service: FixedPriceService }) {
       <PageHero
         titleId={`${service.slug}-hero-title`}
         image={SITE_IMAGES[service.image]}
-        title={service.title}
+        title={landing?.headline ?? service.title}
         subtitle={service.subtitle}
+        size={landing ? 'tall' : 'page'}
       >
         <p className='flex flex-wrap items-baseline gap-x-3 gap-y-1 text-on-dark'>
-          {service.prices.length > 1 && <span className='text-small text-on-dark/85'>החל מ-</span>}
+          {fromPrice && <span className='text-small text-on-dark/85'>החל מ-</span>}
           <ShekelAmount value={service.prices[0].amount} className='text-h2' />
           <span className='text-small text-on-dark/85'>{service.format}</span>
         </p>
@@ -64,10 +73,19 @@ function OfferPage({ service }: { service: FixedPriceService }) {
             </li>
           ))}
         </ul>
-        <ButtonLink to={orderHref} variant='light' className='mt-3 self-start'>
-          להזמנה בוואטסאפ
-        </ButtonLink>
+        <div className='mt-3 flex flex-wrap gap-3'>
+          <ButtonLink to={orderHref} variant='light'>
+            להזמנה בוואטסאפ
+          </ButtonLink>
+          {landing && (
+            <a href='#packages' className={buttonStyles({ variant: 'outline' })}>
+              לחבילות ולמחירים
+            </a>
+          )}
+        </div>
       </PageHero>
+
+      {landing && <MistakesSection id={`${service.slug}-mistakes-heading`} mistakes={landing.mistakes} />}
 
       {/* Why it matters. */}
       <Section aria-labelledby={`${service.slug}-intro-heading`}>
@@ -90,7 +108,17 @@ function OfferPage({ service }: { service: FixedPriceService }) {
         </EnterAnimation>
       </Section>
 
+      {landing && (
+        <GallerySection
+          id={`${service.slug}-gallery-heading`}
+          gallery={landing.gallery}
+          beforeAfter={landing.beforeAfter}
+        />
+      )}
+      {landing && <PackagesSection id={`${service.slug}-packages-heading`} packages={landing.packages} />}
+
       {/* What you get. */}
+      {!landing && (
       <Section tone='soft' aria-labelledby={`${service.slug}-includes-heading`}>
         <EnterAnimation>
           <SectionHeading id={`${service.slug}-includes-heading`} title='מה מקבלים' className='mb-10 md:mb-14' />
@@ -110,11 +138,16 @@ function OfferPage({ service }: { service: FixedPriceService }) {
           </ul>
         </EnterAnimation>
       </Section>
+      )}
 
       {/* How it works, beside the price. */}
-      <Section aria-labelledby={`${service.slug}-steps-heading`}>
+      <Section
+        tone={landing ? 'soft' : 'surface'}
+        container={landing ? 'narrow' : 'default'}
+        aria-labelledby={`${service.slug}-steps-heading`}
+      >
         <EnterAnimation>
-          <div className='grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:gap-16'>
+          <div className={cn('grid gap-12', !landing && 'lg:grid-cols-[1.2fr_1fr] lg:gap-16')}>
             <div>
               <SectionHeading
                 id={`${service.slug}-steps-heading`}
@@ -138,6 +171,7 @@ function OfferPage({ service }: { service: FixedPriceService }) {
               </ol>
             </div>
 
+            {!landing && (
             <aside
               aria-labelledby={`${service.slug}-price-heading`}
               className='flex flex-col gap-5 self-start bg-primary-deep p-7 text-on-dark md:p-9'
@@ -162,6 +196,7 @@ function OfferPage({ service }: { service: FixedPriceService }) {
                 להזמנה בוואטסאפ
               </a>
             </aside>
+            )}
           </div>
         </EnterAnimation>
       </Section>
@@ -177,6 +212,23 @@ function OfferPage({ service }: { service: FixedPriceService }) {
         <SectionHeading id={`${service.slug}-faq-heading`} title='שאלות נפוצות' align='start' className='mb-8' />
         <Faq items={faq} />
       </Section>
+
+      {landing && (
+        <Section tone='dark' aria-labelledby={`${service.slug}-closing-heading`}>
+          <div className='flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between'>
+            <SectionHeading
+              id={`${service.slug}-closing-heading`}
+              tone='dark'
+              title={landing.closing.title}
+              subtitle={landing.closing.body}
+              align='start'
+            />
+            <ButtonLink to={orderHref} variant='light' size='lg' className='shrink-0'>
+              להזמנה בוואטסאפ
+            </ButtonLink>
+          </div>
+        </Section>
+      )}
 
       {related.length > 0 && (
         <Section tone='soft' aria-labelledby={`${service.slug}-related-heading`}>
@@ -200,6 +252,8 @@ function OfferPage({ service }: { service: FixedPriceService }) {
           </ul>
         </Section>
       )}
+
+      {landing && <StickyOrderBar amount={service.prices[0].amount} from={fromPrice} href={orderHref} />}
     </>
   );
 }
