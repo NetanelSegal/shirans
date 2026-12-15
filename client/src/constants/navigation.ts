@@ -8,6 +8,7 @@ export const NAV_ITEMS = [
   { label: 'התהליך', to: '/process' },
   { label: 'פרויקטים', to: '/projects' },
   { label: 'מרכז הידע', to: '/blog' },
+  { label: 'מחשבון עלויות', to: '/calculator' },
   { label: 'צור קשר', to: '/contact' },
 ] as const;
 

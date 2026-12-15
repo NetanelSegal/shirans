@@ -48,14 +48,14 @@ export const DEFAULT_COST_CALCULATOR_CONFIG: CostCalculatorConfig = {
 };
 
 /**
- * Round to the nearest 10k.
+ * Round to the nearest 100k (Shiran asked for round figures like 3,500,000).
  *
  * This is the only thing left signalling that the figure is an estimate rather
  * than a quote, now that the result is a single number instead of a range — so
  * it matters more than it looks. A figure like 4,017,350 reads as something
- * that was priced; 4,020,000 reads as something that was assessed.
+ * that was priced; 4,000,000 reads as something that was assessed.
  */
-function roundToNearest(value: number, step = 10_000): number {
+function roundToNearest(value: number, step = 100_000): number {
   return Math.round(value / step) * step;
 }
 
