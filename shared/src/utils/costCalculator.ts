@@ -27,16 +27,17 @@ export const DEFAULT_COST_CALCULATOR_CONFIG: CostCalculatorConfig = {
     high: 1.3,
     premium: 1.65,
   },
-  // Per built m². Large openings: 115,000 ₪ on a 350 m² house (Shiran).
-  // Carpentry and interior design are provisional until Shiran gives figures.
+  // Per built m², from Shiran's figures for a 350 m² house (Dec 2026):
+  // carpentry incl. kitchen 200k ready / 350k custom; interior design 120k
+  // partial / 240k full; large openings 115k.
   carpentryPerSqm: {
-    ready: 180,
-    custom: 460,
+    ready: 571,
+    custom: 1_000,
   },
   interiorDesignPerSqm: {
     none: 0,
-    partial: 300,
-    full: 900,
+    partial: 343,
+    full: 686,
   },
   largeOpeningsPerSqm: 330,
   componentAddons: {

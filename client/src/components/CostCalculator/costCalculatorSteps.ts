@@ -122,7 +122,7 @@ export const COST_CALCULATOR_STEPS: StepDefinition[] = [
     id: 'carpentry',
     layout: 'image-grid',
     title: 'איזו נגרות תרצו בבית?',
-    subtitle: 'הנגרות היא חלק משמעותי מהאופי ומהעלויות.',
+    subtitle: 'כולל מטבח. הנגרות היא חלק משמעותי מהאופי ומהעלויות.',
     options: [
       { value: 'ready', label: 'נגרות מוכנה', sublabel: 'סטנדרטית', image: carpentryReady },
       { value: 'custom', label: 'נגרות בהתאמה אישית', image: carpentryCustom },
