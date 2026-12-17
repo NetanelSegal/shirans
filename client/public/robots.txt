@@ -1,18 +1,16 @@
 # robots.txt for shiran-gilad.com
-# Shirans portfolio website
+#
+# Everything public is open to search engines and AI assistants. The site's
+# JavaScript and CSS (/assets) must stay open too: Google renders the pages
+# with them, and blocking them hides the content.
 
 User-agent: *
 Allow: /
-Allow: /process
-Allow: /projects
-Allow: /contact
-Allow: /calculator
 
-# Block admin and auth areas from indexing
+# Admin, sign-in and personal pages: nothing here belongs in search results.
 Disallow: /admin
-Disallow: /assets
 Disallow: /login
 Disallow: /register
+Disallow: /calculator/result
 
-# Sitemap location
 Sitemap: https://shiran-gilad.com/sitemap.xml

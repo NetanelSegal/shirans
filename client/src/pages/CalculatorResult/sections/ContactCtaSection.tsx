@@ -25,7 +25,7 @@ export function ContactCtaSection({
       <h2 className="text-h3 text-ink">{title}</h2>
       <p className="mt-3 text-ink-muted">{subtitle}</p>
 
-      <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+      <div className="mt-6 flex flex-col gap-3 sm:flex-row" data-track-placement="calculator_result">
         {/* The links are styled as buttons rather than wrapping one: a
             <button> inside an <a> is invalid and reads as two controls. */}
         <a
