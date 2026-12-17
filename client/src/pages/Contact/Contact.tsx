@@ -52,7 +52,7 @@ export default function Contact() {
             </div>
 
             {/* The two quickest ways in, before any form. */}
-            <div className='flex flex-col gap-3 sm:flex-row'>
+            <div className='flex flex-col gap-3 sm:flex-row' data-track-placement='contact_page'>
               <a
                 href={WHATSAPP_HREF}
                 target='_blank'

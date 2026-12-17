@@ -24,6 +24,7 @@
 - **Service pages (Sep 2026):** Five pages from Shiran's designs at their own URLs, rendered by one template from `client/src/data/service-pages.ts`; service cards link to them.
 - **Knowledge centre (Sep 2026):** `Article` model and `/api/articles` (merged to `main` in PR #79, deployed to Railway); `/blog`, `/blog/:slug` and `/admin/articles` with a TipTap editor on the redesign branch. Hebrew slugs, server-side HTML sanitisation, Article/BreadcrumbList/FAQPage JSON-LD, a static share page per article.
 - **SEO brief (Sep 2026):** Titles, descriptions and H1s per [the brief](../03-PRDs/seo-brief.md); service pages and articles in the sitemap.
+- **SEO and tracking checklist (Dec 2026):** `robots.txt` no longer blocks `/assets` (Google needs the JS/CSS to render); `llms.txt` for AI assistants, rebuilt each build by `client/scripts/generate-llms.mjs`; one listener in `lib/analytics.ts` sends `contact_click` for every WhatsApp, phone and email link; Font Awesome loads in the admin only. GTM/GA4 still off until `VITE_GTM_ID` is set in Netlify.
 
 ## Current Focus
 - **Redesign awaiting go-live:** PR [#78](https://github.com/NetanelSegal/shirans/pull/78) (`redesign/design-language`) holds the redesign, the service pages and the knowledge-centre client. It is reviewed on its deploy preview, `deploy-preview-78--shirans.netlify.app`, and **not merged to `main`**. Open items from Shiran are listed at the end of [the review](../08-Feedback/2026-09-shiran-review.md#still-open).
