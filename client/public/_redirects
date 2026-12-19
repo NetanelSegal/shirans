@@ -15,6 +15,7 @@
 /register /index.html  200
 /calculator/*  /index.html  200
 
-# Anything else is not a page: the app still shows its "not found" screen, but with
-# a 404 status, so search engines stop indexing made-up URLs as copies of the home page.
-/*  /404.html  404
+# Anything else is not a page. There is deliberately no `/*  /404.html  404` rule here:
+# Netlify already answers any path without a file, rule or function with dist/404.html
+# and a 404 status (the app still shows its "not found" screen), and a catch-all rule
+# would be matched before netlify/functions/page-fallback.mjs ever ran.
