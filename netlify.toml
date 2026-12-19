@@ -4,7 +4,9 @@
   base = "."
 
 [build.environment]
-  NODE_VERSION = "20"
+  # 22, not 20: the functions run on the build's Node version, and the article
+  # sanitizer's dependencies (jsdom) need Node 22's require() of ES modules.
+  NODE_VERSION = "22"
   # Ensure Rollup platform binaries install on Linux (npm optional-deps bug #4828)
   NPM_FLAGS = "--include=optional"
 
