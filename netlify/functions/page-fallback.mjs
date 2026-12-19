@@ -35,6 +35,8 @@ const html = (body, status, cacheSeconds) =>
     headers: {
       'Content-Type': 'text/html; charset=UTF-8',
       'Cache-Control': 'public, max-age=0, must-revalidate',
+      // Says which pages came from here rather than from the build, for checking with curl.
+      'X-Rendered-By': 'page-fallback',
       // Cached at Netlify's edge, so the API is asked at most once per page every few minutes.
       'Netlify-CDN-Cache-Control': `public, durable, s-maxage=${cacheSeconds}, stale-while-revalidate=86400`,
     },
