@@ -7,3 +7,14 @@
   NODE_VERSION = "20"
   # Ensure Rollup platform binaries install on Linux (npm optional-deps bug #4828)
   NPM_FLAGS = "--include=optional"
+
+# Two small functions (netlify/functions) keep search engines in step with the
+# admin between deploys: page-fallback renders an article or project published
+# since the last build, and sitemap serves /sitemap.xml live. Both bundle the
+# build's prerender output (client/dist-prerender), so they need the build first.
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # Sanitizes article HTML with jsdom, which reads its own files at runtime and
+  # breaks when bundled; shipped as a regular dependency instead.
+  external_node_modules = ["isomorphic-dompurify"]

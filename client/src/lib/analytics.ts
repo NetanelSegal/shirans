@@ -63,17 +63,42 @@ export function initAnalytics(): void {
   window.dataLayer = window.dataLayer ?? [];
   const { gtmId, ga4Id, adsId } = envConfig.analytics;
 
-  if (gtmId) {
-    startGtm(gtmId);
-    return;
-  }
-  startGtag([ga4Id, adsId].filter(Boolean));
+  if (gtmId) startGtm(gtmId);
+  else startGtag([ga4Id, adsId].filter(Boolean));
+
+  document.addEventListener('click', handleContactLinkClick, { capture: true });
 }
 
-export type ContactChannelKind = 'whatsapp' | 'phone';
+export type ContactChannelKind = 'whatsapp' | 'phone' | 'email';
+
+/** Which contact channel a link opens, or null for any other link. */
+function contactChannelOf(href: string): ContactChannelKind | null {
+  if (href.startsWith('tel:')) return 'phone';
+  if (href.startsWith('mailto:')) return 'email';
+  if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) return 'whatsapp';
+  return null;
+}
 
 /**
- * Report a tap on a WhatsApp or call button. Not a lead by itself (the chat or
+ * One listener for every WhatsApp, call and email link on the site, so a new
+ * button anywhere (a page, an article body, the footer) is measured without
+ * remembering to wire it. A link can name where it sits with
+ * data-track-placement; otherwise the page path stands in.
+ */
+function handleContactLinkClick(event: MouseEvent): void {
+  const link = (event.target as Element | null)?.closest?.('a[href]');
+  if (!link) return;
+  const channel = contactChannelOf(link.getAttribute('href') ?? '');
+  if (!channel) return;
+  const placement =
+    link.closest('[data-track-placement]')?.getAttribute('data-track-placement') ??
+    window.location.pathname;
+  trackContactClick(channel, placement);
+}
+
+/**
+ * Report a tap on a WhatsApp, call or email link (sent for every such link by
+ * the listener above). Not a lead by itself (the chat or
  * call may never happen), so it is its own event: in GTM/GA4 it can be marked
  * as a secondary conversion.
  */
