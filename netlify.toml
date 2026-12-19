@@ -4,9 +4,7 @@
   base = "."
 
 [build.environment]
-  # 22, not 20: the functions run on the build's Node version, and the article
-  # sanitizer's dependencies (jsdom) need Node 22's require() of ES modules.
-  NODE_VERSION = "22"
+  NODE_VERSION = "20"
   # Ensure Rollup platform binaries install on Linux (npm optional-deps bug #4828)
   NPM_FLAGS = "--include=optional"
 
@@ -17,6 +15,3 @@
 [functions]
   directory = "netlify/functions"
   node_bundler = "esbuild"
-  # Sanitizes article HTML with jsdom, which reads its own files at runtime and
-  # breaks when bundled; shipped as a regular dependency instead.
-  external_node_modules = ["isomorphic-dompurify"]

@@ -25,6 +25,16 @@ import {
 export { BUILTIN_ARTICLES } from '@/data/builtin-articles';
 
 /**
+ * The project helpers netlify/functions/page-fallback.mjs needs, from this
+ * bundle rather than @shirans/shared's own build, whose schemas load jsdom.
+ */
+export {
+  cloudinaryShareImageUrl,
+  getMainImageUrl,
+  normalizeProjectResponse,
+} from '@shirans/shared';
+
+/**
  * Build-time HTML for crawlers.
  *
  * The site is a single-page app: without this, every page's HTML is an empty

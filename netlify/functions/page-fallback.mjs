@@ -15,7 +15,13 @@
  * slug the API doesn't know gets the real 404 page and status, so made-up
  * URLs stop being indexed as copies of the home page.
  */
-import { articlePage, projectPage } from '../../client/dist-prerender/entry.js';
+import {
+  articlePage,
+  cloudinaryShareImageUrl,
+  getMainImageUrl,
+  normalizeProjectResponse,
+  projectPage,
+} from '../../client/dist-prerender/entry.js';
 import { imageSize, meta, template } from '../../client/dist-prerender/build-data.mjs';
 import {
   articleRoute,
@@ -23,9 +29,6 @@ import {
   projectRoute,
   renderPageHtml,
 } from '../../client/scripts/page-html.mjs';
-import shared from '@shirans/shared';
-
-const { cloudinaryShareImageUrl, getMainImageUrl, normalizeProjectResponse } = shared;
 
 const API_ORIGIN = 'https://server-production-a5a6.up.railway.app';
 
