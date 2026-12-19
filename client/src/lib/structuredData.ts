@@ -16,7 +16,18 @@ import { absoluteUrl, buildCanonicalUrl, DEFAULT_OG_IMAGE } from '@/constants/se
 
 export const BUSINESS_ID = `${BASE_URL}/#business`;
 
-const ISRAEL = { '@type': 'Country', name: 'ישראל' };
+/**
+ * Where the studio works: the whole country, with the home region named
+ * first — Harish, where the office is, and the areas around it (the Sharon and
+ * Emek Hefer). Search engines use this for local results ("אדריכלית בחריש",
+ * "אדריכלית בשרון") without the site saying anything less than "all of Israel".
+ */
+const AREA_SERVED = [
+  { '@type': 'City', name: 'חריש' },
+  { '@type': 'AdministrativeArea', name: 'השרון' },
+  { '@type': 'AdministrativeArea', name: 'עמק חפר' },
+  { '@type': 'Country', name: 'ישראל' },
+];
 
 const business = {
   '@type': 'ProfessionalService',
@@ -31,8 +42,13 @@ const business = {
   telephone: PHONE_DISPLAY,
   email: EMAIL,
   founder: { '@type': 'Person', name: 'שירן גלעד', jobTitle: 'אדריכלית ומעצבת פנים' },
-  address: { '@type': 'PostalAddress', addressLocality: 'חריש', addressCountry: 'IL' },
-  areaServed: ISRAEL,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'חריש',
+    addressRegion: 'מחוז חיפה',
+    addressCountry: 'IL',
+  },
+  areaServed: AREA_SERVED,
   knowsAbout: [
     'תכנון בית פרטי',
     'אדריכלות לבנייה פרטית',
@@ -94,7 +110,7 @@ export function serviceJsonLd({ name, description, path, faq }: ServiceJsonLdInp
       description,
       url: buildCanonicalUrl(path),
       provider: { '@id': BUSINESS_ID },
-      areaServed: ISRAEL,
+      areaServed: AREA_SERVED,
     },
     breadcrumbList([
       { name: 'שירותים', path: '/services' },

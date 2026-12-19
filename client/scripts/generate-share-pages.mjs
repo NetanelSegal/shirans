@@ -27,6 +27,12 @@ import { existsSync, readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createRequire } from 'node:module';
+import {
+  articleRoute,
+  NOT_FOUND_ROUTE,
+  projectRoute,
+  renderPageHtml,
+} from './page-html.mjs';
 
 const require = createRequire(import.meta.url);
 // @shirans/shared is built to CommonJS; load it the way Node expects.
@@ -45,13 +51,12 @@ const META = JSON.parse(
   readFileSync(join(CLIENT_DIR, 'src', 'constants', 'pageMeta.json'), 'utf8'),
 );
 
-const BASE_URL = 'https://shiran-gilad.com';
-const OG_LOCALE = 'he_IL';
 const API_ORIGIN =
   process.env.SHARE_PAGES_API_ORIGIN ??
   'https://server-production-a5a6.up.railway.app';
 const PROJECTS_API_URL = process.env.SHARE_PAGES_API_URL ?? `${API_ORIGIN}/api/projects`;
 const ARTICLES_API_URL = `${API_ORIGIN}/api/articles/published`;
+const IMAGE_SIZE = { width: SHARE_IMAGE_WIDTH, height: SHARE_IMAGE_HEIGHT };
 
 const log = (message) => console.log(`[share-pages] ${message}`);
 
@@ -60,65 +65,14 @@ const log = (message) => console.log(`[share-pages] ${message}`);
  * `vite build --ssr` into dist-prerender). Without it the pages still build,
  * with the link-preview tags only.
  */
-const PRERENDER_ENTRY = join(CLIENT_DIR, 'dist-prerender', 'entry.js');
+const PRERENDER_DIR = join(CLIENT_DIR, 'dist-prerender');
+const PRERENDER_ENTRY = join(PRERENDER_DIR, 'entry.js');
 async function loadPrerender() {
   if (!existsSync(PRERENDER_ENTRY)) {
     console.warn('[share-pages] dist-prerender/entry.js not found; pages get preview tags only.');
     return null;
   }
   return import(pathToFileURL(PRERENDER_ENTRY).href);
-}
-
-/** `<` escaped so article text can never close the script tag early. */
-const jsonForScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
-
-function escapeAttr(value) {
-  return String(value)
-    .replace(/&/g, '&amp;')
-    .replace(/"/g, '&quot;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-}
-
-function absoluteUrl(pathOrUrl) {
-  if (/^https?:\/\//.test(pathOrUrl)) return pathOrUrl;
-  return `${BASE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
-}
-
-function canonicalUrl(path) {
-  return path === '/' ? `${BASE_URL}/` : `${BASE_URL}${path}`;
-}
-
-/** Mirrors components/Seo/PageSeo.tsx — keep the two tag sets matching. */
-function buildHead({ path, title, description, image, imageAlt, noIndex }) {
-  const url = canonicalUrl(path);
-  const imageUrl = absoluteUrl(image ?? META.defaultImage);
-  const alt = imageAlt ?? META.defaultImageAlt;
-  const tag = (html) => `    ${html}`;
-  const meta = (attr, key, content) =>
-    tag(`<meta ${attr}="${key}" content="${escapeAttr(content)}" data-rh="true" />`);
-
-  return [
-    tag(`<title>${escapeAttr(title)}</title>`),
-    meta('name', 'description', description),
-    tag(`<link rel="canonical" href="${escapeAttr(url)}" data-rh="true" />`),
-    ...(noIndex ? [meta('name', 'robots', 'noindex, nofollow')] : []),
-    meta('property', 'og:site_name', META.siteName),
-    meta('property', 'og:title', title),
-    meta('property', 'og:description', description),
-    meta('property', 'og:type', 'website'),
-    meta('property', 'og:url', url),
-    meta('property', 'og:image', imageUrl),
-    meta('property', 'og:image:width', SHARE_IMAGE_WIDTH),
-    meta('property', 'og:image:height', SHARE_IMAGE_HEIGHT),
-    meta('property', 'og:image:alt', alt),
-    meta('property', 'og:locale', OG_LOCALE),
-    meta('name', 'twitter:card', 'summary_large_image'),
-    meta('name', 'twitter:title', title),
-    meta('name', 'twitter:description', description),
-    meta('name', 'twitter:image', imageUrl),
-    meta('name', 'twitter:image:alt', alt),
-  ].join('\n');
 }
 
 /**
@@ -129,19 +83,7 @@ function buildHead({ path, title, description, image, imageAlt, noIndex }) {
  * in Shiran's alerts. Found on the deploy preview; `vite preview` hid it.
  */
 function writeRoute(template, page) {
-  const { prerendered } = page;
-  // Marked like the meta tags, so react-helmet-async replaces them at runtime
-  // instead of adding its own copies beside them.
-  const jsonLd = (prerendered?.jsonLd ?? []).map(
-    (data) => `    <script type="application/ld+json" data-rh="true">${jsonForScript(data)}</script>`,
-  );
-  let html = template.replace('</head>', `${[buildHead(page), ...jsonLd].join('\n')}\n  </head>`);
-  if (prerendered?.html) {
-    if (!html.includes('<div id="root"></div>')) {
-      throw new Error('dist/index.html has no empty <div id="root"></div> to fill.');
-    }
-    html = html.replace('<div id="root"></div>', () => `<div id="root">${prerendered.html}</div>`);
-  }
+  const html = renderPageHtml(template, META, page, IMAGE_SIZE);
   /*
    * `filePath` exists for Hebrew slugs. A canonical URL has to be
    * percent-encoded, but the server decodes the request path before it looks
@@ -176,27 +118,9 @@ async function fetchProjectPages() {
     return payload
       .map(normalizeProjectResponse)
       .filter((project) => project?.id && project?.title)
-      .map((project) => {
-        const firstParagraph = String(project.description ?? '').split('\n')[0];
-        const imageUrl = cloudinaryShareImageUrl(getMainImageUrl(project.media));
-        return {
-          path: `/projects/${project.id}`,
-          // Same wording as pages/Project/Project.tsx.
-          title: `${project.title} - שירן גלעד אדריכלות ועיצוב פנים`,
-          description:
-            firstParagraph.length > 160
-              ? `${firstParagraph.substring(0, 160)}...`
-              : firstParagraph,
-          image: imageUrl || undefined,
-          imageAlt: project.title,
-          summary: {
-            id: project.id,
-            title: project.title,
-            description: project.description,
-            imageUrl: imageUrl || undefined,
-          },
-        };
-      });
+      .map((project) =>
+        projectRoute(project, cloudinaryShareImageUrl(getMainImageUrl(project.media))),
+      );
   } catch (error) {
     console.warn(`[share-pages] Projects API unavailable (${error.message}); project routes use the site-wide preview.`);
     return [];
@@ -218,27 +142,17 @@ async function fetchArticlePages() {
 
     return payload
       .filter((article) => article?.slug && article?.title)
-      .map((article) => {
-        const plain = String(article.excerpt ?? '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
-        return {
-          // Encoded for the canonical and og:url tags…
-          path: `/blog/${encodeURIComponent(article.slug)}`,
-          // …but written to disk under the raw slug the server will look up.
-          filePath: `/blog/${article.slug}`,
-          title: article.seoTitle || `${article.title} | ${META.siteName}`,
-          description: (article.seoDescription || plain).slice(0, 160),
-          image: article.coverImage || undefined,
-          imageAlt: article.coverImageAlt || article.title,
-          summary: { slug: article.slug, title: article.title, excerpt: article.excerpt },
-        };
-      });
+      .map((article) => articleRoute(META, article));
   } catch (error) {
     console.warn(`[share-pages] Articles API unavailable (${error.message}); article routes use the site-wide preview.`);
     return [];
   }
 }
 
-/** The list endpoint has no bodies, so each published article is fetched by slug. */
+/**
+ * The list endpoint has no bodies (nor dates and FAQ, which the Article and
+ * FAQPage JSON-LD need), so each published article is fetched by slug.
+ */
 async function attachArticleBodies(articlePages) {
   await Promise.all(
     articlePages.map(async (page) => {
@@ -247,7 +161,7 @@ async function attachArticleBodies(articlePages) {
         const response = await fetch(url, { headers: { Accept: 'application/json' } });
         if (!response.ok) throw new Error(`API responded with ${response.status}`);
         const article = await response.json();
-        page.summary.body = article.body ?? '';
+        Object.assign(page, articleRoute(META, article));
       } catch (error) {
         console.warn(`[share-pages] Body of "${page.summary.slug}" unavailable (${error.message}).`);
       }
@@ -277,16 +191,7 @@ async function main() {
     // API's, unless the admin already published one under the same slug.
     const apiSlugs = new Set(articlePages.map((p) => p.summary.slug));
     for (const article of prerender.BUILTIN_ARTICLES.filter((a) => !apiSlugs.has(a.slug))) {
-      articlePages.push({
-        path: `/blog/${encodeURIComponent(article.slug)}`,
-        filePath: `/blog/${article.slug}`,
-        title: article.seoTitle || `${article.title} | ${META.siteName}`,
-        description: (article.seoDescription || article.excerpt).slice(0, 160),
-        image: article.coverImage,
-        imageAlt: article.coverImageAlt || article.title,
-        builtin: true,
-        summary: { slug: article.slug, title: article.title, excerpt: article.excerpt, body: article.body },
-      });
+      articlePages.push({ ...articleRoute(META, article), builtin: true });
     }
     await attachArticleBodies(articlePages.filter((p) => !p.builtin));
     const byPath = new Map(prerender.staticPages().map((p) => [p.path, p]));
@@ -325,19 +230,38 @@ async function main() {
 
   // Served with a real 404 status for any URL that is not a page (see public/_redirects),
   // so search engines drop dead links instead of indexing them as copies of the home page.
-  const notFound = {
-    path: '/404',
-    title: '404 - דף לא נמצא | שירן גלעד אדריכלות ועיצוב פנים',
-    description: 'הדף שביקשת לא נמצא. חזור לעמוד הבית או עיין בפרויקטים שלנו.',
-    noIndex: true,
-  };
-  writeRoute(template, notFound);
+  writeRoute(template, NOT_FOUND_ROUTE);
 
   for (const page of others) writeRoute(template, page);
   writeRoute(template, home);
+  writeFunctionData(template);
 
   log(
     `Wrote ${others.length + 1} pages: ${staticPages.length} static, 1 result, ${projectPages.length} projects, ${articlePages.length} articles.`,
+  );
+}
+
+/**
+ * What netlify/functions needs from this build, as a module it can bundle:
+ * the untouched app template (an article published after this build is
+ * rendered into it on request), the site-wide copy, and this build's sitemap,
+ * served if the API is down when the live sitemap is asked for.
+ */
+function writeFunctionData(template) {
+  const sitemapPath = join(DIST_DIR, 'sitemap.xml');
+  const sitemapXml = existsSync(sitemapPath) ? readFileSync(sitemapPath, 'utf8') : '';
+  mkdirSync(PRERENDER_DIR, { recursive: true });
+  writeFileSync(
+    join(PRERENDER_DIR, 'build-data.mjs'),
+    [
+      '// Written by scripts/generate-share-pages.mjs. Do not edit.',
+      `export const template = ${JSON.stringify(template)};`,
+      `export const meta = ${JSON.stringify(META)};`,
+      `export const imageSize = ${JSON.stringify(IMAGE_SIZE)};`,
+      `export const buildSitemapXml = ${JSON.stringify(sitemapXml)};`,
+      '',
+    ].join('\n'),
+    'utf8',
   );
 }
 
