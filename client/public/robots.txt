@@ -3,6 +3,11 @@
 # Everything public is open to search engines and AI assistants. The site's
 # JavaScript and CSS (/assets) must stay open too: Google renders the pages
 # with them, and blocking them hides the content.
+#
+# One group for every crawler on purpose: Googlebot, Bingbot, OAI-SearchBot and
+# ChatGPT-User (ChatGPT search), GPTBot, PerplexityBot, ClaudeBot and the rest
+# all follow it. A named group would make that bot ignore this one entirely,
+# so add one only with the same Disallow lines repeated in it.
 
 User-agent: *
 Allow: /

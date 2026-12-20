@@ -11,7 +11,9 @@ import { EXPERIENCE_STATS, homeAbout, homeFaq, homeHero } from '@/data/home-cont
 import { SERVICES } from '@/constants/services';
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
 import { getPageMeta, type StaticPagePath } from '@/constants/pageMeta';
+import { BASE_URL } from '@/constants/urls';
 import {
+  BUSINESS_ID,
   breadcrumbJsonLd,
   businessJsonLd,
   faqJsonLd,
@@ -21,6 +23,16 @@ import {
 
 /** Articles that live in code; the build writes their pages like the API's. */
 export { BUILTIN_ARTICLES } from '@/data/builtin-articles';
+
+/**
+ * The project helpers netlify/functions/page-fallback.mjs needs, from this
+ * bundle rather than @shirans/shared's own build, whose schemas load jsdom.
+ */
+export {
+  cloudinaryShareImageUrl,
+  getMainImageUrl,
+  normalizeProjectResponse,
+} from '@shirans/shared';
 
 /**
  * Build-time HTML for crawlers.
@@ -432,6 +444,12 @@ export interface ArticleSummary {
   excerpt?: string | null;
   /** HTML from the admin's editor. */
   body?: string | null;
+  seoDescription?: string | null;
+  coverImage?: string | null;
+  publishedAt?: string | null;
+  createdAt?: string | null;
+  updatedAt?: string | null;
+  faq?: { question: string; answer: string }[] | null;
 }
 
 export function blogIndexPage(articles: ArticleSummary[]): PrerenderedPage {
@@ -457,12 +475,56 @@ export function blogIndexPage(articles: ArticleSummary[]): PrerenderedPage {
   );
 }
 
+const stripTags = (html: string | null | undefined) =>
+  String(html ?? '')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
 /**
  * The article body is the admin editor's HTML, the same HTML the React page
- * renders; it is inserted as is. Article JSON-LD is already set by the page.
+ * renders; it is inserted as is. The JSON-LD mirrors pages/Article/Article.tsx
+ * (Article, breadcrumb, FAQPage), so crawlers that don't run JavaScript get it
+ * too; at runtime the page's own copy replaces it.
  */
 export function articlePage(article: ArticleSummary): PrerenderedPage {
   const path = `/blog/${encodeURIComponent(article.slug)}`;
+  const url = `${BASE_URL}${path}`;
+  const faq = article.faq ?? [];
+  const graph: JsonLd[] = [
+    {
+      '@type': 'Article',
+      headline: article.title,
+      description: article.seoDescription || stripTags(article.excerpt),
+      ...(article.coverImage ? { image: article.coverImage } : {}),
+      ...(article.publishedAt || article.createdAt
+        ? { datePublished: article.publishedAt ?? article.createdAt }
+        : {}),
+      ...(article.updatedAt ? { dateModified: article.updatedAt } : {}),
+      author: { '@type': 'Person', name: 'שירן גלעד', url: `${BASE_URL}/about` },
+      publisher: { '@id': BUSINESS_ID },
+      mainEntityOfPage: url,
+      inLanguage: 'he-IL',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'עמוד הבית', item: `${BASE_URL}/` },
+        { '@type': 'ListItem', position: 2, name: 'מרכז הידע', item: `${BASE_URL}/blog` },
+        { '@type': 'ListItem', position: 3, name: article.title, item: url },
+      ],
+    },
+  ];
+  if (faq.length > 0) {
+    graph.push({
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+      })),
+    });
+  }
   return {
     path,
     html: render(
@@ -470,14 +532,19 @@ export function articlePage(article: ArticleSummary): PrerenderedPage {
         <a href='/blog'>חזרה למרכז הידע</a>
         <h1 className='text-h1'>{article.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: article.body ?? '' }} />
+        {faq.length > 0 && (
+          <section className='flex flex-col gap-4'>
+            <h2 className='text-h2'>שאלות נפוצות</h2>
+            {faq.map((item) => (
+              <div key={item.question} className='flex flex-col gap-2'>
+                <h3 className='text-h3'>{item.question}</h3>
+                <p className='text-body text-ink-muted'>{item.answer}</p>
+              </div>
+            ))}
+          </section>
+        )}
       </article>,
     ),
-    jsonLd: [
-      businessJsonLd(),
-      breadcrumbJsonLd([
-        { name: 'מגזין', path: '/blog' },
-        { name: article.title, path },
-      ]),
-    ],
+    jsonLd: [businessJsonLd(), { '@context': 'https://schema.org', '@graph': graph }],
   };
 }

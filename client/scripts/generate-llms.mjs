@@ -119,7 +119,7 @@ Shiran Gilad is an Israeli architect and interior designer specialising in priva
 - דוא"ל: Studioimpact.shiran@gmail.com
 - אינסטגרם: https://www.instagram.com/shiran_gilad/
 - טופס יצירת קשר: ${BASE_URL}/contact
-- אזור שירות: כל הארץ
+- אזור שירות: כל הארץ. המשרד בחריש, עם שירות צמוד באזור השרון ועמק חפר.
 
 ## שירותים
 
