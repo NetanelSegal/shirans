@@ -70,7 +70,7 @@ export default function Navbar({ overPhoto }: { overPhoto: boolean }) {
           </Link>
 
           <nav aria-label='ראשי' className='hidden lg:block'>
-            <ul className='flex items-center gap-5 xl:gap-8'>
+            <ul className='flex items-center gap-3.5 xl:gap-8'>
               {NAV_ITEMS.map(({ label, to }) => (
                 <li key={to}>
                   <NavLink

@@ -24,6 +24,8 @@ export const LEVELS = ['one', 'two', 'three_with_basement'] as const;
 
 export const COMPONENTS = [
   'pool',
+  /** Large, premium-finish pool with a jacuzzi and water features. */
+  'luxury_pool',
   'elevator',
   'decorative_pool',
   'large_openings',
@@ -144,17 +146,26 @@ export const costCalculatorConfigSchema = z.object({
     high: multiplier,
     premium: multiplier,
   }),
-  carpentryAddons: z.object({ ready: shekels, custom: shekels }),
-  interiorDesignAddons: z.object({
-    none: shekels,
-    partial: shekels,
-    full: shekels,
-  }),
+  /**
+   * Carpentry, interior design and large openings grow with the house, so
+   * they are priced per built m² (Shiran, Dec 2026). They replaced the flat
+   * `carpentryAddons` / `interiorDesignAddons` / `componentAddons.large_openings`
+   * amounts; a config stored before the change still parses, because zod drops
+   * the old keys and the new ones fall back to these defaults.
+   */
+  carpentryPerSqm: z
+    .object({ ready: shekels, custom: shekels })
+    .default({ ready: 571, custom: 1_000 }),
+  interiorDesignPerSqm: z
+    .object({ none: shekels, partial: shekels, full: shekels })
+    .default({ none: 0, partial: 343, full: 686 }),
+  largeOpeningsPerSqm: shekels.default(330),
+  /** Flat amounts, added once whatever the size of the house. */
   componentAddons: z.object({
     pool: shekels,
+    luxury_pool: shekels.default(500_000),
     elevator: shekels,
     decorative_pool: shekels,
-    large_openings: shekels,
     landscaping: shekels,
     other: shekels,
   }),

@@ -1,6 +1,13 @@
+import { CircleSlash } from 'lucide-react';
 import type { CalculatorComponent } from '@shirans/shared';
 import { ChoiceCard } from '../ChoiceCard';
 import type { MultiChoiceStep as MultiChoiceStepDefinition } from '../types';
+
+/** A house gets one pool: picking either kind drops the other. */
+const EXCLUSIVE_WITH: Partial<Record<CalculatorComponent, CalculatorComponent>> = {
+  pool: 'luxury_pool',
+  luxury_pool: 'pool',
+};
 
 interface MultiChoiceStepProps {
   step: MultiChoiceStepDefinition;
@@ -14,11 +21,12 @@ export function MultiChoiceStep({
   onChange,
 }: MultiChoiceStepProps) {
   const toggle = (option: CalculatorComponent) => {
-    onChange(
-      value.includes(option)
-        ? value.filter((item) => item !== option)
-        : [...value, option],
-    );
+    if (value.includes(option)) {
+      onChange(value.filter((item) => item !== option));
+      return;
+    }
+    const rival = EXCLUSIVE_WITH[option];
+    onChange([...value.filter((item) => item !== rival), option]);
   };
 
   return (
@@ -32,6 +40,15 @@ export function MultiChoiceStep({
           onSelect={() => toggle(option.value as CalculatorComponent)}
         />
       ))}
+      {/* An explicit way to say "none of these" — an empty list is a valid
+          answer, but without a card for it visitors thought they had to pick. */}
+      <ChoiceCard
+        option={{ value: 'none', label: 'ללא אלמנט מיוחד', icon: CircleSlash }}
+        variant="icon"
+        className="justify-center !text-center"
+        selected={value.length === 0}
+        onSelect={() => onChange([])}
+      />
     </div>
   );
 }
