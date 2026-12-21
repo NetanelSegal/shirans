@@ -9,7 +9,7 @@ import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from '@/data/privacy
 import { fallbackTestimonials } from '@/data/shiran.testimonials';
 import { EXPERIENCE_STATS, homeAbout, homeFaq, homeHero } from '@/data/home-content';
 import { SERVICES } from '@/constants/services';
-import { EMAIL, PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
+import { EMAIL, PHONE_DISPLAY, PHONE_HREF, SERVICE_AREA_LINE } from '@/constants/contact';
 import { getPageMeta, type StaticPagePath } from '@/constants/pageMeta';
 import { BASE_URL } from '@/constants/urls';
 import {
@@ -80,7 +80,8 @@ function Shell({ children }: { children: ReactNode }) {
       </nav>
       <main className='flex flex-col gap-10'>{children}</main>
       <footer className='mt-16 flex flex-col gap-2 text-small text-ink-muted'>
-        <p>שירן גלעד · אדריכלות ועיצוב פנים לבתים פרטיים · עבודה בכל הארץ</p>
+        <p>שירן גלעד · אדריכלות ועיצוב פנים לבתים פרטיים</p>
+        <p>{SERVICE_AREA_LINE}</p>
         <p>
           טלפון: <a href={PHONE_HREF}>{PHONE_DISPLAY}</a> · דוא״ל: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
         </p>

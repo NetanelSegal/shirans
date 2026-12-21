@@ -8,7 +8,7 @@ import { Photo } from '@/components/ui/Photo';
 import { Container } from '@/components/ui/Section';
 import { Rule } from '@/components/ui/SectionHeading';
 import { getPageMeta } from '@/constants/pageMeta';
-import { PHONE_HREF, WHATSAPP_HREF } from '@/constants/contact';
+import { PHONE_HREF, SERVICE_AREA_LINE, WHATSAPP_HREF } from '@/constants/contact';
 import { SITE_IMAGES } from '@/constants/siteImages';
 
 const PAGE_META = getPageMeta('/contact');
@@ -71,6 +71,7 @@ export default function Contact() {
             <div className='flex max-w-md flex-col gap-2'>
               <Rule className='bg-on-dark/40' />
               <ContactDetails tone='dark' compact />
+              <p className='text-small text-on-dark/85'>{SERVICE_AREA_LINE}</p>
             </div>
           </div>
 
