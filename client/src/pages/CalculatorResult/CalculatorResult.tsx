@@ -5,6 +5,7 @@ import Testimonials from '@/pages/Home/components/Testimonials';
 import resultCta from '@/assets/calculator/result-cta.webp';
 import { AboutShiranSection } from './sections/AboutShiranSection';
 import { ContactCtaSection } from './sections/ContactCtaSection';
+import { CostBreakdownSection } from './sections/CostBreakdownSection';
 import { ImagePanelSection } from './sections/ImagePanelSection';
 import { ResultHero } from './sections/ResultHero';
 import { StickyContactBar } from './sections/StickyContactBar';
@@ -50,7 +51,9 @@ export default function CalculatorResult() {
         noIndex
       />
 
-      <ResultHero estimate={result.estimate} />
+      <ResultHero estimate={result.estimate} answers={result.answers} />
+
+      <CostBreakdownSection estimate={result.estimate} answers={result.answers} />
 
       <WhatNowSection />
 
