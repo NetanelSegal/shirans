@@ -63,62 +63,41 @@ function roundToNearest(value: number, step = 100_000): number {
   return Math.round(value / step) * step;
 }
 
-/** One part of an estimate, before rounding. */
-export interface CostBreakdownItem {
-  /** `construction`, `carpentry`, `interiorDesign`, or a component value. */
-  key: string;
-  amount: number;
-}
-
 /**
- * The estimate's parts, pre-VAT and unrounded: the house itself (area × rate,
- * scaled by region, levels and finish), then each add-on that applies —
- * carpentry, interior design and large openings per m², the rest flat.
- * `calculateCost` is their sum, rounded, so the two can never disagree.
+ * Area × rate, scaled by the multiplier questions, plus the add-ons: some
+ * per m² (carpentry, interior design, large openings), the rest flat.
+ * Pre-VAT.
  */
-export function calculateCostBreakdown(
-  answers: CostCalculatorAnswers,
-  config: CostCalculatorConfig,
-): CostBreakdownItem[] {
-  const area = answers.builtAreaSqm;
-
-  const items: CostBreakdownItem[] = [
-    {
-      key: 'construction',
-      amount:
-        area *
-        config.baseRatePerSqm *
-        config.regionMultipliers[answers.region] *
-        config.levelsMultipliers[answers.levels] *
-        config.finishMultipliers[answers.finishLevel],
-    },
-    { key: 'carpentry', amount: area * config.carpentryPerSqm[answers.carpentry] },
-    {
-      key: 'interiorDesign',
-      amount: area * config.interiorDesignPerSqm[answers.interiorDesign],
-    },
-    ...answers.components.map((component) => ({
-      key: component,
-      amount:
-        component === 'large_openings'
-          ? area * config.largeOpeningsPerSqm
-          : config.componentAddons[component],
-    })),
-  ];
-
-  return items.filter((item) => item.amount > 0);
-}
-
-/** The estimate: its parts summed and rounded. Pre-VAT. */
 export function calculateCost(
   answers: CostCalculatorAnswers,
   config: CostCalculatorConfig,
 ): number {
-  const total = calculateCostBreakdown(answers, config).reduce(
-    (sum, item) => sum + item.amount,
+  const base = answers.builtAreaSqm * config.baseRatePerSqm;
+
+  const scaled =
+    base *
+    config.regionMultipliers[answers.region] *
+    config.levelsMultipliers[answers.levels] *
+    config.finishMultipliers[answers.finishLevel];
+
+  const perSqm =
+    config.carpentryPerSqm[answers.carpentry] +
+    config.interiorDesignPerSqm[answers.interiorDesign] +
+    (answers.components.includes('large_openings')
+      ? config.largeOpeningsPerSqm
+      : 0);
+
+  const flat = answers.components.reduce(
+    (sum, component) =>
+      component === 'large_openings'
+        ? sum
+        : sum + config.componentAddons[component],
     0,
   );
-  return roundToNearest(total);
+
+  const addons = answers.builtAreaSqm * perSqm + flat;
+
+  return roundToNearest(scaled + addons);
 }
 
 /** e.g. 3200000 -> "3,200,000" */
