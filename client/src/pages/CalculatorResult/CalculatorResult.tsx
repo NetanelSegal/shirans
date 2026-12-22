@@ -1,17 +1,15 @@
 import { useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import PageSeo from '@/components/Seo/PageSeo';
-import Testimonials from '@/pages/Home/components/Testimonials';
-import resultCta from '@/assets/calculator/result-cta.webp';
 import { AboutShiranSection } from './sections/AboutShiranSection';
-import { ContactCtaSection } from './sections/ContactCtaSection';
+import { ClosingCtaSection } from './sections/ClosingCtaSection';
+import { TestimonialSpotlight } from './sections/TestimonialSpotlight';
 import { WhatIfSection } from './sections/WhatIfSection';
 import FavoriteProjects from '@/components/FavoriteProjects';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ButtonLink } from '@/components/ui/Button';
 import { ProcessStepper } from '@/pages/Home/components/ProcessStepper';
-import { ImagePanelSection } from './sections/ImagePanelSection';
 import { ResultHero } from './sections/ResultHero';
 import { StickyContactBar } from './sections/StickyContactBar';
 import { readResult, type StoredResult } from './resultStorage';
@@ -85,20 +83,11 @@ export default function CalculatorResult() {
 
       <AboutShiranSection />
 
-      <section>
-        <h2 className="text-h3 text-center text-ink">
-          כך מספרים על הדרך המשותפת
-        </h2>
-        <Testimonials />
-      </section>
-
-      <ImagePanelSection image={resultCta} sectionRef={closingCtaRef}>
-        <ContactCtaSection
-          title="מוכנים להתחיל את הצעד הבא?"
-          subtitle="בואו לדבר על הבית שלכם."
-          whatsappHref={whatsappHref}
-        />
-      </ImagePanelSection>
+      {/* Flush, like the opening: the clients' words lead straight into the invitation. */}
+      <div className="flex flex-col">
+        <TestimonialSpotlight />
+        <ClosingCtaSection whatsappHref={whatsappHref} sectionRef={closingCtaRef} />
+      </div>
 
       <StickyContactBar visible={showStickyBar} whatsappHref={whatsappHref} />
     </div>
