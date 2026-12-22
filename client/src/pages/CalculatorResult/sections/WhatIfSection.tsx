@@ -84,7 +84,9 @@ export function WhatIfSection({ answers, estimate }: { answers: CostCalculatorAn
 
   const value = useMemo(() => {
     if (!config || !changed) return estimate;
-    const components = answers.components.filter((c) => c !== 'pool' && c !== 'luxury_pool');
+    const components: CalculatorComponent[] = answers.components.filter(
+      (c) => c !== 'pool' && c !== 'luxury_pool',
+    );
     if (pool !== 'none') components.push(pool);
     return calculateCost(
       { ...answers, builtAreaSqm: area, levels, finishLevel: finish, components },
