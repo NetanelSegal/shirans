@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import PageSeo from '@/components/Seo/PageSeo';
 import { AboutShiranSection } from './sections/AboutShiranSection';
+import { CallPreviewSection } from './sections/CallPreviewSection';
 import { ClosingCtaSection } from './sections/ClosingCtaSection';
 import { TestimonialSpotlight } from './sections/TestimonialSpotlight';
 import { WhatIfSection } from './sections/WhatIfSection';
@@ -60,6 +61,12 @@ export default function CalculatorResult() {
         <WhatIfSection answers={result.answers} estimate={result.estimate} />
       </div>
 
+      <CallPreviewSection whatsappHref={whatsappHref} />
+
+      <AboutShiranSection />
+
+      <TestimonialSpotlight />
+
       <div className="mx-auto w-full max-w-7xl">
         <FavoriteProjects title="בתים שתכננתי" />
       </div>
@@ -81,13 +88,7 @@ export default function CalculatorResult() {
         </Section>
       </div>
 
-      <AboutShiranSection />
-
-      {/* Flush, like the opening: the clients' words lead straight into the invitation. */}
-      <div className="flex flex-col">
-        <TestimonialSpotlight />
-        <ClosingCtaSection whatsappHref={whatsappHref} sectionRef={closingCtaRef} />
-      </div>
+      <ClosingCtaSection whatsappHref={whatsappHref} sectionRef={closingCtaRef} />
 
       <StickyContactBar visible={showStickyBar} whatsappHref={whatsappHref} />
     </div>
