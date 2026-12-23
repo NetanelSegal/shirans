@@ -1,27 +1,71 @@
-import shiranPortrait from '@/assets/calculator/result-shiran-portrait.webp';
-import { ImagePanelSection } from './ImagePanelSection';
+import { motion, useReducedMotion } from 'motion/react';
+import { ButtonLink } from '@/components/ui/Button';
+import { Photo } from '@/components/ui/Photo';
+import { Eyebrow } from '@/components/ui/SectionHeading';
+import { CountUp } from '@/components/ui/StatsBand';
+import { SITE_IMAGES } from '@/constants/siteImages';
+import { homeAbout } from '@/data/home-content';
+
+/** Shiran's own numbers (27.11.2026) and her Google rating — the same as the about page. */
+const STATS = [
+  { value: 10, label: 'שנות ניסיון' },
+  { value: 40, prefix: '+', label: 'לקוחות מרוצים' },
+  { value: 5, suffix: '.0', label: 'דירוג בגוגל' },
+];
 
 /**
- * The page already closes on a full call to action. This block used to carry a
- * second, identical one — same two buttons, same three assurances — which left
- * the page asking twice and squeezed the bio into a column four words wide.
- * It now does only what its name says: introduce the person behind the estimate.
+ * The person behind the number. A large portrait with an offset frame, her
+ * name set as big as a page title, and her numbers counting up as they scroll
+ * in — the same language as the home page's introduction, not a grey box.
  */
 export function AboutShiranSection() {
+  const reduceMotion = useReducedMotion();
+  const slide = reduceMotion
+    ? {}
+    : {
+        initial: { opacity: 0, x: 40 },
+        whileInView: { opacity: 1, x: 0 },
+        viewport: { once: true, amount: 0.3 },
+        transition: { duration: 0.9, ease: [0.23, 1, 0.32, 1] as const },
+      };
+
   return (
-    <ImagePanelSection
-      image={shiranPortrait}
-      alt="שירן גלעד"
-      // The text earns the wider share here: it is the only thing in the block.
-      columns="lg:grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)]"
+    <section
+      aria-labelledby="result-about-heading"
+      className="mx-auto grid w-full max-w-6xl items-center gap-12 md:grid-cols-2 lg:gap-20"
     >
-      <h2 className="text-h2 text-ink">שירן גלעד</h2>
-      <p className="mt-1 text-ink-muted">אדריכלית ומעצבת פנים</p>
-      <p className="mt-5 max-w-prose leading-relaxed text-ink-muted">
-        אני מלווה משפחות בתכנון ובנייה של בתים פרטיים — מהשלבים הראשונים של
-        בחירת המגרש, דרך תכנון מותאם ומדויק, ועד ליצירת בית שנעים באמת לחיות
-        בו.
-      </p>
-    </ImagePanelSection>
+      <motion.div className="relative md:order-last" {...slide}>
+        <div aria-hidden className="absolute -bottom-5 -end-5 hidden h-2/3 w-2/3 border border-accent/50 md:block" />
+        <Photo
+          image={SITE_IMAGES.shiranPortrait}
+          sizes="(min-width: 768px) 45vw, 100vw"
+          className="relative aspect-[4/5] w-full shadow-raised"
+        />
+      </motion.div>
+
+      <div className="flex flex-col items-start">
+        <Eyebrow rule>מי תלווה אתכם</Eyebrow>
+        <h2 id="result-about-heading" className="mt-4 text-h1 text-ink">
+          {homeAbout.title}
+        </h2>
+        <p className="mt-2 text-lead text-ink-muted">{homeAbout.role}</p>
+        <p className="mt-6 max-w-measure text-body text-ink-muted">{homeAbout.body}</p>
+
+        <dl className="mt-10 grid w-full grid-cols-3 gap-4 border-y border-line py-8">
+          {STATS.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse items-start gap-2">
+              <dt className="text-small text-ink-muted">{stat.label}</dt>
+              <dd className="text-h1 leading-none text-ink">
+                <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        <ButtonLink to="/about" variant="secondary" arrow className="mt-8">
+          עוד עליי
+        </ButtonLink>
+      </div>
+    </section>
   );
 }

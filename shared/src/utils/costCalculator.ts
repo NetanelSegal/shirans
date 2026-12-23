@@ -27,20 +27,24 @@ export const DEFAULT_COST_CALCULATOR_CONFIG: CostCalculatorConfig = {
     high: 1.3,
     premium: 1.65,
   },
-  carpentryAddons: {
-    ready: 45_000,
-    custom: 115_000,
+  // Per built m², from Shiran's figures for a 350 m² house (Dec 2026):
+  // carpentry incl. kitchen 200k ready / 350k custom; interior design 120k
+  // partial / 240k full; large openings 115k.
+  carpentryPerSqm: {
+    ready: 571,
+    custom: 1_000,
   },
-  interiorDesignAddons: {
+  interiorDesignPerSqm: {
     none: 0,
-    partial: 75_000,
-    full: 225_000,
+    partial: 343,
+    full: 686,
   },
+  largeOpeningsPerSqm: 330,
   componentAddons: {
-    pool: 250_000,
+    pool: 300_000,
+    luxury_pool: 500_000,
     elevator: 200_000,
     decorative_pool: 45_000,
-    large_openings: 115_000,
     landscaping: 225_000,
     other: 0,
   },
@@ -48,19 +52,20 @@ export const DEFAULT_COST_CALCULATOR_CONFIG: CostCalculatorConfig = {
 };
 
 /**
- * Round to the nearest 10k.
+ * Round to the nearest 100k (Shiran asked for round figures like 3,500,000).
  *
  * This is the only thing left signalling that the figure is an estimate rather
  * than a quote, now that the result is a single number instead of a range — so
  * it matters more than it looks. A figure like 4,017,350 reads as something
- * that was priced; 4,020,000 reads as something that was assessed.
+ * that was priced; 4,000,000 reads as something that was assessed.
  */
-function roundToNearest(value: number, step = 10_000): number {
+function roundToNearest(value: number, step = 100_000): number {
   return Math.round(value / step) * step;
 }
 
 /**
- * Area × rate, scaled by the multiplier questions, plus the flat add-ons.
+ * Area × rate, scaled by the multiplier questions, plus the add-ons: some
+ * per m² (carpentry, interior design, large openings), the rest flat.
  * Pre-VAT.
  */
 export function calculateCost(
@@ -75,13 +80,22 @@ export function calculateCost(
     config.levelsMultipliers[answers.levels] *
     config.finishMultipliers[answers.finishLevel];
 
-  const addons =
-    config.carpentryAddons[answers.carpentry] +
-    config.interiorDesignAddons[answers.interiorDesign] +
-    answers.components.reduce(
-      (sum, component) => sum + config.componentAddons[component],
-      0,
-    );
+  const perSqm =
+    config.carpentryPerSqm[answers.carpentry] +
+    config.interiorDesignPerSqm[answers.interiorDesign] +
+    (answers.components.includes('large_openings')
+      ? config.largeOpeningsPerSqm
+      : 0);
+
+  const flat = answers.components.reduce(
+    (sum, component) =>
+      component === 'large_openings'
+        ? sum
+        : sum + config.componentAddons[component],
+    0,
+  );
+
+  const addons = answers.builtAreaSqm * perSqm + flat;
 
   return roundToNearest(scaled + addons);
 }

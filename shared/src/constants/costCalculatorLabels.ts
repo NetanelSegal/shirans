@@ -40,6 +40,7 @@ export const LEVELS_LABELS: Record<Levels, string> = {
 
 export const COMPONENT_LABELS: Record<CalculatorComponent, string> = {
   pool: 'בריכה',
+  luxury_pool: 'בריכה יוקרתית',
   elevator: 'מעלית',
   decorative_pool: 'בריכת נוי',
   large_openings: 'פתחים גדולים',

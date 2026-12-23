@@ -7,6 +7,27 @@ import { AdminNavLink } from './AdminNavLink';
 import { ADMIN_NAV_ITEMS } from './adminNavItems';
 import { useEffect } from 'react';
 
+/**
+ * Font Awesome icons are used by the admin screens only, so the stylesheet loads
+ * here instead of on every public page, where it cost visitors a download.
+ */
+const FONT_AWESOME_HREF = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css';
+const FONT_AWESOME_SRI =
+  'sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==';
+
+function useFontAwesome() {
+  useEffect(() => {
+    if (document.querySelector(`link[href="${FONT_AWESOME_HREF}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = FONT_AWESOME_HREF;
+    link.integrity = FONT_AWESOME_SRI;
+    link.crossOrigin = 'anonymous';
+    link.referrerPolicy = 'no-referrer';
+    document.head.appendChild(link);
+  }, []);
+}
+
 interface AdminLayoutProps {
   children: ReactNode;
 }
@@ -15,6 +36,7 @@ export default function AdminLayout({ children }: AdminLayoutProps) {
   const { isSmallScreen } = useScreenContext();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const location = useLocation();
+  useFontAwesome();
 
   // Close sidebar on route change for mobile
   useEffect(() => {

@@ -13,6 +13,13 @@ export const PHONE_DISPLAY = '052-5174443';
 export const PHONE_HREF = 'tel:0525174443';
 export const EMAIL = 'Studioimpact.shiran@gmail.com';
 
+/**
+ * Where Shiran works, shown in the footer and on the contact page. Approved by
+ * Shiran on 2026-12-20 for local search (Harish, the Sharon, Emek Hefer) while
+ * keeping the whole country. Matches AREA_SERVED in lib/structuredData.ts.
+ */
+export const SERVICE_AREA_LINE = 'המשרד בחריש · ליווי צמוד באזור השרון ועמק חפר · עבודה בכל הארץ';
+
 export function buildWhatsAppHref(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }

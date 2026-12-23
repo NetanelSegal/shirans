@@ -32,7 +32,7 @@ export function StickyContactBar({ visible, whatsappHref }: StickyContactBarProp
           יש שאלה על ההערכה? דברו עם שירן.
         </p>
 
-        <div className="flex w-full items-center gap-2 sm:w-auto">
+        <div className="flex w-full items-center gap-2 sm:w-auto" data-track-placement="calculator_sticky_bar">
           <a
             href={whatsappHref}
             target="_blank"

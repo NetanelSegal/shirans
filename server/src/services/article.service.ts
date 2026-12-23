@@ -7,6 +7,7 @@ import logger from '../middleware/logger';
 import { estimateReadingMinutes, slugify, uniqueSlug } from '../utils/slug';
 import { sanitizeArticleHtml } from '../utils/sanitizeHtml';
 import { triggerSiteRebuild } from './siteRebuild.service';
+import { articleUrl, notifyIndexNow } from './indexNow.service';
 
 /** Both HTML fields are sanitised once, here, before anything is stored. */
 function cleanHtml<T extends { body?: string; excerpt?: string }>(data: T): T {
@@ -41,7 +42,10 @@ export const articleService = {
         readingMinutes: clean.readingMinutes ?? estimateReadingMinutes(clean.body),
         publishedAt: published ? new Date() : null,
       });
-      if (published) triggerSiteRebuild(`Article published: ${article.title}`);
+      if (published) {
+        triggerSiteRebuild(`Article published: ${article.title}`);
+        notifyIndexNow([articleUrl(article.slug)]);
+      }
       return article;
     } catch (error) {
       logger.error('Failed to create article', { error });
@@ -83,6 +87,9 @@ export const articleService = {
       // Rebuild whenever the published version could have changed.
       if (willPublish || current.published) {
         triggerSiteRebuild(`Article updated: ${article.title}`);
+        const urls = [articleUrl(article.slug)];
+        if (current.slug !== article.slug && current.published) urls.push(articleUrl(current.slug));
+        notifyIndexNow(urls);
       }
       return article;
     } catch (error) {
@@ -143,7 +150,10 @@ export const articleService = {
     }
     try {
       await articleRepository.delete(id);
-      if (article.published) triggerSiteRebuild(`Article deleted: ${article.title}`);
+      if (article.published) {
+        triggerSiteRebuild(`Article deleted: ${article.title}`);
+        notifyIndexNow([articleUrl(article.slug)]);
+      }
       return { message: 'Article deleted' };
     } catch (error) {
       logger.error('Failed to delete article', { error, id });

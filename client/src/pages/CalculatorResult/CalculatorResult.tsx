@@ -1,14 +1,17 @@
 import { useRef, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import PageSeo from '@/components/Seo/PageSeo';
-import Testimonials from '@/pages/Home/components/Testimonials';
-import resultCta from '@/assets/calculator/result-cta.webp';
 import { AboutShiranSection } from './sections/AboutShiranSection';
-import { ContactCtaSection } from './sections/ContactCtaSection';
-import { ImagePanelSection } from './sections/ImagePanelSection';
+import { ClosingCtaSection } from './sections/ClosingCtaSection';
+import { TestimonialSpotlight } from './sections/TestimonialSpotlight';
+import { WhatIfSection } from './sections/WhatIfSection';
+import FavoriteProjects from '@/components/FavoriteProjects';
+import { Section } from '@/components/ui/Section';
+import { SectionHeading } from '@/components/ui/SectionHeading';
+import { ButtonLink } from '@/components/ui/Button';
+import { ProcessStepper } from '@/pages/Home/components/ProcessStepper';
 import { ResultHero } from './sections/ResultHero';
 import { StickyContactBar } from './sections/StickyContactBar';
-import { WhatNowSection } from './sections/WhatNowSection';
 import { readResult, type StoredResult } from './resultStorage';
 import { useHideWhenReached } from './useHideWhenReached';
 import { buildWhatsAppHref } from '@/constants/contact';
@@ -41,7 +44,7 @@ export default function CalculatorResult() {
     // floating bar overlays the end of the page.
     <div
       dir="rtl"
-      className="flex flex-col gap-14 bg-surface px-gutter pb-32 pt-nav md:gap-20 lg:gap-24"
+      className="flex flex-col gap-14 bg-surface px-gutter pb-32 md:gap-20 lg:gap-24"
     >
       <PageSeo
         title="ההערכה שלכם - מחשבון עלות הבית | שירן גלעד"
@@ -50,26 +53,41 @@ export default function CalculatorResult() {
         noIndex
       />
 
-      <ResultHero estimate={result.estimate} />
+      {/* Hero and "what if" share the navy and sit flush: one dark opening
+          that hands the number straight to the controls that move it. */}
+      <div className="flex flex-col">
+        <ResultHero estimate={result.estimate} answers={result.answers} whatsappHref={whatsappHref} />
+        <WhatIfSection answers={result.answers} estimate={result.estimate} />
+      </div>
 
-      <WhatNowSection />
+      <div className="mx-auto w-full max-w-7xl">
+        <FavoriteProjects title="בתים שתכננתי" />
+      </div>
+
+      <div className="-mx-gutter">
+        <Section tone="sunken" aria-labelledby="result-process-heading">
+          <div className="mx-auto flex max-w-5xl flex-col gap-8">
+            <SectionHeading
+              id="result-process-heading"
+              title="מהמספר ועד המפתח"
+              subtitle="חמישה שלבים מהפגישה הראשונה ועד הכניסה לבית. בחרו שלב ותראו כמה זמן הוא לוקח."
+              align="start"
+            />
+            <ProcessStepper />
+            <ButtonLink to="/process" variant="secondary" arrow className="self-start">
+              כל הפרטים על התהליך
+            </ButtonLink>
+          </div>
+        </Section>
+      </div>
 
       <AboutShiranSection />
 
-      <section>
-        <h2 className="text-h3 text-center text-ink">
-          כך מספרים על הדרך המשותפת
-        </h2>
-        <Testimonials />
-      </section>
-
-      <ImagePanelSection image={resultCta} sectionRef={closingCtaRef}>
-        <ContactCtaSection
-          title="מוכנים להתחיל את הצעד הבא?"
-          subtitle="בואו לדבר על הבית שלכם."
-          whatsappHref={whatsappHref}
-        />
-      </ImagePanelSection>
+      {/* Flush, like the opening: the clients' words lead straight into the invitation. */}
+      <div className="flex flex-col">
+        <TestimonialSpotlight />
+        <ClosingCtaSection whatsappHref={whatsappHref} sectionRef={closingCtaRef} />
+      </div>
 
       <StickyContactBar visible={showStickyBar} whatsappHref={whatsappHref} />
     </div>

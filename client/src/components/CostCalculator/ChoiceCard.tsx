@@ -7,6 +7,7 @@ interface ChoiceCardProps {
   selected: boolean;
   onSelect: () => void;
   variant: 'icon' | 'image' | 'row';
+  className?: string;
 }
 
 const selectedRing = 'border-primary ring-2 ring-primary';
@@ -35,6 +36,7 @@ export function ChoiceCard({
   selected,
   onSelect,
   variant,
+  className = '',
 }: ChoiceCardProps) {
   const Icon = option.icon;
 
@@ -63,7 +65,7 @@ export function ChoiceCard({
         variant === 'icon'
           ? 'flex flex-col items-center gap-2 p-4 text-center md:gap-3 md:p-6'
           : ''
-      }`}
+      } ${className}`}
     >
       {variant === 'image' && option.image && (
         <div className="aspect-[4/3] w-full overflow-hidden">

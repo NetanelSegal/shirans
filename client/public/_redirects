@@ -6,18 +6,18 @@
 
 # App routes with no page file of their own. Every public page has one, written
 # at build time by scripts/generate-share-pages.mjs, and Netlify serves an existing
-# file before these rules. Project and article routes fall back here when the build
-# could not reach the API, and for anything published since the last build.
+# file before these rules. Project and article pages without a file (published since
+# the last build) are rendered by netlify/functions/page-fallback.mjs instead, which
+# also gives a made-up article or project URL a real 404.
 /admin    /index.html  200
 /admin/*  /index.html  200
 /login    /index.html  200
 /register /index.html  200
-/projects/*    /index.html  200
-/blog/*        /index.html  200
 /calculator/*  /index.html  200
 # Ads landing pages (noindex, not in the sitemap).
 /lp/*          /index.html  200
 
-# Anything else is not a page: the app still shows its "not found" screen, but with
-# a 404 status, so search engines stop indexing made-up URLs as copies of the home page.
-/*  /404.html  404
+# Anything else is not a page. There is deliberately no `/*  /404.html  404` rule here:
+# Netlify already answers any path without a file, rule or function with dist/404.html
+# and a 404 status (the app still shows its "not found" screen), and a catch-all rule
+# would be matched before netlify/functions/page-fallback.mjs ever ran.

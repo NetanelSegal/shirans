@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Logo } from '@/components/Brand/Logo';
 import { LineIcon } from '@/components/ui/LineIcon';
 import { Container } from '@/components/ui/Section';
-import { SOCIAL_CHANNELS } from '@/constants/contact';
+import { SERVICE_AREA_LINE, SOCIAL_CHANNELS } from '@/constants/contact';
 import { NAV_ITEMS } from '@/constants/navigation';
 
 export default function Footer() {
@@ -64,6 +64,7 @@ export default function Footer() {
           >
             מדיניות פרטיות
           </Link>
+          <p className='text-small text-ink-muted'>{SERVICE_AREA_LINE}</p>
           <p className='text-small text-ink-subtle'>
             © {new Date().getFullYear()} כל הזכויות שמורות | שירן גלעד — אדריכלות ועיצוב פנים
           </p>
