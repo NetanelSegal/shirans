@@ -16,7 +16,6 @@ import { buttonStyles } from '@/components/ui/Button';
 import { PHONE_DISPLAY, PHONE_HREF, buildWhatsAppHref } from '@/constants/contact';
 import { SITE_IMAGES } from '@/constants/siteImages';
 import { useProjects } from '@/hooks/useProjects';
-import { trackContactClick } from '@/lib/analytics';
 import { cn } from '@/lib/cn';
 import { splitProjectTitle } from '@/utils/projectTitle';
 import Testimonials from '@/pages/Home/components/Testimonials';
@@ -57,26 +56,43 @@ const STEP_IMAGES = [
 
 const WHATSAPP_HREF = buildWhatsAppHref('היי שירן, הגעתי מהאתר. אנחנו מתכננים לבנות בית פרטי ואשמח לשיחת היכרות.');
 
-function QuickButtons({ placement, className }: { placement: string; className?: string }) {
+/**
+ * WhatsApp and call, one tap away. Taps are counted by the site-wide listener
+ * in lib/analytics (every wa.me/tel: link reports one contact_click), which
+ * reads `placement` from data-track-placement. A click handler here as well
+ * would report each tap twice.
+ *
+ * `compact` shows icons only below `sm`, for the header on a phone, where the
+ * full labels don't fit beside the logo.
+ */
+function QuickButtons({
+  placement,
+  compact = false,
+  className,
+}: {
+  placement: string;
+  compact?: boolean;
+  className?: string;
+}) {
+  const iconOnly = compact ? 'size-11 px-0 sm:size-auto sm:px-6' : undefined;
+  const label = compact ? 'sr-only sm:not-sr-only' : undefined;
   return (
-    <div className={cn('flex flex-wrap gap-3', className)}>
+    <div className={cn('flex flex-wrap gap-3', className)} data-track-placement={placement}>
       <a
         href={WHATSAPP_HREF}
         target='_blank'
         rel='noopener noreferrer'
-        className={buttonStyles({ variant: 'light' })}
-        onClick={() => trackContactClick('whatsapp', placement)}
+        className={buttonStyles({ variant: 'light', className: iconOnly })}
       >
         <MessageCircle className='size-5' aria-hidden />
-        וואטסאפ
+        <span className={label}>וואטסאפ</span>
       </a>
-      <a
-        href={PHONE_HREF}
-        className={buttonStyles({ variant: 'outline' })}
-        onClick={() => trackContactClick('phone', placement)}
-      >
+      <a href={PHONE_HREF} className={buttonStyles({ variant: 'outline', className: iconOnly })}>
         <Phone className='size-5' aria-hidden />
-        <span dir='ltr'>{PHONE_DISPLAY}</span>
+        <span className={label} dir='ltr'>
+          {compact && <span className='sr-only'>חיוג </span>}
+          {PHONE_DISPLAY}
+        </span>
       </a>
     </div>
   );
@@ -177,7 +193,7 @@ export default function PrivateHouseLanding() {
         <div aria-hidden className='absolute inset-0 -z-10 bg-gradient-to-l from-primary-deep/90 via-primary-deep/60 to-primary-deep/30' />
         <Container className='flex items-center justify-between py-5'>
           <Logo className='h-10 text-on-dark' />
-          <QuickButtons placement='landing_header' className='hidden md:flex' />
+          <QuickButtons placement='landing_header' compact />
         </Container>
 
         <Container className='flex flex-1 flex-col justify-center gap-6 py-10'>
