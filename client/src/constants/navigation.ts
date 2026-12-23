@@ -25,6 +25,7 @@ export const PHOTO_HERO_PATHS = [
   '/projects',
   '/contact',
   '/calculator',
+  '/calculator/result',
   '/blog',
   ...SERVICE_PAGES.map((page) => `/${page.slug}`),
 ];

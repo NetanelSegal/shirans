@@ -11,7 +11,7 @@ export interface Stat {
 }
 
 /** A number that counts up from zero the first time it scrolls into view. */
-function CountUp({ value, prefix = '', suffix = '' }: Pick<Stat, 'value' | 'prefix' | 'suffix'>) {
+export function CountUp({ value, prefix = '', suffix = '' }: Pick<Stat, 'value' | 'prefix' | 'suffix'>) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion = useReducedMotion();
