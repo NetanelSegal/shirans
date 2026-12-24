@@ -193,7 +193,7 @@ describe('cookie utilities', () => {
     });
 
     it('should return null when cookies object is undefined', () => {
-      mockRequest.cookies = undefined as unknown as Record<string, string>;
+      mockRequest.cookies = undefined;
 
       const result = getRefreshTokenFromCookie(mockRequest as Request);
 

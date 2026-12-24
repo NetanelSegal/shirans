@@ -33,7 +33,7 @@ export const userRepository = {
       id: u.id,
       email: u.email,
       name: u.name,
-      role: u.role as UserResponse['role'],
+      role: u.role,
       createdAt: u.createdAt.toISOString(),
       updatedAt: u.updatedAt.toISOString(),
     }));

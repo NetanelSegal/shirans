@@ -46,7 +46,7 @@ describe('projectImageService', () => {
       };
 
       vi.mocked(projectRepository.findById)
-        .mockResolvedValueOnce(mockProject as never)
+        .mockResolvedValueOnce(mockProject)
         .mockResolvedValueOnce({
           ...mockProject,
           images: [
@@ -113,11 +113,11 @@ describe('projectImageService', () => {
       };
 
       vi.mocked(projectRepository.findById)
-        .mockResolvedValueOnce(mockProject as never)
+        .mockResolvedValueOnce(mockProject)
         .mockResolvedValueOnce({
           ...mockProject,
           images: [],
-        } as never);
+        });
 
       vi.mocked(projectRepository.addImages).mockResolvedValue(undefined);
 
@@ -170,7 +170,7 @@ describe('projectImageService', () => {
         images: [],
       };
 
-      vi.mocked(projectRepository.findById).mockResolvedValue(mockProject as never);
+      vi.mocked(projectRepository.findById).mockResolvedValue(mockProject);
 
       const mockFiles = [
         { buffer: Buffer.from('a'), originalname: 'a.jpg', mimetype: 'image/jpeg' },
@@ -216,7 +216,7 @@ describe('projectImageService', () => {
         images: [],
       };
 
-      vi.mocked(projectRepository.findById).mockResolvedValue(mockProject as never);
+      vi.mocked(projectRepository.findById).mockResolvedValue(mockProject);
       vi.mocked(projectRepository.addImages).mockRejectedValue(
         new Error('DB write failed'),
       );
@@ -293,7 +293,7 @@ describe('projectImageService', () => {
         .mockResolvedValueOnce({
           ...mockProject,
           images: [],
-        } as never);
+        });
       vi.mocked(projectRepository.deleteImage).mockResolvedValue(undefined);
 
       const result = await projectImageService.deleteMainImage('1');
@@ -333,7 +333,7 @@ describe('projectImageService', () => {
         .mockResolvedValueOnce({
           ...mockProject,
           images: [],
-        } as never);
+        });
       vi.mocked(projectRepository.deleteImage).mockResolvedValue(undefined);
 
       const cloudinaryService = await import('./cloudinary.service');
@@ -373,7 +373,7 @@ describe('projectImageService', () => {
       };
 
       vi.mocked(projectRepository.findById).mockResolvedValue(
-        mockProject as never,
+        mockProject,
       );
 
       await expect(projectImageService.deleteMainImage('1')).rejects.toThrow(
@@ -424,7 +424,7 @@ describe('projectImageService', () => {
         .mockResolvedValueOnce({
           ...mockProject,
           images: [],
-        } as never);
+        });
       vi.mocked(projectRepository.deleteImages).mockResolvedValue(undefined);
 
       const result = await projectImageService.deleteProjectImages('1', [
@@ -515,7 +515,7 @@ describe('projectImageService', () => {
         .mockResolvedValueOnce({
           ...mockProject,
           images: [],
-        } as never);
+        });
       vi.mocked(projectRepository.deleteImages).mockResolvedValue(undefined);
 
       const cloudinaryService = await import('./cloudinary.service');

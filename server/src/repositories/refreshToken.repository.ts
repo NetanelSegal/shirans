@@ -92,10 +92,10 @@ export const refreshTokenRepository = {
    * @returns Refresh token with user or null if not found
    */
   async findByToken(token: string): Promise<RefreshTokenWithUser | null> {
-    return (await prisma.refreshToken.findUnique({
+    return prisma.refreshToken.findUnique({
       where: { token },
       include: { user: true },
-    })) as RefreshTokenWithUser | null;
+    });
   },
 
   /**
@@ -243,7 +243,7 @@ export const refreshTokenRepository = {
           data: { revokedAt: now },
         });
 
-        return refreshToken as RefreshTokenWithUser;
+        return refreshToken;
       });
 
       return result;
