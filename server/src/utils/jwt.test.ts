@@ -139,7 +139,7 @@ describe('jwt utilities', () => {
 
   describe('decodeToken', () => {
     it('should decode token without verification', () => {
-      vi.mocked(jwt.decode).mockReturnValue(mockPayload as never);
+      vi.mocked(jwt.decode).mockReturnValue(mockPayload);
 
       const result = decodeToken('some.token.here');
 

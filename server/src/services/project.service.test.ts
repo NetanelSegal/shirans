@@ -183,7 +183,7 @@ describe('projectService', () => {
       };
 
       vi.mocked(projectRepository.create).mockResolvedValue(
-        mockCreatedProject as never
+        mockCreatedProject
       );
 
       const createData = {
@@ -312,7 +312,7 @@ describe('projectService', () => {
       };
 
       vi.mocked(projectRepository.findById).mockResolvedValue(
-        mockProject as never
+        mockProject
       );
 
       const result = await projectService.getProjectById('1');
@@ -364,10 +364,10 @@ describe('projectService', () => {
       };
 
       vi.mocked(projectRepository.findById).mockResolvedValue(
-        mockUpdatedProject as never
+        mockUpdatedProject
       );
       vi.mocked(projectRepository.update).mockResolvedValue(
-        mockUpdatedProject as never
+        mockUpdatedProject
       );
 
       const updateData = {
@@ -401,7 +401,7 @@ describe('projectService', () => {
       };
 
       vi.mocked(projectRepository.update).mockResolvedValue(
-        mockUpdatedProject as never
+        mockUpdatedProject
       );
 
       await projectService.updateProject('1', {
@@ -482,7 +482,7 @@ describe('projectService', () => {
       };
 
       vi.mocked(projectRepository.delete).mockResolvedValue(
-        mockProject as never
+        mockProject
       );
 
       await projectService.deleteProject('1');

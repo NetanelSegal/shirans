@@ -23,6 +23,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The server lint uses type information, so it needs the generated Prisma
+      # client (as on Railway). prisma generate does not connect to the database;
+      # the URLs only satisfy prisma.config.ts.
+      - name: Generate Prisma client
+        working-directory: ./server
+        run: npx prisma generate
+        env:
+          DATABASE_URL: postgresql://ci:ci@localhost:5432/ci
+          DIRECT_URL: postgresql://ci:ci@localhost:5432/ci
+
       - name: Lint Client
         working-directory: ./client
         run: npm run lint

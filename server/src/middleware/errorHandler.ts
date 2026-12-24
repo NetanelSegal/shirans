@@ -46,7 +46,7 @@ export function errorHandler(
         : err.code === 'LIMIT_FILE_COUNT'
           ? 'VALIDATION.TOO_MANY_FILES'
           : 'VALIDATION.INVALID_INPUT';
-    const message = getServerErrorMessage(multerKey as ErrorKey);
+    const message = getServerErrorMessage(multerKey);
     res.status(HTTP_STATUS.BAD_REQUEST).json({
       error: 'MulterError',
       message,
