@@ -30,13 +30,16 @@ export const planCheckHero = {
   credit: 'ממשיכים איתי לתכנון מלא תוך 30 יום? הסכום מתקזז.',
 };
 
-/** What people ask themselves before they approve a plan: the cubes under the hero (Shiran, 25.12.2026). */
+/** What people ask themselves before they approve a plan, and Shiran's answer on the back of each cube (25.12.2026). */
 export const PLAN_CHECK_QUESTIONS = [
-  'התוכנית הזאת באמת טובה לנו?',
-  'זה באמת יעבוד בשטח?',
-  'אנחנו סומכים מספיק על האדריכל?',
-  'למה כל הזמן אומרים לנו שיהיה בסדר?',
-  'נשכח משהו שביקשנו?',
+  {
+    question: 'התוכנית הזאת באמת טובה לנו?',
+    answer: 'קשה לדעת לבד. אני עוברת עליה דרך היום שלכם: בוקר לחוץ, קניות, אורחים ולילה.',
+  },
+  { question: 'זה באמת יעבוד בשטח?', answer: 'אבדוק מעברים, דלתות וריהוט, הכול במידות אמיתיות.' },
+  { question: 'אנחנו סומכים מספיק על האדריכל?', answer: 'חוות דעת נוספת לא מחליפה אותו. היא עוזרת לכם להחליט.' },
+  { question: 'למה כל הזמן אומרים לנו שיהיה בסדר?', answer: 'מגיע לכם הסבר. אצלי כל הערה כתובה פשוט וברור.' },
+  { question: 'נשכח משהו שביקשנו?', answer: 'שלחו לי מה ביקשתם, ואסמן מה נכנס ומה נשכח.' },
 ];
 
 export type NoteKind = 'must' | 'issue' | 'works';

@@ -309,8 +309,10 @@ function planCheckPage(): PrerenderedPage {
         </header>
         <Block title='לפני שמאשרים, תשאלו את עצמכם'>
           <ul className='flex flex-col gap-2'>
-            {PLAN_CHECK_QUESTIONS.map((question) => (
-              <li key={question}>{question}</li>
+            {PLAN_CHECK_QUESTIONS.map((item) => (
+              <li key={item.question}>
+                <strong>{item.question}</strong> {item.answer}
+              </li>
             ))}
           </ul>
         </Block>

@@ -2,8 +2,10 @@ import type { ReactNode } from 'react';
 import { Check, Minus } from 'lucide-react';
 import PageSeo from '@/components/Seo/PageSeo';
 import { ServiceStructuredData } from '@/components/Seo/StructuredData';
-import { MarkedPlan } from '@/components/PlanCheck/MarkedPlan';
+import { AisleSlider } from '@/components/PlanCheck/AisleSlider';
 import { PlanCheckHero } from '@/components/PlanCheck/PlanCheckHero';
+import { PlanDrawing } from '@/components/PlanCheck/PlanDrawing';
+import { PlanGame } from '@/components/PlanCheck/PlanGame';
 import { QuestionCubes } from '@/components/PlanCheck/QuestionCubes';
 import { SummarySheet } from '@/components/PlanCheck/SummarySheet';
 import FavoriteProjects from '@/components/FavoriteProjects';
@@ -25,6 +27,7 @@ import {
   PLAN_CHECK_PATH,
   PLAN_CHECK_PRICE,
   PLAN_CHECK_STEPS,
+  PLAN_NOTES,
   planCheckAbout,
   planCheckClosing,
   planCheckHero,
@@ -93,6 +96,7 @@ export default function PlanCheck() {
         <SectionHeading
           id='plan-check-questions'
           title='לפני שמאשרים, תשאלו את עצמכם'
+          subtitle='לחצו על שאלה, והיא תתהפך לתשובה שלי.'
           align='start'
           className='mb-6 md:mb-10'
         />
@@ -101,6 +105,18 @@ export default function PlanCheck() {
           <p className='text-balance text-h3 text-ink'>עניתם "לא בטוח" על אחת מהן? בשביל זה אני כאן.</p>
           <OrderButtons tone='light' />
         </div>
+      </Section>
+
+      <Section tone='dark' aria-labelledby='plan-check-game'>
+        <SectionHeading
+          id='plan-check-game'
+          tone='dark'
+          align='start'
+          title='התוכנית הזאת נראית טוב? יש בה 5 בעיות.'
+          subtitle='תמצאו אותן לפני שהן הופכות לקירות.'
+          className='mb-8 md:mb-12'
+        />
+        <PlanGame />
       </Section>
 
       <Section container={false} className='px-gutter'>
@@ -120,6 +136,17 @@ export default function PlanCheck() {
         <FavoriteProjects title='בתים שתכננתי' />
       </Section>
 
+      <Section aria-labelledby='plan-check-aisle' className='pt-0'>
+        <SectionHeading
+          id='plan-check-aisle'
+          title='הזיזו את האי'
+          subtitle='כמה סנטימטרים, ומטבח אחר לגמרי.'
+          align='start'
+          className='mb-8 md:mb-12'
+        />
+        <AisleSlider />
+      </Section>
+
       <Section aria-labelledby='plan-check-receive' className='pt-0'>
         <SectionHeading
           id='plan-check-receive'
@@ -129,7 +156,10 @@ export default function PlanCheck() {
         />
         <div className='flex flex-col gap-14 md:gap-20'>
           <Deliverable number={1} title='התוכנית שלכם, עם הערות ממוספרות'>
-            <MarkedPlan />
+            <PlanDrawing
+              shown={PLAN_NOTES.map((_, index) => index)}
+              className='h-auto w-full bg-surface-raised p-2 text-ink shadow-card sm:p-6 lg:max-w-4xl'
+            />
           </Deliverable>
           <Deliverable number={2} title='סיכום קצר וברור'>
             <SummarySheet />

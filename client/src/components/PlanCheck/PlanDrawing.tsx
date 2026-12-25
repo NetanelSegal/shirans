@@ -1,9 +1,10 @@
+import type { MouseEvent } from 'react';
 import { PLAN_NOTES, type PlanNote } from '@/data/plan-check';
 
 /**
  * A sample ground floor, drawn for this page (no client's home), at one unit
  * per centimetre so the dimensions in the notes are the ones on the drawing.
- * Its mistakes are deliberate; `marked` lays the numbered review over it.
+ * Its mistakes are deliberate; `shown` lists the notes laid over it.
  */
 
 const WALL = 'fill-current';
@@ -87,14 +88,31 @@ function Marker({ note, number }: { note: PlanNote; number: number }) {
   );
 }
 
-export function PlanDrawing({ marked, className }: { marked: boolean; className?: string }) {
+interface PlanDrawingProps {
+  /** Indexes of the notes to show, each with what it points at. */
+  shown: readonly number[];
+  /** Where the drawing was tapped, in its own centimetres. */
+  onPick?: (x: number, y: number) => void;
+  className?: string;
+}
+
+export function PlanDrawing({ shown, onPick, className }: PlanDrawingProps) {
+  const handleClick = (event: MouseEvent<SVGSVGElement>) => {
+    const matrix = event.currentTarget.getScreenCTM();
+    if (!onPick || !matrix) return;
+    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
+    onPick(point.x, point.y);
+  };
+  const [aisle, corridor, parentsWindow, safeRoomBed, childsRoom] = PLAN_NOTES.map((_, index) => shown.includes(index));
+
   return (
     <svg
+      onClick={handleClick}
       viewBox='-24 -78 1304 1030'
       role='img'
       aria-label={
-        marked
-          ? 'תוכנית לדוגמה של קומת קרקע, עם שש הערות ממוספרות. ההערות כתובות לצד התוכנית'
+        shown.length > 0
+          ? `תוכנית לדוגמה של קומת קרקע, עם הערות ממוספרות: ${shown.map((index) => PLAN_NOTES[index].title).join(', ')}`
           : 'תוכנית לדוגמה של קומת קרקע, בלי הערות'
       }
       className={className}
@@ -176,20 +194,27 @@ export function PlanDrawing({ marked, className }: { marked: boolean; className?
       <text x='815' y='570' {...LABEL}>ממ"ד</text>
       <text x='1140' y='540' {...LABEL}>ילדים</text>
 
-      {marked && (
+      {/* What each note points at: the tight gaps, the missing window, the blocked one, the missing furniture. */}
+      {aisle && (
         <g>
-          {/* What the notes point at: the tight gaps, the missing window, the missing furniture. */}
           <rect x='165' y='62' width='270' height='71' className='fill-primary/10' />
           <Dimension x={410} y={60} length={75} label='75' />
-          <rect x='651' y='381' width='548' height='83' className='fill-primary/10' />
-          <Dimension x={1150} y={381} length={83} label='85' />
-          <rect x='1197' y='60' width='26' height='280' className='fill-surface-raised stroke-current' strokeWidth='3' strokeDasharray='12 8' />
-          <path d='M962 580v276h58v-276ZM1110 650v206h88v-206Z' {...THIN} strokeWidth={3} strokeDasharray='12 8' />
-          {PLAN_NOTES.map((note, index) => (
-            <Marker key={note.title} note={note} number={index + 1} />
-          ))}
         </g>
       )}
+      {corridor && (
+        <g>
+          <rect x='651' y='381' width='548' height='83' className='fill-primary/10' />
+          <Dimension x={1150} y={381} length={83} label='85' />
+        </g>
+      )}
+      {parentsWindow && (
+        <rect x='1197' y='60' width='26' height='280' className='fill-surface-raised stroke-current' strokeWidth='3' strokeDasharray='12 8' />
+      )}
+      {safeRoomBed && <rect x='700' y='742' width='200' height='90' className='fill-primary/10' />}
+      {childsRoom && <path d='M962 580v276h58v-276ZM1110 650v206h88v-206Z' {...THIN} strokeWidth={3} strokeDasharray='12 8' />}
+      {shown.map((index) => (
+        <Marker key={PLAN_NOTES[index].title} note={PLAN_NOTES[index]} number={index + 1} />
+      ))}
     </svg>
   );
 }
