@@ -47,7 +47,9 @@ export function QuestionCubes() {
               <span
                 aria-hidden
                 className={cn(
-                  'absolute bottom-3 end-5 origin-bottom scale-150 text-display font-light leading-none md:bottom-5 md:end-8',
+                  'absolute bottom-3 end-5 origin-bottom scale-150 text-display font-light leading-none',
+                  // Beside the larger desktop text a square has room for a smaller mark only.
+                  cube.wide ? 'md:bottom-5 md:end-8' : 'xl:end-6 xl:scale-100 xl:text-h1 xl:leading-none',
                   cube.tone === 'navy' ? 'text-on-dark/50' : 'text-ink/40',
                 )}
               >
@@ -56,7 +58,7 @@ export function QuestionCubes() {
               <p
                 className={cn(
                   'relative text-balance p-4 font-semibold md:p-6',
-                  cube.wide ? 'max-w-[85%] text-h1 leading-tight' : 'text-h3 lg:text-h2 lg:leading-tight',
+                  cube.wide ? 'max-w-[85%] text-h1 leading-tight' : 'text-h3 xl:text-h2 xl:leading-tight',
                 )}
               >
                 {cube.question}
