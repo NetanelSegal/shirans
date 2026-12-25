@@ -4,19 +4,18 @@ import PageSeo from '@/components/Seo/PageSeo';
 import { ServiceStructuredData } from '@/components/Seo/StructuredData';
 import { MarkedPlan } from '@/components/PlanCheck/MarkedPlan';
 import { PlanCheckHero } from '@/components/PlanCheck/PlanCheckHero';
-import { QuestionWall } from '@/components/PlanCheck/QuestionWall';
+import { QuestionCubes } from '@/components/PlanCheck/QuestionCubes';
 import { SummarySheet } from '@/components/PlanCheck/SummarySheet';
+import FavoriteProjects from '@/components/FavoriteProjects';
 import EnterAnimation from '@/components/animations/EnterAnimation';
 import { ButtonLink, type ButtonVariant } from '@/components/ui/Button';
 import { Faq } from '@/components/ui/Faq';
 import { LineIcon } from '@/components/ui/LineIcon';
-import { Photo } from '@/components/ui/Photo';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ShekelAmount } from '@/components/ui/ShekelAmount';
 import { PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
 import { getPageMeta } from '@/constants/pageMeta';
-import { SITE_IMAGES } from '@/constants/siteImages';
 import {
   PLAN_CHECK_EXCLUDED,
   PLAN_CHECK_FAQ,
@@ -30,6 +29,7 @@ import {
   planCheckClosing,
   planCheckHero,
 } from '@/data/plan-check';
+import { AboutShiranSection } from '@/pages/CalculatorResult/sections/AboutShiranSection';
 import Testimonials from '@/pages/Home/components/Testimonials';
 
 /** The page's two actions, always together: order on WhatsApp, or call. */
@@ -89,15 +89,35 @@ export default function PlanCheck() {
         <OrderButtons tone='dark' />
       </PlanCheckHero>
 
-      <Section aria-labelledby='plan-check-questions'>
+      <Section spacing='tight' aria-labelledby='plan-check-questions'>
         <SectionHeading
           id='plan-check-questions'
-          title='מה אתם שואלים את עצמכם על התוכנית?'
-          subtitle='סמנו כל שאלה שעברה לכם בראש.'
+          title='לפני שמאשרים, תשאלו את עצמכם'
           align='start'
-          className='mb-8 md:mb-12'
+          className='mb-6 md:mb-10'
         />
-        <QuestionWall />
+        <QuestionCubes />
+        <div className='mt-8 flex flex-col items-start gap-5 md:mt-10 md:flex-row md:items-center md:justify-between'>
+          <p className='text-balance text-h3 text-ink'>עניתם "לא בטוח" על אחת מהן? בשביל זה אני כאן.</p>
+          <OrderButtons tone='light' />
+        </div>
+      </Section>
+
+      <Section container={false} className='px-gutter'>
+        <AboutShiranSection eyebrow={planCheckAbout.title} body={planCheckAbout.body} />
+      </Section>
+
+      <Section container='narrow' containerClassName='max-w-5xl' aria-labelledby='plan-check-testimonials' className='pt-0'>
+        <SectionHeading
+          id='plan-check-testimonials'
+          title='משפחות שתכננתי להן בית מספרות'
+          className='mb-10'
+        />
+        <Testimonials />
+      </Section>
+
+      <Section aria-label='פרויקטים נבחרים' className='pt-0'>
+        <FavoriteProjects title='בתים שתכננתי' />
       </Section>
 
       <Section aria-labelledby='plan-check-receive' className='pt-0'>
@@ -191,38 +211,6 @@ export default function PlanCheck() {
             ))}
           </ol>
         </EnterAnimation>
-      </Section>
-
-      <Section aria-labelledby='plan-check-about' className='pt-0'>
-        <EnterAnimation>
-          <div className='grid items-center gap-10 md:grid-cols-[1fr_1.3fr] md:gap-16'>
-            <Photo
-              image={SITE_IMAGES.shiranPortrait}
-              sizes='(min-width: 768px) 40vw, 100vw'
-              className='aspect-[4/5] w-full object-cover'
-            />
-            <div className='flex flex-col items-start gap-5'>
-              <SectionHeading id='plan-check-about' title={planCheckAbout.title} align='start' />
-              {planCheckAbout.body.map((paragraph) => (
-                <p key={paragraph} className='max-w-measure text-body text-ink-muted'>
-                  {paragraph}
-                </p>
-              ))}
-              <ButtonLink to='/projects' variant='text' arrow>
-                לפרויקטים שלי
-              </ButtonLink>
-            </div>
-          </div>
-        </EnterAnimation>
-      </Section>
-
-      <Section container='narrow' containerClassName='max-w-5xl' aria-labelledby='plan-check-testimonials' className='pt-0'>
-        <SectionHeading
-          id='plan-check-testimonials'
-          title='משפחות שתכננתי להן בית מספרות'
-          className='mb-10'
-        />
-        <Testimonials />
       </Section>
 
       <Section container='narrow' aria-labelledby='plan-check-faq' className='pt-0'>

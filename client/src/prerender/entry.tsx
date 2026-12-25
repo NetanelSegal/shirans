@@ -307,13 +307,12 @@ function planCheckPage(): PrerenderedPage {
             <a href={PLAN_CHECK_ORDER_HREF}>להזמנה בוואטסאפ</a> או <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
         </header>
-        <Block title='מה אתם שואלים את עצמכם על התוכנית?'>
-          {PLAN_CHECK_QUESTIONS.map((item) => (
-            <div key={item.question}>
-              <h3 className='text-h3'>{item.question}</h3>
-              <p className='text-body text-ink-muted'>{item.answer}</p>
-            </div>
-          ))}
+        <Block title='לפני שמאשרים, תשאלו את עצמכם'>
+          <ul className='flex flex-col gap-2'>
+            {PLAN_CHECK_QUESTIONS.map((question) => (
+              <li key={question}>{question}</li>
+            ))}
+          </ul>
         </Block>
         <Block title='מה מקבלים'>
           <ul className='flex flex-col gap-2'>

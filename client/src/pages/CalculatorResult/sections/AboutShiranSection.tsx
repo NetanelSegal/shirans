@@ -18,7 +18,13 @@ const STATS = [
  * name set as big as a page title, and her numbers counting up as they scroll
  * in — the same language as the home page's introduction, not a grey box.
  */
-export function AboutShiranSection() {
+export function AboutShiranSection({
+  eyebrow = 'מי תלווה אתכם',
+  body = [homeAbout.body],
+}: {
+  eyebrow?: string;
+  body?: string[];
+}) {
   const reduceMotion = useReducedMotion();
   const slide = reduceMotion
     ? {}
@@ -44,12 +50,16 @@ export function AboutShiranSection() {
       </motion.div>
 
       <div className="flex flex-col items-start">
-        <Eyebrow rule>מי תלווה אתכם</Eyebrow>
+        <Eyebrow rule>{eyebrow}</Eyebrow>
         <h2 id="result-about-heading" className="mt-4 text-h1 text-ink">
           {homeAbout.title}
         </h2>
         <p className="mt-2 text-lead text-ink-muted">{homeAbout.role}</p>
-        <p className="mt-6 max-w-measure text-body text-ink-muted">{homeAbout.body}</p>
+        <div className="mt-6 flex max-w-measure flex-col gap-4 text-body text-ink-muted">
+          {body.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
+        </div>
 
         <dl className="mt-10 grid w-full grid-cols-3 gap-4 border-y border-line py-8">
           {STATS.map((stat) => (

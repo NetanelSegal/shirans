@@ -22,7 +22,6 @@ export const planCheckHero = {
   questions: [
     'האדריכל בכלל הקשיב לנו?',
     'איפה המזווה שביקשנו?',
-    'זה באמת יעבוד בשטח?',
     'נצליח לעבור במטבח שניים?',
     'ומה אם נתחרט?',
   ],
@@ -31,38 +30,13 @@ export const planCheckHero = {
   credit: 'ממשיכים איתי לתכנון מלא תוך 30 יום? הסכום מתקזז.',
 };
 
-/**
- * What people ask themselves when they look at their plan, each with what the
- * check does about it. The first three are Shiran's own pain points
- * (25.12.2026): not being listened to, wishes left out, and whether it will
- * work on site.
- */
+/** What people ask themselves before they approve a plan: the cubes under the hero (Shiran, 25.12.2026). */
 export const PLAN_CHECK_QUESTIONS = [
-  {
-    question: 'האדריכל בכלל הקשיב לנו?',
-    answer: 'ביקשתם, הסברתם, וקיבלתם "ככה עושים". תכתבו לי מה חשוב לכם, ואקרא את התוכנית דרך זה.',
-  },
-  {
-    question: 'איפה המזווה שביקשנו?',
-    answer: 'שלחו לי את רשימת הרצונות שלכם. אסמן מה נכנס לתוכנית, מה נשכח ומה נכנס רק על הנייר.',
-  },
-  {
-    question: 'זה תקני? זה באמת יעבוד בשטח?',
-    answer:
-      'אבדוק מידות, מעברים, דלתות וריהוט, כמו בבית אמיתי. אם אראה משהו שצריך בדיקה של קונסטרוקטור או של הוועדה, אכתוב לכם.',
-  },
-  {
-    question: 'נצליח לעבור במטבח שניים?',
-    answer: 'אבדוק כמה מקום באמת נשאר ליד האי, גם כשהמדיח והמקרר פתוחים.',
-  },
-  {
-    question: 'ייכנס ארון בחדר הילדים, או רק מיטה?',
-    answer: 'אבדוק את החדרים עם ריהוט במידות אמיתיות, ולא רק לפי המטרים שכתובים בתוכנית.',
-  },
-  {
-    question: 'ומה אם נתחרט כשהקירות כבר יעמדו?',
-    answer: 'בשביל זה בודקים עכשיו. על הנייר מזיזים קיר עם מחק.',
-  },
+  'התוכנית הזאת באמת טובה לנו?',
+  'זה באמת יעבוד בשטח?',
+  'אנחנו סומכים מספיק על האדריכל?',
+  'למה כל הזמן אומרים לנו שיהיה בסדר?',
+  'נשכח משהו שביקשנו?',
 ];
 
 export type NoteKind = 'must' | 'issue' | 'works';
