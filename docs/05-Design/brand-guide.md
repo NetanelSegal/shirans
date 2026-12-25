@@ -52,6 +52,7 @@ The scale is fluid: each step is a `clamp()` from its phone size to its size at 
 
 | Token | Class | Phone → Desktop | Weight | Use |
 |---|---|---|---|---|
+| `--text-mega` | `text-mega` | 52 → 112px | 800 | Campaign pages only |
 | `--text-display` | `text-display` | 44 → 84px | 300 | Home hero only |
 | `--text-h1` | `text-h1` | 40 → 72px | 300 | Page H1s |
 | `--text-h2` | `text-h2` | 30 → 48px | 400 | Section headings |
@@ -85,6 +86,10 @@ Cards of text, form fields and buttons keep their radius.
 | `--radius-card` | 8px | Text cards (testimonials, the form card) |
 | `--radius-panel` | 12px | Larger text panels |
 | `rounded-full` | — | **Buttons** (pills) and icon discs |
+
+### Campaign pages are the exception
+
+A landing page promoted on its own (first: `/plan-check`, Dec 2026) is louder than the rest of the site, after Shiran found the quieter version dated. It uses the same navy, cream and Assistant, with two tokens of its own: `text-mega` (weight 800, the look of her post covers) and `rounded-tile` (28px, on big tiles and on the photos in them). Keep both off the regular pages.
 
 ### Hover zoom must be clipped
 

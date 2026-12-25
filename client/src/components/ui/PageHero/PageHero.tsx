@@ -18,8 +18,6 @@ interface PageHeroProps {
   /** Where the photo's subject sits, so the crop keeps it. */
   focus?: string;
   size?: 'page' | 'tall';
-  /** A second wash from below, for a light photo behind a long block of text. */
-  deepWash?: boolean;
   children?: ReactNode;
   titleId?: string;
 }
@@ -36,7 +34,6 @@ export function PageHero({
   tagline,
   focus = 'center',
   size = 'page',
-  deepWash = false,
   children,
   titleId,
 }: PageHeroProps) {
@@ -74,13 +71,6 @@ export function PageHero({
         aria-hidden
         className='absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-primary-deep/70 to-transparent'
       />
-
-      {deepWash && (
-        <div
-          aria-hidden
-          className='absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/85 via-primary-deep/50 to-transparent md:from-primary-deep/50 md:via-primary-deep/20'
-        />
-      )}
 
       <Container className='flex items-end justify-between gap-10 pb-12 pt-[calc(var(--nav-height)+3rem)] md:pb-16'>
         <div className='flex max-w-2xl flex-col gap-4'>

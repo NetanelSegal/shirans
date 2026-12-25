@@ -72,6 +72,8 @@ import balconyHouse800 from '@/assets/site/balcony-house-800.webp';
 import balconyHouse1500 from '@/assets/site/balcony-house-1500.webp';
 import entrancePathHouse800 from '@/assets/site/entrance-path-house-800.webp';
 import entrancePathHouse1500 from '@/assets/site/entrance-path-house-1500.webp';
+import planCheckHouse900 from '@/assets/plan-check/house-900.webp';
+import planCheckHouse1700 from '@/assets/plan-check/house-1700.webp';
 
 export interface SiteImage {
   /** Width → URL, smallest first. */
@@ -85,6 +87,12 @@ const image = (alt: string, ...sources: Array<readonly [number, string]>): SiteI
 });
 
 export const SITE_IMAGES = {
+  /** The plan check page's sample house; drawn for the page, no client's home. */
+  planCheckHouse: image(
+    'דגם מלמעלה של קומת קרקע לדוגמה: מטבח, סלון, ממ"ד, חדר הורים וחדר ילדים',
+    [900, planCheckHouse900],
+    [1700, planCheckHouse1700],
+  ),
   shiranPortrait: image(
     'שירן גלעד במטבח שתכננה',
     [700, shiranPortrait700],

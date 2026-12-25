@@ -11,8 +11,9 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       'font-size': [
-        { text: ['display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyebrow'] },
+        { text: ['mega', 'display', 'h1', 'h2', 'h3', 'lead', 'body', 'small', 'eyebrow'] },
       ],
+      rounded: [{ rounded: ['field', 'card', 'panel', 'tile'] }],
     },
   },
 });
