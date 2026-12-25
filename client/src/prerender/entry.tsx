@@ -7,6 +7,7 @@ import { SERVICE_PAGES, type ServicePage } from '@/data/service-pages';
 import { getServiceGuide } from '@/data/service-guides';
 import {
   NOTE_KIND_LABEL,
+  PLAN_CHECK_DOUBTS,
   PLAN_CHECK_EXCLUDED,
   PLAN_CHECK_FAQ,
   PLAN_CHECK_INCLUDED,
@@ -306,6 +307,14 @@ function planCheckPage(): PrerenderedPage {
             <a href={PLAN_CHECK_ORDER_HREF}>להזמנה בוואטסאפ</a> או <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
         </header>
+        <Block title='מכירים את התחושה הזאת?'>
+          {PLAN_CHECK_DOUBTS.map((doubt) => (
+            <div key={doubt.question}>
+              <h3 className='text-h3'>{doubt.question}</h3>
+              <p className='text-body text-ink-muted'>{doubt.answer}</p>
+            </div>
+          ))}
+        </Block>
         <Block title='מה מקבלים'>
           <ul className='flex flex-col gap-2'>
             {PLAN_CHECK_INCLUDED.map((item) => (

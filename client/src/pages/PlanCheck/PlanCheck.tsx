@@ -17,6 +17,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
 import { getPageMeta } from '@/constants/pageMeta';
 import { SITE_IMAGES } from '@/constants/siteImages';
 import {
+  PLAN_CHECK_DOUBTS,
   PLAN_CHECK_EXCLUDED,
   PLAN_CHECK_FAQ,
   PLAN_CHECK_INCLUDED,
@@ -100,7 +101,22 @@ export default function PlanCheck() {
         <OrderButtons tone='dark' />
       </PageHero>
 
-      <Section aria-labelledby='plan-check-receive'>
+      <Section aria-labelledby='plan-check-doubts'>
+        <SectionHeading id='plan-check-doubts' title='מכירים את התחושה הזאת?' align='start' className='mb-8 md:mb-12' />
+        <ul>
+          {PLAN_CHECK_DOUBTS.map((doubt) => (
+            <li
+              key={doubt.question}
+              className='grid gap-3 border-t border-ink py-7 md:grid-cols-2 md:gap-16 md:py-10'
+            >
+              <h3 className='text-balance text-h2 font-light text-ink'>{doubt.question}</h3>
+              <p className='max-w-measure text-body text-ink-muted md:pt-2'>{doubt.answer}</p>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section aria-labelledby='plan-check-receive' className='pt-0'>
         <SectionHeading
           id='plan-check-receive'
           title='זה מה שתקבלו ממני'
