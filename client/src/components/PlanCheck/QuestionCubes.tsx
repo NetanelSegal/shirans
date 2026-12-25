@@ -99,7 +99,7 @@ export function QuestionCubes() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.7, delay: index * 0.06, ease: [0.23, 1, 0.32, 1] }}
-          className={tile.big ? 'col-span-2 min-h-96 lg:row-span-2' : 'aspect-[1/1.15] lg:aspect-auto lg:min-h-80'}
+          className={tile.big ? 'col-span-2 min-h-96 lg:row-span-2' : 'min-h-52 sm:min-h-80'}
         >
           <QuestionTile {...tile} />
         </motion.li>
