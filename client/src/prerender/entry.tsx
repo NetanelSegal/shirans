@@ -5,6 +5,20 @@ import { aboutHero, aboutServices, aboutStory, aboutVision } from '@/data/about-
 import { content as processSteps } from '@/data/process-info';
 import { SERVICE_PAGES, type ServicePage } from '@/data/service-pages';
 import { getServiceGuide } from '@/data/service-guides';
+import {
+  NOTE_KIND_LABEL,
+  PLAN_CHECK_EXCLUDED,
+  PLAN_CHECK_FAQ,
+  PLAN_CHECK_INCLUDED,
+  PLAN_CHECK_MOMENTS,
+  PLAN_CHECK_ORDER_HREF,
+  PLAN_CHECK_PATH,
+  PLAN_CHECK_PRICE,
+  PLAN_CHECK_STEPS,
+  PLAN_NOTES,
+  planCheckAbout,
+  planCheckHero,
+} from '@/data/plan-check';
 import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from '@/data/privacy-policy';
 import { fallbackTestimonials } from '@/data/shiran.testimonials';
 import { EXPERIENCE_STATS, homeAbout, homeFaq, homeHero } from '@/data/home-content';
@@ -274,6 +288,91 @@ function servicePage(page: ServicePage): PrerenderedPage {
   };
 }
 
+function planCheckPage(): PrerenderedPage {
+  const { description } = getPageMeta(PLAN_CHECK_PATH);
+  return {
+    path: PLAN_CHECK_PATH,
+    html: render(
+      <>
+        <header className='flex flex-col gap-4'>
+          <h1 className='text-h1'>
+            {planCheckHero.name}: {planCheckHero.title}
+          </h1>
+          <p className='text-lead text-ink-muted'>{planCheckHero.subtitle}</p>
+          <p className='text-body'>
+            {PLAN_CHECK_PRICE} ₪. {planCheckHero.credit}
+          </p>
+          <p className='text-body'>
+            <a href={PLAN_CHECK_ORDER_HREF}>להזמנה בוואטסאפ</a> או <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+          </p>
+        </header>
+        <Block title='מה מקבלים'>
+          <ul className='flex flex-col gap-2'>
+            {PLAN_CHECK_INCLUDED.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Block>
+        <Block title='הערות לדוגמה על תוכנית'>
+          <ol className='flex flex-col gap-2'>
+            {PLAN_NOTES.map((note) => (
+              <li key={note.title}>
+                <strong>{note.title}</strong> ({NOTE_KIND_LABEL[note.kind]}): {note.text}
+              </li>
+            ))}
+          </ol>
+        </Block>
+        <Block title='למי זה מתאים'>
+          <ul className='flex flex-col gap-2'>
+            {PLAN_CHECK_MOMENTS.map((moment) => (
+              <li key={moment.title}>
+                <strong>{moment.title}</strong>: {moment.text}
+              </li>
+            ))}
+          </ul>
+        </Block>
+        <Block title='מה לא כלול'>
+          <ul className='flex flex-col gap-2'>
+            {PLAN_CHECK_EXCLUDED.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Block>
+        <Block title='איך זה עובד'>
+          <ol className='flex flex-col gap-2'>
+            {PLAN_CHECK_STEPS.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}</strong>: {step.text}
+              </li>
+            ))}
+          </ol>
+        </Block>
+        <Block title={planCheckAbout.title}>
+          <Paragraphs items={planCheckAbout.body} />
+        </Block>
+        <Block title='שאלות נפוצות'>
+          {PLAN_CHECK_FAQ.map((item) => (
+            <div key={item.question}>
+              <h3 className='text-h3'>{item.question}</h3>
+              <p className='text-body text-ink-muted'>{item.answer}</p>
+            </div>
+          ))}
+        </Block>
+      </>,
+    ),
+    jsonLd: [
+      businessJsonLd(),
+      serviceJsonLd({
+        name: planCheckHero.name,
+        description,
+        path: PLAN_CHECK_PATH,
+        faq: PLAN_CHECK_FAQ,
+        price: PLAN_CHECK_PRICE,
+      }),
+    ],
+  };
+}
+
 function simplePage(path: StaticPagePath, crumb: string, body: ReactNode): PrerenderedPage {
   return {
     path,
@@ -287,6 +386,7 @@ export function staticPages(): PrerenderedPage[] {
   return [
     homePage(),
     ...SERVICE_PAGES.map(servicePage),
+    planCheckPage(),
     simplePage(
       '/services',
       'שירותים',
