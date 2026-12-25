@@ -26,7 +26,7 @@ export function QuestionCubes() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <ul className='grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3'>
+    <ul className='grid grid-cols-2 gap-2 md:gap-3 lg:grid-cols-4'>
       {CUBES.map((cube, index) => (
         <motion.li
           key={cube.kind === 'question' ? cube.question : cube.image.alt}
@@ -35,13 +35,14 @@ export function QuestionCubes() {
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6, delay: (index % 4) * 0.08, ease: [0.23, 1, 0.32, 1] }}
           className={cn(
-            'relative overflow-hidden',
+            // No overflow-hidden: it would stop a cube growing past its square when the text needs it.
+            'relative',
             cube.kind === 'question' && cube.wide ? 'col-span-2 aspect-[2/1]' : 'aspect-square',
             cube.kind === 'question' && (cube.tone === 'navy' ? 'bg-primary-deep text-on-dark' : 'bg-surface-raised text-ink'),
           )}
         >
           {cube.kind === 'photo' ? (
-            <Photo image={cube.image} sizes='(min-width: 768px) 25vw, 50vw' className='absolute inset-0 size-full object-cover' />
+            <Photo image={cube.image} sizes='(min-width: 1024px) 25vw, 50vw' className='absolute inset-0 size-full object-cover' />
           ) : (
             <>
               <span
@@ -58,7 +59,7 @@ export function QuestionCubes() {
               <p
                 className={cn(
                   'relative text-balance p-4 font-semibold md:p-6',
-                  cube.wide ? 'max-w-[85%] text-h1 leading-tight' : 'text-h3 xl:text-h2 xl:leading-tight',
+                  cube.wide ? 'max-w-[85%] text-h1 leading-tight lg:text-h2 lg:leading-tight xl:text-h1 xl:leading-tight' : 'text-h3 xl:text-h2 xl:leading-tight',
                 )}
               >
                 {cube.question}
