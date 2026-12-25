@@ -3,12 +3,13 @@ import { Check, Minus } from 'lucide-react';
 import PageSeo from '@/components/Seo/PageSeo';
 import { ServiceStructuredData } from '@/components/Seo/StructuredData';
 import { MarkedPlan } from '@/components/PlanCheck/MarkedPlan';
+import { PlanCheckHero } from '@/components/PlanCheck/PlanCheckHero';
+import { QuestionWall } from '@/components/PlanCheck/QuestionWall';
 import { SummarySheet } from '@/components/PlanCheck/SummarySheet';
 import EnterAnimation from '@/components/animations/EnterAnimation';
 import { ButtonLink, type ButtonVariant } from '@/components/ui/Button';
 import { Faq } from '@/components/ui/Faq';
 import { LineIcon } from '@/components/ui/LineIcon';
-import { PageHero } from '@/components/ui/PageHero';
 import { Photo } from '@/components/ui/Photo';
 import { Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
@@ -17,7 +18,6 @@ import { PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
 import { getPageMeta } from '@/constants/pageMeta';
 import { SITE_IMAGES } from '@/constants/siteImages';
 import {
-  PLAN_CHECK_DOUBTS,
   PLAN_CHECK_EXCLUDED,
   PLAN_CHECK_FAQ,
   PLAN_CHECK_INCLUDED,
@@ -81,39 +81,23 @@ export default function PlanCheck() {
         price={PLAN_CHECK_PRICE}
       />
 
-      <PageHero
-        titleId='plan-check-title'
-        image={SITE_IMAGES.serviceConsulting}
-        size='tall'
-        deepWash
-        title={
-          <>
-            <span className='mb-4 block text-lead font-semibold'>{planCheckHero.name}</span>
-            {planCheckHero.title}
-          </>
-        }
-        subtitle={planCheckHero.subtitle}
-      >
+      <PlanCheckHero>
         <div className='my-2 flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-on-dark/30 py-4'>
           <ShekelAmount value={PLAN_CHECK_PRICE} className='text-h1' />
           <p className='max-w-xs text-small text-on-dark/85'>{planCheckHero.credit}</p>
         </div>
         <OrderButtons tone='dark' />
-      </PageHero>
+      </PlanCheckHero>
 
-      <Section aria-labelledby='plan-check-doubts'>
-        <SectionHeading id='plan-check-doubts' title='מכירים את התחושה הזאת?' align='start' className='mb-8 md:mb-12' />
-        <ul>
-          {PLAN_CHECK_DOUBTS.map((doubt) => (
-            <li
-              key={doubt.question}
-              className='grid gap-3 border-t border-ink py-7 md:grid-cols-2 md:gap-16 md:py-10'
-            >
-              <h3 className='text-balance text-h2 font-light text-ink'>{doubt.question}</h3>
-              <p className='max-w-measure text-body text-ink-muted md:pt-2'>{doubt.answer}</p>
-            </li>
-          ))}
-        </ul>
+      <Section aria-labelledby='plan-check-questions'>
+        <SectionHeading
+          id='plan-check-questions'
+          title='מה אתם שואלים את עצמכם על התוכנית?'
+          subtitle='סמנו כל שאלה שעברה לכם בראש.'
+          align='start'
+          className='mb-8 md:mb-12'
+        />
+        <QuestionWall />
       </Section>
 
       <Section aria-labelledby='plan-check-receive' className='pt-0'>

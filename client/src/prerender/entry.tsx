@@ -7,7 +7,7 @@ import { SERVICE_PAGES, type ServicePage } from '@/data/service-pages';
 import { getServiceGuide } from '@/data/service-guides';
 import {
   NOTE_KIND_LABEL,
-  PLAN_CHECK_DOUBTS,
+  PLAN_CHECK_QUESTIONS,
   PLAN_CHECK_EXCLUDED,
   PLAN_CHECK_FAQ,
   PLAN_CHECK_INCLUDED,
@@ -297,7 +297,7 @@ function planCheckPage(): PrerenderedPage {
       <>
         <header className='flex flex-col gap-4'>
           <h1 className='text-h1'>
-            {planCheckHero.name}: {planCheckHero.title}
+            {planCheckHero.name}: {planCheckHero.questions[0]}
           </h1>
           <p className='text-lead text-ink-muted'>{planCheckHero.subtitle}</p>
           <p className='text-body'>
@@ -307,11 +307,11 @@ function planCheckPage(): PrerenderedPage {
             <a href={PLAN_CHECK_ORDER_HREF}>להזמנה בוואטסאפ</a> או <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
         </header>
-        <Block title='מכירים את התחושה הזאת?'>
-          {PLAN_CHECK_DOUBTS.map((doubt) => (
-            <div key={doubt.question}>
-              <h3 className='text-h3'>{doubt.question}</h3>
-              <p className='text-body text-ink-muted'>{doubt.answer}</p>
+        <Block title='מה אתם שואלים את עצמכם על התוכנית?'>
+          {PLAN_CHECK_QUESTIONS.map((item) => (
+            <div key={item.question}>
+              <h3 className='text-h3'>{item.question}</h3>
+              <p className='text-body text-ink-muted'>{item.answer}</p>
             </div>
           ))}
         </Block>
