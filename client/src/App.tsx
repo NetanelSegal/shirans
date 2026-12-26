@@ -40,6 +40,8 @@ const Blog = lazy(() => import('./pages/Blog'));
 const Article = lazy(() => import('./pages/Article'));
 const PlanCheck = lazy(() => import('./pages/PlanCheck'));
 const Privacy = lazy(() => import('./pages/Privacy'));
+// Paid-ads landing page: its own top-level route, outside Layout, so no site menu leads away.
+const PrivateHouseLanding = lazy(() => import('./pages/Landing/PrivateHouseLanding'));
 const ArticlesManagement = lazy(() => import('./pages/Admin/ArticlesManagement'));
 const CalculatorLeadsManagement = lazy(
   () => import('./pages/Admin/CalculatorLeadsManagement')
@@ -174,6 +176,14 @@ export const appRoutes = [
 ];
 
 const router = createBrowserRouter([
+  {
+    path: '/lp/private-house',
+    element: (
+      <Suspense fallback={<PageLoader />}>
+        <PrivateHouseLanding />
+      </Suspense>
+    ),
+  },
   {
     path: '/',
     element: <Layout />,

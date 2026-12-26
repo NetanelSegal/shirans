@@ -14,6 +14,8 @@
 /login    /index.html  200
 /register /index.html  200
 /calculator/*  /index.html  200
+# Ads landing pages (noindex, not in the sitemap).
+/lp/*          /index.html  200
 
 # Anything else is not a page. There is deliberately no `/*  /404.html  404` rule here:
 # Netlify already answers any path without a file, rule or function with dist/404.html
