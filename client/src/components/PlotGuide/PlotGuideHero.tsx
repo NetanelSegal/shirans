@@ -2,7 +2,7 @@ import { RotatingHeadline } from '@/components/Campaign/RotatingHeadline';
 import { OrderButtons } from '@/components/Campaign/OrderButtons';
 import { Container } from '@/components/ui/Section';
 import { ShekelAmount } from '@/components/ui/ShekelAmount';
-import { PLOT_GUIDE_ORDER_HREF, PLOT_GUIDE_PRICE, plotGuideHero } from '@/data/plot-guide';
+import { PLOT_GUIDE_ORDER_HREF, PLOT_GUIDE_PAY_ID, PLOT_GUIDE_PRICE, plotGuideHero } from '@/data/plot-guide';
 import { GUIDE_COVER, GUIDE_PAGES } from './guidePages';
 
 const [behindRight, , , behindLeft] = GUIDE_PAGES;
@@ -32,7 +32,7 @@ export function PlotGuideHero() {
           <p className='max-w-measure text-lead text-on-dark/85'>{plotGuideHero.subtitle}</p>
           <div className='flex flex-wrap items-center gap-x-6 gap-y-4'>
             <ShekelAmount value={PLOT_GUIDE_PRICE} className='text-h1 font-bold' />
-            <OrderButtons href={PLOT_GUIDE_ORDER_HREF} />
+            <OrderButtons href={PLOT_GUIDE_ORDER_HREF} payHref={`#${PLOT_GUIDE_PAY_ID}`} />
           </div>
         </div>
       </Container>

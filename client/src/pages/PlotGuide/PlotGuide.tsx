@@ -5,6 +5,7 @@ import { OrderButtons } from '@/components/Campaign/OrderButtons';
 import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
 import { QuestionCubes, type QuestionTile } from '@/components/Campaign/QuestionCubes';
 import { ReviewTiles } from '@/components/Campaign/ReviewTiles';
+import { BitSteps } from '@/components/PlotGuide/BitSteps';
 import { GUIDE_PAGES } from '@/components/PlotGuide/guidePages';
 import { PlotFit } from '@/components/PlotGuide/PlotFit';
 import { PlotGuideHero } from '@/components/PlotGuide/PlotGuideHero';
@@ -20,13 +21,14 @@ import { getPageMeta } from '@/constants/pageMeta';
 import { SITE_IMAGES } from '@/constants/siteImages';
 import {
   PLOT_GUIDE_CHAPTERS,
+  PLOT_GUIDE_DISCLAIMER,
   PLOT_GUIDE_FAQ,
   PLOT_GUIDE_INCLUDED,
   PLOT_GUIDE_ORDER_HREF,
   PLOT_GUIDE_PATH,
+  PLOT_GUIDE_PAY_ID,
   PLOT_GUIDE_PRICE,
   PLOT_GUIDE_QUESTIONS,
-  PLOT_GUIDE_STEPS,
   plotGuideAbout,
   plotGuideClosing,
   plotGuideHero,
@@ -132,7 +134,7 @@ export default function PlotGuide() {
         <div className='grid gap-8 rounded-tile bg-primary-deep p-6 text-on-dark md:grid-cols-2 md:p-10'>
           <div className='flex flex-col items-start justify-between gap-6'>
             <ShekelAmount value={PLOT_GUIDE_PRICE} className='text-mega' />
-            <OrderButtons href={PLOT_GUIDE_ORDER_HREF} />
+            <OrderButtons href={PLOT_GUIDE_ORDER_HREF} payHref={`#${PLOT_GUIDE_PAY_ID}`} />
           </div>
           <ul className='flex flex-col gap-3'>
             {PLOT_GUIDE_INCLUDED.map((item) => (
@@ -142,24 +144,13 @@ export default function PlotGuide() {
               </li>
             ))}
           </ul>
+          <p className='border-t border-on-dark/25 pt-5 text-small text-on-dark/85 md:col-span-2'>{PLOT_GUIDE_DISCLAIMER}</p>
         </div>
       </Section>
 
-      <Section spacing='tight' aria-labelledby='plot-guide-steps' className='pt-0'>
+      <Section id={PLOT_GUIDE_PAY_ID} spacing='tight' aria-labelledby='plot-guide-steps' className='scroll-mt-nav pt-0'>
         <CampaignHeading id='plot-guide-steps'>איך מזמינים?</CampaignHeading>
-        <ol className='grid gap-8 rounded-tile bg-primary p-6 text-on-dark md:grid-cols-3 md:p-10'>
-          {PLOT_GUIDE_STEPS.map((step, index) => (
-            <li key={step.title} className='flex gap-5 md:flex-col'>
-              <span aria-hidden className='w-10 shrink-0 text-h1 font-extrabold leading-none'>
-                {index + 1}
-              </span>
-              <div>
-                <h3 className='text-h3 font-bold'>{step.title}</h3>
-                <p className='mt-1 text-small text-on-dark/85'>{step.text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <BitSteps />
       </Section>
 
       <Section spacing='tight' container='narrow' aria-labelledby='plot-guide-faq' className='pt-0'>
@@ -178,7 +169,7 @@ export default function PlotGuide() {
               </span>
             ))}
           </h2>
-          <OrderButtons href={PLOT_GUIDE_ORDER_HREF} />
+          <OrderButtons href={PLOT_GUIDE_ORDER_HREF} payHref={`#${PLOT_GUIDE_PAY_ID}`} />
         </div>
       </Section>
     </>

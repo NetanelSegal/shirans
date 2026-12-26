@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/components/ui/Faq';
-import { buildWhatsAppHref } from '@/constants/contact';
+import { PHONE_DISPLAY, buildWhatsAppHref } from '@/constants/contact';
 
 /**
  * "מה לבדוק לפני חתימה על מגרש": Shiran's paid digital guide (PDF, 30 pages).
@@ -14,6 +14,14 @@ export const PLOT_GUIDE_PRICE = 149;
 export const PLOT_GUIDE_ORDER_HREF = buildWhatsAppHref(
   'היי שירן, אשמח להזמין את המדריך "מה לבדוק לפני חתימה על מגרש" ב־149 ₪.',
 );
+
+/** Sent after paying in Bit, so Shiran can match the payment and send the PDF. */
+export const PLOT_GUIDE_PAID_HREF = buildWhatsAppHref(
+  'היי שירן, העברתי 149 ₪ בביט עבור המדריך "מה לבדוק לפני חתימה על מגרש". אשמח לקבל אותו. שם המשלם/ת: ',
+);
+
+/** Where the "pay in Bit" buttons jump to: the ordering steps. */
+export const PLOT_GUIDE_PAY_ID = 'plot-guide-pay';
 
 export const plotGuideHero = {
   name: 'המדריך: מה לבדוק לפני חתימה על מגרש',
@@ -56,12 +64,18 @@ export const PLOT_GUIDE_INCLUDED = [
   'בכל פרק: הסבר, דוגמה ומה לבדוק בפועל',
   'הודעות מוכנות לשליחה לוועדה ולרשות',
   'דפי שאלות וצ׳ק־ליסט מסכם להדפסה',
+  'גם גרסה להדפסה, על רקע לבן',
 ];
 
+/** Shown under the price, before anyone orders. The full wording is on page 29 of the guide. */
+export const PLOT_GUIDE_DISCLAIMER =
+  'המדריך הוא מידע כללי ולא ייעוץ משפטי, שמאי או מיסויי. אני לא עורכת דין, לא שמאית ולא יועצת מס. ההחלטה והאחריות עליה הן שלכם, ולפני שחותמים בודקים את המגרש עם אנשי מקצוע.';
+
+/** Payment is a manual Bit transfer to Shiran's phone; there is no payment provider behind it. */
 export const PLOT_GUIDE_STEPS = [
-  { title: 'כותבים לי בוואטסאפ', text: 'לוחצים על הכפתור. ההודעה כבר כתובה.' },
-  { title: 'משלמים 149 ₪', text: 'בביט או בהעברה.' },
-  { title: 'מקבלים את המדריך', text: 'קובץ PDF ישר לוואטסאפ. פותחים, מדפיסים ומתחילים לבדוק.' },
+  { title: 'מעבירים 149 ₪ בביט', text: `פותחים את ביט ומעבירים למספר ${PHONE_DISPLAY}, שירן גלעד.` },
+  { title: 'כותבים לי ששילמתם', text: 'לוחצים על הכפתור. ההודעה כבר כתובה, רק מוסיפים שם.' },
+  { title: 'מקבלים את המדריך', text: 'אני שולחת לכם את ה־PDF לוואטסאפ. פותחים, מדפיסים ומתחילים לבדוק.' },
 ];
 
 export const plotGuideAbout = {
@@ -76,7 +90,7 @@ export const PLOT_GUIDE_FAQ: FaqItem[] = [
   },
   {
     question: 'זה מחליף עורך דין, שמאי או אדריכל?',
-    answer: 'לא. זה מידע כללי שעוזר לכם להגיע אליהם עם השאלות והמסמכים הנכונים. את המגרש שלכם בודקים עם אנשי מקצוע.',
+    answer: 'לא. אני לא עורכת דין, לא שמאית ולא יועצת מס, והמדריך הוא מידע כללי ולא ייעוץ. הוא עוזר לכם להגיע לאנשי המקצוע עם השאלות והמסמכים הנכונים. ההחלטה לקנות והאחריות עליה הן שלכם, ואני לא אחראית לנזק או להוצאה שייגרמו מהסתמכות על המדריך.',
   },
   {
     question: 'המידע מעודכן?',
@@ -84,7 +98,11 @@ export const PLOT_GUIDE_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'כותבים לי בוואטסאפ, משלמים בביט או בהעברה, ואני שולחת לכם את קובץ ה־PDF.',
+    answer: 'מעבירים 149 ₪ בביט וכותבים לי בוואטסאפ, ואני שולחת לכם את המדריך כקובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
+  },
+  {
+    question: 'אין לי ביט. אפשר לשלם אחרת?',
+    answer: 'כן, בהעברה בנקאית. כתבו לי בוואטסאפ ואשלח לכם את הפרטים.',
   },
   {
     question: 'כבר חתמנו. זה עדיין רלוונטי?',
