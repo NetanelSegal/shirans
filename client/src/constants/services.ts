@@ -12,8 +12,6 @@ export interface Service {
   description: string;
   icon: LineIconName;
   image: SiteImage;
-  /** Extra classes for an image that isn't a plain photo, such as the plan-check cutout. */
-  imageClassName?: string;
 }
 
 /** Derived from the service pages themselves, so a card and its page can never disagree. */
@@ -33,8 +31,7 @@ export const PLAN_CHECK_SERVICE: Service = {
   title: 'בדיקת תוכנית',
   description: `כבר יש לכם תוכנית? לפני שמאשרים, אעבור עליה ואסמן מה לתקן. ${PLAN_CHECK_PRICE} ₪.`,
   icon: 'checklist',
-  image: SITE_IMAGES.planCheckHouse,
-  imageClassName: 'bg-primary-deep object-contain p-4',
+  image: { ...SITE_IMAGES.processStep2, alt: 'יד עם עיפרון עוברת על תוכנית מודפסת' },
 };
 
 /** What Shiran offers: the one list the home page and the services page both render. */

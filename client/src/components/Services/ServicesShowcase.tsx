@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Photo } from '@/components/ui/Photo';
-import { PLAN_CHECK_SERVICE, SERVICES, type Service } from '@/constants/services';
+import { SERVICES, type Service } from '@/constants/services';
 import { cn } from '@/lib/cn';
 
 /**
@@ -11,8 +11,8 @@ import { cn } from '@/lib/cn';
  * stay clean. The whole tile is the link.
  *
  * Desktop (4 columns): the first service fills 2×2, four tiles sit beside it,
- * two run wide underneath, and the plan check closes it as a full-width strip.
- * Phone: the first and the last full width, the rest two across.
+ * and a wide tile with two small ones runs underneath. Phone: the first and the
+ * last full width, the rest two across.
  */
 const LAYOUT = [
   'col-span-2 md:row-span-2',
@@ -21,31 +21,22 @@ const LAYOUT = [
   '',
   '',
   'md:col-span-2',
-  'md:col-span-2',
-  'col-span-2 md:col-span-4',
+  '',
+  'col-span-2 md:col-span-1',
 ];
 
 function Tile({ service, className, featured }: { service: Service; className?: string; featured?: boolean }) {
-  const isStrip = service.id === PLAN_CHECK_SERVICE.id;
-  const wide = featured || isStrip;
   return (
     <li className={cn('group relative isolate min-h-56 overflow-hidden bg-primary-deep', className)}>
       <Photo
         image={service.image}
-        sizes={wide ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'}
-        className={cn(
-          'absolute inset-0 -z-10 size-full transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none',
-          service.imageClassName,
-          // The cutout sits at the far side, clear of the text.
-          isStrip && 'object-left pr-32 md:px-12',
-        )}
+        sizes={featured ? '(min-width: 768px) 50vw, 100vw' : '(min-width: 768px) 25vw, 50vw'}
+        className='absolute inset-0 -z-10 size-full transition-transform duration-700 ease-out group-hover:scale-[1.05] motion-reduce:transition-none'
       />
-      {!isStrip && (
-        <div
-          aria-hidden
-          className='absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/90 via-primary-deep/35 to-primary-deep/0 transition-opacity duration-500 group-hover:opacity-100'
-        />
-      )}
+      <div
+        aria-hidden
+        className='absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/90 via-primary-deep/35 to-primary-deep/0 transition-opacity duration-500 group-hover:opacity-100'
+      />
       <div className='flex h-full flex-col justify-end gap-2 p-4 text-on-dark sm:p-6'>
         {featured && <span className='text-eyebrow font-semibold tracking-wide text-on-dark/75'>השירות המרכזי</span>}
         <h3 className={cn('text-on-dark', featured ? 'text-h2' : 'text-h3')}>
@@ -61,7 +52,7 @@ function Tile({ service, className, featured }: { service: Service; className?: 
             'hover-capable:transition-all hover-capable:duration-500 hover-capable:ease-out',
             'hover-capable:group-hover:max-h-24 hover-capable:group-hover:translate-y-0 hover-capable:group-hover:opacity-100',
             'hover-capable:group-focus-within:max-h-24 hover-capable:group-focus-within:opacity-100',
-            wide && 'hover-capable:max-h-24 hover-capable:translate-y-0 hover-capable:opacity-100',
+            featured && 'hover-capable:max-h-24 hover-capable:translate-y-0 hover-capable:opacity-100',
             !featured && 'hidden sm:block',
           )}
         >

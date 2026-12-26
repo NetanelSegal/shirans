@@ -161,7 +161,7 @@ export function ServiceFinder() {
                   animate={{ scale: 1 }}
                   transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
                 >
-                  <Photo image={service.image} sizes='(min-width: 1024px) 45vw, 100vw' className={cn('size-full', service.imageClassName)} />
+                  <Photo image={service.image} sizes='(min-width: 1024px) 45vw, 100vw' className='size-full' />
                 </motion.div>
                 <div aria-hidden className='absolute inset-0 bg-gradient-to-t from-primary-deep/80 to-primary-deep/0' />
                 <p className='absolute bottom-4 start-5 text-eyebrow font-semibold tracking-wide text-on-dark/85'>

@@ -4,7 +4,6 @@ import { Card } from '@/components/ui/Card';
 import { LineIcon } from '@/components/ui/LineIcon';
 import { Photo } from '@/components/ui/Photo';
 import type { Service } from '@/constants/services';
-import { cn } from '@/lib/cn';
 
 /**
  * Photo, line icon, title, one line of description, "לפרטים". The whole card
@@ -17,7 +16,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <Photo
           image={service.image}
           sizes='(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw'
-          className={cn('size-full transition-transform duration-700 ease-out group-hover:scale-[1.04]', service.imageClassName)}
+          className='size-full transition-transform duration-700 ease-out group-hover:scale-[1.04]'
         />
       </div>
       <div className='flex flex-1 flex-col items-center gap-2 px-4 pb-5 pt-5 text-center'>

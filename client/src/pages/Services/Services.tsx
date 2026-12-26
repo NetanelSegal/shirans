@@ -47,7 +47,7 @@ export default function Services() {
                   <Photo
                     image={service.image}
                     sizes='(min-width: 768px) 50vw, 100vw'
-                    className={cn('aspect-[16/10] size-full', service.imageClassName, index % 2 === 1 && 'md:order-last')}
+                    className={cn('aspect-[16/10] size-full', index % 2 === 1 && 'md:order-last')}
                   />
                   <div className='flex flex-col items-start gap-4 p-7 md:p-12'>
                     <LineIcon name={service.icon} className='size-9 text-accent' />
