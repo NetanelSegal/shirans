@@ -28,6 +28,7 @@ export const PHOTO_HERO_PATHS = [
   '/calculator/result',
   '/blog',
   '/plan-check',
+  '/plot-guide',
   ...SERVICE_PAGES.map((page) => `/${page.slug}`),
 ];
 

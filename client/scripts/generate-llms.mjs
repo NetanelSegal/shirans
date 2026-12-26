@@ -33,6 +33,7 @@ const SERVICE_PATHS = [
   '/architectural-consulting',
   '/online-architecture-consulting',
   '/plan-check',
+  '/plot-guide',
 ];
 
 const MAIN_PATHS = ['/', '/process', '/services', '/projects', '/about', '/calculator', '/blog', '/contact'];

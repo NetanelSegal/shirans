@@ -1,5 +1,6 @@
 import type { LineIconName } from '@/components/ui/LineIcon';
 import { PLAN_CHECK_PATH, PLAN_CHECK_PRICE } from '@/data/plan-check';
+import { PLOT_GUIDE_PATH, PLOT_GUIDE_PRICE } from '@/data/plot-guide';
 import { SERVICE_PAGES } from '@/data/service-pages';
 import { SITE_IMAGES, type SiteImage } from './siteImages';
 
@@ -34,5 +35,15 @@ export const PLAN_CHECK_SERVICE: Service = {
   image: { ...SITE_IMAGES.processStep2, alt: 'יד עם עיפרון עוברת על תוכנית מודפסת' },
 };
 
+/** The paid guide for plot buyers. A campaign page of its own too. */
+export const PLOT_GUIDE_SERVICE: Service = {
+  id: 'plot-guide',
+  href: PLOT_GUIDE_PATH,
+  title: 'מדריך לקוני מגרש',
+  description: `מה לבדוק לפני שחותמים: תב״ע, זכויות, היטלים ורמ״י. מדריך דיגיטלי, ${PLOT_GUIDE_PRICE} ₪.`,
+  icon: 'document',
+  image: SITE_IMAGES.processStep5,
+};
+
 /** What Shiran offers: the one list the home page and the services page both render. */
-export const SERVICES: Service[] = [...PAGE_SERVICES, PLAN_CHECK_SERVICE];
+export const SERVICES: Service[] = [...PAGE_SERVICES, PLAN_CHECK_SERVICE, PLOT_GUIDE_SERVICE];

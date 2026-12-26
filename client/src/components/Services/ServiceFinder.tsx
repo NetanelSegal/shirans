@@ -75,6 +75,14 @@ const SITUATIONS: Situation[] = [
     service: 'plan-check',
     why: 'אני עוברת על התוכנית לפני שמאשרים, ומחזירה אותה עם הערות מסומנות: מה עובד, מה בעייתי ומה חייבים לתקן.',
   },
+  {
+    id: 'buying-plot',
+    icon: 'document',
+    label: 'עומדים לקנות מגרש',
+    service: 'plot-guide',
+    why: 'מדריך דיגיטלי שאומר מה לבדוק לפני שחותמים, את מי לשאול ואיזה מסמכים לבקש.',
+    also: 'architectural-consulting',
+  },
 ];
 
 const bySlug = (slug: string) => SERVICES.find((s) => s.id === slug);
