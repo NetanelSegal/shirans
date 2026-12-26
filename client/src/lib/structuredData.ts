@@ -99,10 +99,12 @@ export interface ServiceJsonLdInput {
   description: string;
   path: string;
   faq: { question: string; answer: string }[];
+  /** In shekels, for a service sold at one fixed price. */
+  price?: number;
 }
 
 /** A service page: the service itself, its place in the site, and its FAQ. */
-export function serviceJsonLd({ name, description, path, faq }: ServiceJsonLdInput): JsonLd {
+export function serviceJsonLd({ name, description, path, faq, price }: ServiceJsonLdInput): JsonLd {
   const graph: JsonLd[] = [
     {
       '@type': 'Service',
@@ -111,6 +113,9 @@ export function serviceJsonLd({ name, description, path, faq }: ServiceJsonLdInp
       url: buildCanonicalUrl(path),
       provider: { '@id': BUSINESS_ID },
       areaServed: AREA_SERVED,
+      ...(price !== undefined && {
+        offers: { '@type': 'Offer', price, priceCurrency: 'ILS', url: buildCanonicalUrl(path) },
+      }),
     },
     breadcrumbList([
       { name: 'שירותים', path: '/services' },

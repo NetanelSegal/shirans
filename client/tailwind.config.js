@@ -40,6 +40,7 @@ export default {
       field: 'var(--radius-field)',
       card: 'var(--radius-card)',
       panel: 'var(--radius-panel)',
+      tile: 'var(--radius-tile)',
       full: '9999px',
     },
     boxShadow: {
@@ -54,6 +55,7 @@ export default {
     extend: {
       fontSize: {
         display: ['var(--text-display)', { lineHeight: '1.04', letterSpacing: '-0.015em', fontWeight: '300' }],
+        mega: ['var(--text-mega)', { lineHeight: '0.98', letterSpacing: '-0.03em', fontWeight: '800' }],
         h1: ['var(--text-h1)', { lineHeight: '1.06', letterSpacing: '-0.01em', fontWeight: '300' }],
         h2: ['var(--text-h2)', { lineHeight: '1.15', fontWeight: '400' }],
         h3: ['var(--text-h3)', { lineHeight: '1.3', fontWeight: '600' }],

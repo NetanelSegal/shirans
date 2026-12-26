@@ -11,8 +11,8 @@ import { cn } from '@/lib/cn';
  * stay clean. The whole tile is the link.
  *
  * Desktop (4 columns): the first service fills 2×2, four tiles sit beside it,
- * and the last two run wide underneath. Phone: the first full width, then two
- * across.
+ * and a wide tile with two small ones runs underneath. Phone: the first full
+ * width, the rest two across, and the odd one out as a half-height strip.
  */
 const LAYOUT = [
   'col-span-2 md:row-span-2',
@@ -21,10 +21,17 @@ const LAYOUT = [
   '',
   '',
   'md:col-span-2',
-  'md:col-span-2',
+  '',
+  'col-span-2 min-h-28 md:col-span-1',
 ];
 
-function Tile({ service, className, featured }: { service: Service; className?: string; featured?: boolean }) {
+function Tile({ service, className, featured, strip }: {
+  service: Service;
+  className?: string;
+  featured?: boolean;
+  /** Half height on a phone, where the text reaches the top of the photo and needs more shade. */
+  strip?: boolean;
+}) {
   return (
     <li className={cn('group relative isolate min-h-56 overflow-hidden bg-primary-deep', className)}>
       <Photo
@@ -34,7 +41,10 @@ function Tile({ service, className, featured }: { service: Service; className?: 
       />
       <div
         aria-hidden
-        className='absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/90 via-primary-deep/35 to-primary-deep/0 transition-opacity duration-500 group-hover:opacity-100'
+        className={cn(
+          'absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/90 via-primary-deep/35 to-primary-deep/0 transition-opacity duration-500 group-hover:opacity-100',
+          strip && 'via-primary-deep/70 to-primary-deep/40 md:via-primary-deep/35 md:to-primary-deep/0',
+        )}
       />
       <div className='flex h-full flex-col justify-end gap-2 p-4 text-on-dark sm:p-6'>
         {featured && <span className='text-eyebrow font-semibold tracking-wide text-on-dark/75'>השירות המרכזי</span>}
@@ -73,9 +83,9 @@ function Tile({ service, className, featured }: { service: Service; className?: 
 
 export function ServicesShowcase() {
   return (
-    <ul className='grid auto-rows-[minmax(14rem,auto)] grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:auto-rows-[16rem]'>
+    <ul className='grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:auto-rows-[16rem]'>
       {SERVICES.map((service, index) => (
-        <Tile key={service.id} service={service} className={LAYOUT[index]} featured={index === 0} />
+        <Tile key={service.id} service={service} className={LAYOUT[index]} featured={index === 0} strip={index === SERVICES.length - 1} />
       ))}
     </ul>
   );

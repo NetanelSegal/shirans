@@ -9,8 +9,8 @@ import { BusinessStructuredData } from '@/components/Seo/StructuredData';
 import { hasPhotoHero } from '@/constants/navigation';
 import { cn } from '@/lib/cn';
 
-/** Pages that end without the contact band: they have their own form or are a funnel. */
-const NO_CONTACT_BAND_PATHS = ['/contact', '/calculator', '/calculator/result', '/login', '/register'];
+/** Pages that end without the contact band: they have their own form or closing call, or are a funnel. */
+const NO_CONTACT_BAND_PATHS = ['/contact', '/calculator', '/calculator/result', '/plan-check', '/login', '/register'];
 const NO_FOOTER_PATHS = ['/login', '/register', '/calculator'];
 
 export default function Layout() {

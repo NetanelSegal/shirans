@@ -73,6 +73,7 @@
 
   /* Fluid: the minimum at phone width, the maximum from about 1440px. */
   --text-display: clamp(2.75rem, 1.6rem + 4.2vw, 5.25rem);
+  --text-mega: clamp(3.25rem, 2rem + 5.2vw, 7rem); /* campaign pages only, always heavy */
   --text-h1: clamp(2.5rem, 1.6rem + 3.4vw, 4.5rem);
   --text-h2: clamp(1.875rem, 1.35rem + 1.9vw, 3rem);
   --text-h3: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
@@ -85,6 +86,7 @@
   --radius-field: 0.375rem;
   --radius-card: 0.5rem;
   --radius-panel: 0.75rem;
+  --radius-tile: 1.75rem; /* campaign pages' big tiles, photos included */
 
   --shadow-card: 0 1px 2px rgb(var(--navy-900) / 0.04),
     0 8px 24px -12px rgb(var(--navy-900) / 0.14);

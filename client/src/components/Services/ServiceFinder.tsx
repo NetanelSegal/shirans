@@ -68,6 +68,13 @@ const SITUATIONS: Situation[] = [
     service: 'online-architecture-consulting',
     why: 'ייעוץ ותכנון בשיחות וידאו, בקצב שלכם, עם סיכום מסודר אחרי כל פגישה.',
   },
+  {
+    id: 'plan',
+    icon: 'checklist',
+    label: 'כבר יש לנו תוכנית, ורוצים לבדוק אותה',
+    service: 'plan-check',
+    why: 'אני עוברת על התוכנית לפני שמאשרים, ומחזירה אותה עם הערות מסומנות: מה עובד, מה בעייתי ומה חייבים לתקן.',
+  },
 ];
 
 const bySlug = (slug: string) => SERVICES.find((s) => s.id === slug);
@@ -89,6 +96,7 @@ export function ServiceFinder() {
           return (
             <motion.li
               key={s.id}
+              className={cn(index === SITUATIONS.length - 1 && SITUATIONS.length % 2 === 1 && 'col-span-2')}
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

@@ -38,6 +38,7 @@ const Contact = lazy(() => import('./pages/Contact'));
 const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
 const Blog = lazy(() => import('./pages/Blog'));
 const Article = lazy(() => import('./pages/Article'));
+const PlanCheck = lazy(() => import('./pages/PlanCheck'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const ArticlesManagement = lazy(() => import('./pages/Admin/ArticlesManagement'));
 const CalculatorLeadsManagement = lazy(
@@ -119,6 +120,12 @@ export const appRoutes = [
   {
     path: 'blog/:slug',
     element: <Article />,
+    notNavigateable: true,
+  },
+  {
+    path: 'plan-check',
+    title: 'בדיקת תוכנית',
+    element: <PlanCheck />,
     notNavigateable: true,
   },
   {
