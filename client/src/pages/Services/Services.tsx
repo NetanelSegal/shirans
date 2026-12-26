@@ -1,5 +1,6 @@
 import PageSeo from '@/components/Seo/PageSeo';
 import EnterAnimation from '@/components/animations/EnterAnimation';
+import { PlanCheckPromo } from '@/components/PlanCheck/PlanCheckPromo';
 import { ServiceScope } from '@/components/Services/ServiceScope';
 import { ServiceFinder } from '@/components/Services/ServiceFinder';
 import { ButtonLink } from '@/components/ui/Button';
@@ -63,6 +64,8 @@ export default function Services() {
           ))}
         </ol>
       </Section>
+
+      <PlanCheckPromo />
 
       <Section tone='soft' aria-labelledby='scope-heading'>
         <SectionHeading id='scope-heading' title='מה כולל הליווי' className='mb-10 md:mb-14' />

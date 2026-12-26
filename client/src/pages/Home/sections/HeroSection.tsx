@@ -5,6 +5,7 @@ import { FeatureStrip } from '@/components/ui/FeatureStrip';
 import { Eyebrow } from '@/components/ui/SectionHeading';
 import HeroVideo from '../components/HeroVideo';
 import { EXPERIENCE_STATS, homeHero, homePromises } from '@/data/home-content';
+import { PLAN_CHECK_PATH } from '@/data/plan-check';
 
 export default function HeroSection() {
   const reduceMotion = useReducedMotion();
@@ -55,9 +56,12 @@ export default function HeroSection() {
               </li>
             ))}
           </motion.ul>
-          <motion.div {...rise(0.6)}>
+          <motion.div {...rise(0.6)} className='flex flex-wrap gap-3'>
             <ButtonLink to='/contact' variant='light' size='lg' arrow>
               {homeHero.cta}
+            </ButtonLink>
+            <ButtonLink to={PLAN_CHECK_PATH} variant='outline' size='lg'>
+              {homeHero.planCheckCta}
             </ButtonLink>
           </motion.div>
         </div>

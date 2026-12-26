@@ -1,5 +1,6 @@
 import HeroSection from './sections/HeroSection';
 import WhoIsShiranSection from './sections/WhoIsShiranSection';
+import { PlanCheckPromo } from '@/components/PlanCheck/PlanCheckPromo';
 import ServicesSection from './sections/ServicesSection';
 import FavoriteProjectsSection from './sections/FavoriteProjectsSection';
 import ProcessSection from './sections/ProcessSection';
@@ -21,6 +22,9 @@ export default function Home() {
       </EnterAnimation>
       <EnterAnimation>
         <ServicesSection />
+      </EnterAnimation>
+      <EnterAnimation>
+        <PlanCheckPromo />
       </EnterAnimation>
       <EnterAnimation>
         <FavoriteProjectsSection />

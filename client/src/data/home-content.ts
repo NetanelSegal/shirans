@@ -16,6 +16,7 @@ export const homeHero = {
   subtitle:
     'תכנון בית פרטי, בית בנחלה ותוספות בנייה. מבדיקת הזכויות וההיתר ועד עיצוב הפנים, בליווי אישי ובכל הארץ.',
   cta: 'לקביעת שיחת היכרות',
+  planCheckCta: 'יש לי תוכנית לבדיקה',
 };
 
 /** Shiran's own numbers (27.11.2026). Shown on the home hero and every service page. */
