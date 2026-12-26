@@ -68,6 +68,13 @@ const SITUATIONS: Situation[] = [
     service: 'online-architecture-consulting',
     why: 'ייעוץ ותכנון בשיחות וידאו, בקצב שלכם, עם סיכום מסודר אחרי כל פגישה.',
   },
+  {
+    id: 'plan',
+    icon: 'checklist',
+    label: 'כבר יש לנו תוכנית, ורוצים לבדוק אותה',
+    service: 'plan-check',
+    why: 'אני עוברת על התוכנית לפני שמאשרים, ומחזירה אותה עם הערות מסומנות: מה עובד, מה בעייתי ומה חייבים לתקן.',
+  },
 ];
 
 const bySlug = (slug: string) => SERVICES.find((s) => s.id === slug);
@@ -89,6 +96,7 @@ export function ServiceFinder() {
           return (
             <motion.li
               key={s.id}
+              className={cn(index === SITUATIONS.length - 1 && SITUATIONS.length % 2 === 1 && 'col-span-2')}
               initial={reduceMotion ? false : { opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -153,7 +161,7 @@ export function ServiceFinder() {
                   animate={{ scale: 1 }}
                   transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
                 >
-                  <Photo image={service.image} sizes='(min-width: 1024px) 45vw, 100vw' className='size-full' />
+                  <Photo image={service.image} sizes='(min-width: 1024px) 45vw, 100vw' className={cn('size-full', service.imageClassName)} />
                 </motion.div>
                 <div aria-hidden className='absolute inset-0 bg-gradient-to-t from-primary-deep/80 to-primary-deep/0' />
                 <p className='absolute bottom-4 start-5 text-eyebrow font-semibold tracking-wide text-on-dark/85'>
