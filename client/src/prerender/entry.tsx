@@ -405,7 +405,7 @@ function plotGuidePage(): PrerenderedPage {
           <h1 className='text-h1'>{plotGuideHero.name}</h1>
           <p className='text-lead text-ink-muted'>{plotGuideHero.subtitle}</p>
           <p className='text-body'>
-            {PLOT_GUIDE_PRICE} ₪. <a href={PLOT_GUIDE_ORDER_HREF}>להזמנה בוואטסאפ</a> או{' '}
+            {PLOT_GUIDE_PRICE} ₪. <a href={PLOT_GUIDE_ORDER_HREF}>לשאלות בוואטסאפ</a> או{' '}
             <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
         </header>
