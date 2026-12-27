@@ -9,7 +9,7 @@ interface PayStepsProps {
   price: number;
 }
 
-/** What is left after the order form: pay on Grow's page, which opens in a new tab, and wait for the file. */
+/** How to buy: pay on Grow's page, which opens in a new tab and takes the buyer's details, and get the file by email. */
 export function PaySteps({ steps, payHref, price }: PayStepsProps) {
   return (
     <ol className='grid gap-8 rounded-tile bg-primary p-6 text-on-dark md:grid-cols-2 md:p-10'>

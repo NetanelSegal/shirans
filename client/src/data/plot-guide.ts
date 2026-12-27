@@ -4,14 +4,14 @@ import { buildWhatsAppHref } from '@/constants/contact';
 /**
  * "מה לבדוק לפני חתימה על מגרש": Shiran's paid digital guide (PDF, 30 pages).
  * Price, audience and chapters are from her brief of 27.12.2026. The PDF itself
- * is not in the repo or on the site: she sends it to buyers on WhatsApp. The
+ * is not in the repo or on the site: buyers get it by email after paying. The
  * page and the build-time HTML (src/prerender) both read this file.
  */
 
 export const PLOT_GUIDE_PATH = '/plot-guide';
 export const PLOT_GUIDE_PRICE = 149;
 
-/** For questions. Ordering goes through the form, so Shiran has every buyer's phone and email. */
+/** For questions only. Orders go through Grow, whose page requires the buyer's name, phone and email. */
 export const PLOT_GUIDE_ORDER_HREF = buildWhatsAppHref(
   'היי שירן, יש לי שאלה על המדריך "מה לבדוק לפני חתימה על מגרש": ',
 );
@@ -19,7 +19,7 @@ export const PLOT_GUIDE_ORDER_HREF = buildWhatsAppHref(
 /** Her fixed-amount payment page at Grow. The price is set there too: change both together. */
 export const PLOT_GUIDE_PAY_HREF = 'https://pay.grow.link/ODk2ODE~21fdab578f3389d52a1b3effd30415e8-NDUyMDc5NA';
 
-/** Where the order buttons jump to: the order form, and after it the payment steps. */
+/** Where the order buttons jump to: the payment steps. */
 export const PLOT_GUIDE_PAY_ID = 'plot-guide-pay';
 
 export const plotGuideHero = {
@@ -72,7 +72,7 @@ export const PLOT_GUIDE_DISCLAIMER =
 
 /** Grow takes the payment, and a script in Shiran's Google account emails the files within minutes. */
 export const PLOT_GUIDE_STEPS = [
-  { title: 'משלמים 149 ₪', text: 'בביט או בכרטיס אשראי, בעמוד תשלום מאובטח של Grow.' },
+  { title: 'משלמים 149 ₪', text: 'בביט או בכרטיס אשראי, בעמוד מאובטח של Grow. כותבים בו את המייל שאליו יישלח המדריך.' },
   { title: 'מקבלים את המדריך', text: 'המדריך מגיע למייל שלכם תוך כמה דקות. פותחים, מדפיסים ומתחילים לבדוק.' },
 ];
 
@@ -96,7 +96,7 @@ export const PLOT_GUIDE_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'משאירים שם, טלפון ומייל ומשלמים 149 ₪ בעמוד מאובטח. תוך כמה דקות המדריך מגיע למייל שלכם בשני קבצי PDF, לטלפון ולהדפסה. לא הגיע? בדקו בספאם או כתבו לי.',
+    answer: 'משלמים 149 ₪ בעמוד מאובטח, וממלאים בו שם, טלפון ומייל. תוך כמה דקות המדריך מגיע למייל שלכם בשני קבצי PDF, לטלפון ולהדפסה. לא הגיע? בדקו בספאם או כתבו לי.',
   },
   {
     question: 'איך אפשר לשלם?',

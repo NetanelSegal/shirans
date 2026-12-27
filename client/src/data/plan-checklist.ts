@@ -11,7 +11,7 @@ import { buildWhatsAppHref } from '@/constants/contact';
 export const PLAN_CHECKLIST_PATH = '/checklist';
 export const PLAN_CHECKLIST_PRICE = 99;
 
-/** For questions. Ordering goes through the form, so Shiran has every buyer's phone and email. */
+/** For questions. Ordering goes through Grow, which asks for the buyer's name, phone and email. */
 export const PLAN_CHECKLIST_ORDER_HREF = buildWhatsAppHref(
   'היי שירן, יש לי שאלה על הצ׳ק־ליסט "מה לבדוק בתוכנית לפני שמאשרים": ',
 );
@@ -93,7 +93,7 @@ export const PLAN_CHECKLIST_DISCLAIMER =
 
 /** Grow takes the payment, and a script in Shiran's Google account emails the files within minutes. */
 export const PLAN_CHECKLIST_STEPS = [
-  { title: 'משלמים 99 ₪', text: 'בביט או בכרטיס אשראי, בעמוד תשלום מאובטח של Grow.' },
+  { title: 'משלמים 99 ₪', text: 'בביט או בכרטיס אשראי, בעמוד מאובטח של Grow. כותבים בו את המייל שאליו יישלח הצ׳ק־ליסט.' },
   { title: 'מקבלים את הצ׳ק־ליסט', text: 'הצ׳ק־ליסט מגיע למייל שלכם תוך כמה דקות. פותחים אותו ליד התוכנית ומתחילים לסמן.' },
 ];
 
@@ -125,7 +125,7 @@ export const PLAN_CHECKLIST_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'משאירים שם, טלפון ומייל ומשלמים 99 ₪ בעמוד מאובטח. תוך כמה דקות הצ׳ק־ליסט מגיע למייל שלכם בשני קבצי PDF, לטלפון ולהדפסה. לא הגיע? בדקו בספאם או כתבו לי.',
+    answer: 'משלמים 99 ₪ בעמוד מאובטח, וממלאים בו שם, טלפון ומייל. תוך כמה דקות הצ׳ק־ליסט מגיע למייל שלכם בשני קבצי PDF, לטלפון ולהדפסה. לא הגיע? בדקו בספאם או כתבו לי.',
   },
   {
     question: 'איך אפשר לשלם?',

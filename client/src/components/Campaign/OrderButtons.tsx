@@ -5,7 +5,7 @@ import { PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
 interface OrderButtonsProps {
   href: string;
   label?: string;
-  /** An in-page anchor to the order form. When given, ordering comes first and WhatsApp is for questions. */
+  /** An in-page anchor to the payment steps. When given, ordering comes first and WhatsApp is for questions. */
   payHref?: string;
 }
 

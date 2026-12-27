@@ -3,7 +3,6 @@ import { AboutShiran } from '@/components/Campaign/AboutShiran';
 import { CampaignHeading } from '@/components/Campaign/CampaignHeading';
 import { GuideHero } from '@/components/Campaign/GuideHero';
 import { OrderButtons } from '@/components/Campaign/OrderButtons';
-import { OrderForm } from '@/components/Campaign/OrderForm';
 import { PaySteps } from '@/components/Campaign/PaySteps';
 import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
 import { QuestionPanel } from '@/components/Campaign/QuestionPanel';
@@ -41,7 +40,7 @@ import {
 /**
  * The landing page of Shiran's paid checklist for families about to approve a house plan: a
  * campaign page, in the look of /plot-guide. No download here:
- * the buyer leaves a phone and email, pays on Grow's page, and gets the PDF by email.
+ * the buyer pays on Grow's page, which asks for name, phone and email, and gets the PDF by email.
  */
 export default function PlanChecklist() {
   const meta = getPageMeta(PLAN_CHECKLIST_PATH);
@@ -161,14 +160,7 @@ export default function PlanChecklist() {
 
       <Section id={PLAN_CHECKLIST_PAY_ID} spacing='tight' aria-labelledby='plan-checklist-steps' className='scroll-mt-nav pt-0'>
         <CampaignHeading id='plan-checklist-steps'>איך מזמינים?</CampaignHeading>
-        <OrderForm
-          id='plan-checklist'
-          product={planChecklistHero.name}
-          price={PLAN_CHECKLIST_PRICE}
-          helpHref={PLAN_CHECKLIST_ORDER_HREF}
-        >
-          <PaySteps steps={PLAN_CHECKLIST_STEPS} payHref={PLAN_CHECKLIST_PAY_HREF} price={PLAN_CHECKLIST_PRICE} />
-        </OrderForm>
+        <PaySteps steps={PLAN_CHECKLIST_STEPS} payHref={PLAN_CHECKLIST_PAY_HREF} price={PLAN_CHECKLIST_PRICE} />
       </Section>
 
       <Section spacing='tight' container='narrow' aria-labelledby='plan-checklist-faq' className='pt-0'>

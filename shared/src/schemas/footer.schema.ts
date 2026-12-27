@@ -22,16 +22,3 @@ export const footerFormSchema = z.object({
 
 export type FooterFormInput = z.input<typeof footerFormSchema>;
 export type FooterFormOutput = z.output<typeof footerFormSchema>;
-
-/**
- * The order form of the paid guides. Unlike the lead form, email is required:
- * Shiran wants a phone number and an email from every buyer (27.12.2026).
- */
-export const orderFormSchema = footerFormSchema.pick({ name: true, phoneNumber: true }).extend({
-  email: z.string().trim().min(1, 'נא לכתוב אימייל').pipe(z.email('כתובת האימייל לא תקינה').max(50, 'כתובת האימייל ארוכה מדי')),
-  /** Marketing messages need their own yes; ordering is not one. */
-  marketingConsent: z.boolean(),
-});
-
-export type OrderFormInput = z.input<typeof orderFormSchema>;
-export type OrderFormOutput = z.output<typeof orderFormSchema>;

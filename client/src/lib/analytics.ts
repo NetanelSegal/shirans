@@ -14,7 +14,7 @@ import { envConfig, isPreviewDeploy } from '@/config/env';
 /** The event name Google uses for a lead, in both GA4 and GTM. */
 const LEAD_EVENT = 'generate_lead';
 
-export type LeadSource = 'contact_form' | 'cost_calculator' | 'product_order';
+export type LeadSource = 'contact_form' | 'cost_calculator';
 
 type DataLayerEntry = Record<string, unknown> | IArguments;
 
