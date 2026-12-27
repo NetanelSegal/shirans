@@ -3,7 +3,7 @@ import { AboutShiran } from '@/components/Campaign/AboutShiran';
 import { CampaignHeading } from '@/components/Campaign/CampaignHeading';
 import { OrderButtons } from '@/components/Campaign/OrderButtons';
 import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
-import { QuestionRow, type QuestionTile } from '@/components/Campaign/QuestionCubes';
+import { QuestionPanel } from '@/components/Campaign/QuestionPanel';
 import { ReviewTiles } from '@/components/Campaign/ReviewTiles';
 import { BitSteps } from '@/components/PlotGuide/BitSteps';
 import { GUIDE_PAGES } from '@/components/PlotGuide/guidePages';
@@ -34,16 +34,6 @@ import {
   plotGuideHero,
 } from '@/data/plot-guide';
 
-const [impossible, cheap, lease, levies, whom] = PLOT_GUIDE_QUESTIONS;
-
-const QUESTION_TILES: QuestionTile[] = [
-  { item: impossible, image: SITE_IMAGES.processStep5 },
-  { item: cheap, tone: 'bg-primary text-on-dark' },
-  { item: lease, tone: 'bg-surface-raised text-ink' },
-  { item: levies, tone: 'bg-surface-sunken text-ink' },
-  { item: whom, image: SITE_IMAGES.processStep1 },
-];
-
 /**
  * The landing page of Shiran's paid guide for families about to buy a plot: a
  * campaign page, in the look of /plan-check. No form and no download here:
@@ -66,8 +56,8 @@ export default function PlotGuide() {
       <PlotGuideHero />
 
       <Section spacing='tight' aria-labelledby='plot-guide-questions'>
-        <CampaignHeading id='plot-guide-questions' sub='לחצו על שאלה, ותראו מה המדריך עונה.'>רגע לפני שחותמים.</CampaignHeading>
-        <QuestionRow label='שאלות לפני חתימה' tiles={QUESTION_TILES} />
+        <CampaignHeading id='plot-guide-questions'>רגע לפני שחותמים.</CampaignHeading>
+        <QuestionPanel items={PLOT_GUIDE_QUESTIONS} image={SITE_IMAGES.processStep5} />
       </Section>
 
       <Section spacing='tight' aria-labelledby='plot-guide-fit' className='pt-0'>

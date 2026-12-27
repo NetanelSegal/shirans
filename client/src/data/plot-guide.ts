@@ -35,7 +35,7 @@ export const plotGuideHero = {
   subtitle: 'את הבית אפשר לתקן על הנייר. את המגרש כבר לא. מדריך של 30 עמודים שאומר לכם מה לבקש, ממי, ומה לעשות עם התשובה.',
 };
 
-/** What families ask themselves before they sign, and Shiran's answer on the back of each cube. */
+/** What families ask themselves before they sign, and Shiran's answer under each. */
 export const PLOT_GUIDE_QUESTIONS = [
   {
     question: 'מה אם נחתום ונגלה שאי אפשר?',
