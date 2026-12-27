@@ -405,6 +405,8 @@ interface Guide {
   orderHref: string;
   questionsTitle: string;
   questions: { question: string; answer: string }[];
+  /** Shown after the questions: more of the page's own argument. */
+  extra?: ReactNode;
   chapters: { title: string; text: string }[];
   included: string[];
   steps: { title: string; text: string }[];
@@ -436,6 +438,7 @@ function guidePage(guide: Guide): PrerenderedPage {
             ))}
           </ul>
         </Block>
+        {guide.extra}
         <Block title='מה יש בפנים'>
           <ol className='flex flex-col gap-2'>
             {guide.chapters.map((chapter) => (
@@ -519,6 +522,18 @@ export function staticPages(): PrerenderedPage[] {
       orderHref: planChecklist.PLAN_CHECKLIST_ORDER_HREF,
       questionsTitle: 'רגע לפני שמאשרים',
       questions: planChecklist.PLAN_CHECKLIST_QUESTIONS,
+      extra: (
+        <Block title='שקט בפגישה. רעש בבית.'>
+          <ul className='flex flex-col gap-2'>
+            {planChecklist.PLAN_CHECKLIST_UNSAID.map((item) => (
+              <li key={item.unsaid}>
+                <strong>{item.unsaid}</strong> {item.result}
+              </li>
+            ))}
+          </ul>
+          <p className='text-body'>{planChecklist.planChecklistCost.text}</p>
+        </Block>
+      ),
       chapters: planChecklist.PLAN_CHECKLIST_TOPICS,
       included: planChecklist.PLAN_CHECKLIST_INCLUDED,
       steps: planChecklist.PLAN_CHECKLIST_STEPS,

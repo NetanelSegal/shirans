@@ -9,8 +9,10 @@ import { QuestionPanel } from '@/components/Campaign/QuestionPanel';
 import { ReviewTiles } from '@/components/Campaign/ReviewTiles';
 import { CHECKLIST_COVER, CHECKLIST_PAGES } from '@/components/PlanChecklist/checklistPages';
 import { RoomFit } from '@/components/PlanChecklist/RoomFit';
+import { UnsaidList } from '@/components/PlanChecklist/UnsaidList';
 import PageSeo from '@/components/Seo/PageSeo';
 import { ServiceStructuredData } from '@/components/Seo/StructuredData';
+import { Carousel } from '@/components/ui/Carousel';
 import { Faq } from '@/components/ui/Faq';
 import { Photo } from '@/components/ui/Photo';
 import { Section } from '@/components/ui/Section';
@@ -31,6 +33,7 @@ import {
   PLAN_CHECKLIST_STEPS,
   planChecklistAbout,
   planChecklistClosing,
+  planChecklistCost,
   planChecklistHero,
 } from '@/data/plan-checklist';
 
@@ -68,8 +71,25 @@ export default function PlanChecklist() {
         <QuestionPanel items={PLAN_CHECKLIST_QUESTIONS} image={SITE_IMAGES.openPlanLiving} />
       </Section>
 
+      <Section spacing='tight' aria-labelledby='plan-checklist-unsaid' className='pt-0'>
+        <CampaignHeading id='plan-checklist-unsaid' sub='מה שלא מדברים עליו בזמן התכנון, פוגשים אחרי שנכנסים לגור.'>
+          שקט בפגישה. רעש בבית.
+        </CampaignHeading>
+        <UnsaidList />
+        <div className='relative isolate mt-3 flex flex-col items-start gap-5 overflow-hidden rounded-tile p-6 text-on-dark md:mt-4 md:p-12'>
+          <Photo image={SITE_IMAGES.processStep5} alt='' className='absolute inset-0 -z-20 size-full' />
+          <div aria-hidden className='absolute inset-0 -z-10 bg-primary-deep/80' />
+          <h3 className='text-balance text-mega'>
+            <ShekelAmount value={planChecklistCost.amount} className='block' />
+            {planChecklistCost.title}
+          </h3>
+          <p className='max-w-measure text-lead'>{planChecklistCost.text}</p>
+          <OrderButtons href={PLAN_CHECKLIST_ORDER_HREF} payHref={`#${PLAN_CHECKLIST_PAY_ID}`} />
+        </div>
+      </Section>
+
       <Section spacing='tight' aria-labelledby='plan-checklist-fit' className='pt-0'>
-        <CampaignHeading id='plan-checklist-fit' sub='הכניסו רהיטים, ותראו מה נשאר.'>
+        <CampaignHeading id='plan-checklist-fit' sub='חדר של 3.50 על 3.20 מטר. הכניסו רהיטים, ותראו מה נשאר.'>
           איזה חדר גדול. נכון?
         </CampaignHeading>
         <RoomFit />
@@ -90,28 +110,30 @@ export default function PlanChecklist() {
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-checklist-inside' className='pt-0'>
-        <CampaignHeading id='plan-checklist-inside' sub='שני עמודים מתוך חמישה.'>
+        <CampaignHeading id='plan-checklist-inside' sub='שלושה עמודים מתוך תשעה.'>
           הציצו פנימה.
         </CampaignHeading>
-        <ul className='grid gap-4 sm:grid-cols-2 lg:max-w-4xl'>
-          {CHECKLIST_PAGES.map((page) => (
-            <li key={page.url}>
-              <img
-                src={page.url}
-                alt={page.alt}
-                width={760}
-                height={1076}
-                loading='lazy'
-                className='h-auto w-full rounded-panel border border-line'
-              />
-            </li>
-          ))}
-        </ul>
+        <Carousel
+          label='עמודים מהצ׳ק־ליסט'
+          items={CHECKLIST_PAGES}
+          getKey={(page) => page.url}
+          itemClassName='basis-[78%] sm:basis-[45%] lg:basis-[calc(33.333%-1rem)]'
+          renderItem={(page) => (
+            <img
+              src={page.url}
+              alt={page.alt}
+              width={760}
+              height={1076}
+              loading='lazy'
+              className='h-auto w-full rounded-panel border border-line'
+            />
+          )}
+        />
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-checklist-topics' className='pt-0'>
-        <CampaignHeading id='plan-checklist-topics'>35 בדיקות. עשרה נושאים.</CampaignHeading>
-        <ul className='mb-3 grid grid-cols-2 gap-3 md:mb-4 md:gap-4 lg:grid-cols-5'>
+        <CampaignHeading id='plan-checklist-topics'>78 בדיקות. כל הבית.</CampaignHeading>
+        <ul className='mb-3 grid grid-cols-2 gap-3 md:mb-4 md:gap-4 lg:grid-cols-4'>
           {PLAN_CHECKLIST_TOPICS.map((topic) => (
             <li key={topic.title} className='rounded-tile bg-surface-raised p-5 md:p-6'>
               <h3 className='text-h3 font-extrabold text-ink'>{topic.title}</h3>
