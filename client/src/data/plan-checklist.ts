@@ -97,6 +97,10 @@ export const PLAN_CHECKLIST_STEPS = [
   { title: 'מקבלים את הצ׳ק־ליסט', text: 'הצ׳ק־ליסט מגיע למייל שלכם תוך כמה דקות. פותחים אותו ליד התוכנית ומתחילים לסמן.' },
 ];
 
+/** Shiran's refund terms, chosen on 27.12.2026. Shown right under the payment steps, before anyone pays. */
+export const PLAN_CHECKLIST_REFUND =
+  'הצ׳ק־ליסט הוא קובץ דיגיטלי שנשלח מיד, ולכן אי אפשר לבטל את הקנייה אחרי שנשלח. לא קיבלתם, הקובץ לא נפתח או חויבתם פעמיים? כתבו לי בוואטסאפ או במייל, ואתקן או אחזיר את מלוא הסכום.';
+
 export const planChecklistAbout = {
   title: 'מי כתבה את הצ׳ק־ליסט',
   short: 'אדריכלית ומעצבת פנים. מתכננת בתים פרטיים ודירות יוקרה, ומלווה משפחות מהתכנון ועד המפתח.',

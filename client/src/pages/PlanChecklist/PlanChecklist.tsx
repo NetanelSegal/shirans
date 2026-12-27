@@ -30,6 +30,7 @@ import {
   PLAN_CHECKLIST_PAY_ID,
   PLAN_CHECKLIST_PRICE,
   PLAN_CHECKLIST_QUESTIONS,
+  PLAN_CHECKLIST_REFUND,
   PLAN_CHECKLIST_STEPS,
   planChecklistAbout,
   planChecklistClosing,
@@ -160,7 +161,12 @@ export default function PlanChecklist() {
 
       <Section id={PLAN_CHECKLIST_PAY_ID} spacing='tight' aria-labelledby='plan-checklist-steps' className='scroll-mt-nav pt-0'>
         <CampaignHeading id='plan-checklist-steps'>איך מזמינים?</CampaignHeading>
-        <PaySteps steps={PLAN_CHECKLIST_STEPS} payHref={PLAN_CHECKLIST_PAY_HREF} price={PLAN_CHECKLIST_PRICE} />
+        <PaySteps
+          steps={PLAN_CHECKLIST_STEPS}
+          payHref={PLAN_CHECKLIST_PAY_HREF}
+          price={PLAN_CHECKLIST_PRICE}
+          refund={PLAN_CHECKLIST_REFUND}
+        />
       </Section>
 
       <Section spacing='tight' container='narrow' aria-labelledby='plan-checklist-faq' className='pt-0'>

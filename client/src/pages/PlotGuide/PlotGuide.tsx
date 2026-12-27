@@ -28,6 +28,7 @@ import {
   PLOT_GUIDE_PAY_HREF,
   PLOT_GUIDE_PAY_ID,
   PLOT_GUIDE_PRICE,
+  PLOT_GUIDE_REFUND,
   PLOT_GUIDE_QUESTIONS,
   PLOT_GUIDE_STEPS,
   plotGuideAbout,
@@ -146,7 +147,7 @@ export default function PlotGuide() {
 
       <Section id={PLOT_GUIDE_PAY_ID} spacing='tight' aria-labelledby='plot-guide-steps' className='scroll-mt-nav pt-0'>
         <CampaignHeading id='plot-guide-steps'>איך מזמינים?</CampaignHeading>
-        <PaySteps steps={PLOT_GUIDE_STEPS} payHref={PLOT_GUIDE_PAY_HREF} price={PLOT_GUIDE_PRICE} />
+        <PaySteps steps={PLOT_GUIDE_STEPS} payHref={PLOT_GUIDE_PAY_HREF} price={PLOT_GUIDE_PRICE} refund={PLOT_GUIDE_REFUND} />
       </Section>
 
       <Section spacing='tight' container='narrow' aria-labelledby='plot-guide-faq' className='pt-0'>

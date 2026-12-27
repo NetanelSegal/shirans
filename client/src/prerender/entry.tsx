@@ -30,6 +30,7 @@ import {
   PLOT_GUIDE_PATH,
   PLOT_GUIDE_PRICE,
   PLOT_GUIDE_QUESTIONS,
+  PLOT_GUIDE_REFUND,
   PLOT_GUIDE_STEPS,
   plotGuideAbout,
   plotGuideHero,
@@ -410,6 +411,7 @@ interface Guide {
   chapters: { title: string; text: string }[];
   included: string[];
   steps: { title: string; text: string }[];
+  refund: string;
   about: { title: string; short: string };
   faq: FaqItem[];
 }
@@ -461,6 +463,7 @@ function guidePage(guide: Guide): PrerenderedPage {
               </li>
             ))}
           </ol>
+          <p>ביטולים והחזרים: {guide.refund}</p>
         </Block>
         <Block title={guide.about.title}>
           <p className='text-body'>שירן גלעד. {guide.about.short}</p>
@@ -512,6 +515,7 @@ export function staticPages(): PrerenderedPage[] {
       chapters: PLOT_GUIDE_CHAPTERS,
       included: PLOT_GUIDE_INCLUDED,
       steps: PLOT_GUIDE_STEPS,
+      refund: PLOT_GUIDE_REFUND,
       about: plotGuideAbout,
       faq: PLOT_GUIDE_FAQ,
     }),
@@ -537,6 +541,7 @@ export function staticPages(): PrerenderedPage[] {
       chapters: planChecklist.PLAN_CHECKLIST_TOPICS,
       included: planChecklist.PLAN_CHECKLIST_INCLUDED,
       steps: planChecklist.PLAN_CHECKLIST_STEPS,
+      refund: planChecklist.PLAN_CHECKLIST_REFUND,
       about: planChecklist.planChecklistAbout,
       faq: planChecklist.PLAN_CHECKLIST_FAQ,
     }),

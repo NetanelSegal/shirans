@@ -76,6 +76,10 @@ export const PLOT_GUIDE_STEPS = [
   { title: 'מקבלים את המדריך', text: 'המדריך מגיע למייל שלכם תוך כמה דקות. פותחים, מדפיסים ומתחילים לבדוק.' },
 ];
 
+/** Shiran's refund terms, chosen on 27.12.2026. Shown right under the payment steps, before anyone pays. */
+export const PLOT_GUIDE_REFUND =
+  'המדריך הוא קובץ דיגיטלי שנשלח מיד, ולכן אי אפשר לבטל את הקנייה אחרי שנשלח. לא קיבלתם, הקובץ לא נפתח או חויבתם פעמיים? כתבו לי בוואטסאפ או במייל, ואתקן או אחזיר את מלוא הסכום.';
+
 export const plotGuideAbout = {
   title: 'מי כתבה את המדריך',
   short: 'אדריכלית ומעצבת פנים. מתכננת בתים פרטיים ודירות יוקרה, ומלווה משפחות מהתכנון ועד המפתח.',
