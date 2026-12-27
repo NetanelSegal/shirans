@@ -1,7 +1,6 @@
 import { Check } from 'lucide-react';
 import { AboutShiran } from '@/components/Campaign/AboutShiran';
 import { CampaignHeading } from '@/components/Campaign/CampaignHeading';
-import { OrderForm } from '@/components/Campaign/OrderForm';
 import { OrderButtons } from '@/components/Campaign/OrderButtons';
 import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
 import { QuestionPanel } from '@/components/Campaign/QuestionPanel';
@@ -39,7 +38,7 @@ import {
 /**
  * The landing page of Shiran's paid guide for families about to buy a plot: a
  * campaign page, in the look of /plan-check. No download here:
- * the buyer leaves a phone and email, pays in Bit, and she sends the PDF herself.
+ * the buyer leaves a phone and email and pays on Grow's page, and the PDF arrives by email.
  */
 export default function PlotGuide() {
   const meta = getPageMeta(PLOT_GUIDE_PATH);
@@ -139,9 +138,7 @@ export default function PlotGuide() {
 
       <Section id={PLOT_GUIDE_PAY_ID} spacing='tight' aria-labelledby='plot-guide-steps' className='scroll-mt-nav pt-0'>
         <CampaignHeading id='plot-guide-steps'>איך מזמינים?</CampaignHeading>
-        <OrderForm id='plot-guide' product={plotGuideHero.name} price={PLOT_GUIDE_PRICE} helpHref={PLOT_GUIDE_ORDER_HREF}>
-          <PaySteps steps={PLOT_GUIDE_STEPS} payHref={PLOT_GUIDE_PAY_HREF} price={PLOT_GUIDE_PRICE} />
-        </OrderForm>
+        <PaySteps steps={PLOT_GUIDE_STEPS} payHref={PLOT_GUIDE_PAY_HREF} price={PLOT_GUIDE_PRICE} />
       </Section>
 
       <Section spacing='tight' container='narrow' aria-labelledby='plot-guide-faq' className='pt-0'>
