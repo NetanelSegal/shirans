@@ -6,7 +6,7 @@ import { OrderButtons } from '@/components/Campaign/OrderButtons';
 import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
 import { QuestionPanel } from '@/components/Campaign/QuestionPanel';
 import { ReviewTiles } from '@/components/Campaign/ReviewTiles';
-import { BitSteps } from '@/components/PlotGuide/BitSteps';
+import { PaySteps } from '@/components/Campaign/PaySteps';
 import { GUIDE_PAGES } from '@/components/PlotGuide/guidePages';
 import { PlotFit } from '@/components/PlotGuide/PlotFit';
 import { PlotGuideHero } from '@/components/PlotGuide/PlotGuideHero';
@@ -26,8 +26,10 @@ import {
   PLOT_GUIDE_INCLUDED,
   PLOT_GUIDE_ORDER_HREF,
   PLOT_GUIDE_PATH,
+  PLOT_GUIDE_PAY_HREF,
   PLOT_GUIDE_PAY_ID,
   PLOT_GUIDE_PRICE,
+  PLOT_GUIDE_STEPS,
   PLOT_GUIDE_QUESTIONS,
   plotGuideAbout,
   plotGuideClosing,
@@ -138,7 +140,7 @@ export default function PlotGuide() {
       <Section id={PLOT_GUIDE_PAY_ID} spacing='tight' aria-labelledby='plot-guide-steps' className='scroll-mt-nav pt-0'>
         <CampaignHeading id='plot-guide-steps'>איך מזמינים?</CampaignHeading>
         <OrderForm id='plot-guide' product={plotGuideHero.name} price={PLOT_GUIDE_PRICE} helpHref={PLOT_GUIDE_ORDER_HREF}>
-          <BitSteps />
+          <PaySteps steps={PLOT_GUIDE_STEPS} payHref={PLOT_GUIDE_PAY_HREF} price={PLOT_GUIDE_PRICE} />
         </OrderForm>
       </Section>
 

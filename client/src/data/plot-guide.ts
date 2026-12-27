@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/components/ui/Faq';
-import { PHONE_DISPLAY, buildWhatsAppHref } from '@/constants/contact';
+import { buildWhatsAppHref } from '@/constants/contact';
 
 /**
  * "מה לבדוק לפני חתימה על מגרש": Shiran's paid digital guide (PDF, 30 pages).
@@ -16,10 +16,8 @@ export const PLOT_GUIDE_ORDER_HREF = buildWhatsAppHref(
   'היי שירן, יש לי שאלה על המדריך "מה לבדוק לפני חתימה על מגרש": ',
 );
 
-/** Sent after paying in Bit, so Shiran can match the payment and send the PDF. */
-export const PLOT_GUIDE_PAID_HREF = buildWhatsAppHref(
-  'היי שירן, העברתי 149 ₪ בביט עבור המדריך "מה לבדוק לפני חתימה על מגרש". אשמח לקבל אותו. שם המשלם/ת: ',
-);
+/** Her fixed-amount payment page at Grow. The price is set there too: change both together. */
+export const PLOT_GUIDE_PAY_HREF = 'https://pay.grow.link/ODk2ODE~21fdab578f3389d52a1b3effd30415e8-NDUyMDc5NA';
 
 /** Where the order buttons jump to: the order form, and after it the payment steps. */
 export const PLOT_GUIDE_PAY_ID = 'plot-guide-pay';
@@ -72,10 +70,9 @@ export const PLOT_GUIDE_INCLUDED = [
 export const PLOT_GUIDE_DISCLAIMER =
   'המדריך הוא מידע כללי ולא ייעוץ משפטי, שמאי או מיסויי. אני לא עורכת דין, לא שמאית ולא יועצת מס. ההחלטה והאחריות עליה הן שלכם, ולפני שחותמים בודקים את המגרש עם אנשי מקצוע.';
 
-/** Payment is a manual Bit transfer to Shiran's phone; there is no payment provider behind it. */
+/** Grow takes the payment and tells Shiran; she then sends the PDF herself. */
 export const PLOT_GUIDE_STEPS = [
-  { title: 'מעבירים 149 ₪ בביט', text: `פותחים את ביט ומעבירים למספר ${PHONE_DISPLAY}, שירן גלעד.` },
-  { title: 'כותבים לי ששילמתם', text: 'לוחצים על הכפתור. ההודעה כבר כתובה, רק מוסיפים שם.' },
+  { title: 'משלמים 149 ₪', text: 'בביט או בכרטיס אשראי, בעמוד תשלום מאובטח של Grow.' },
   { title: 'מקבלים את המדריך', text: 'אני שולחת לכם את ה־PDF לוואטסאפ או למייל. פותחים, מדפיסים ומתחילים לבדוק.' },
 ];
 
@@ -99,11 +96,11 @@ export const PLOT_GUIDE_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'משאירים שם, טלפון ומייל, מעבירים 149 ₪ בביט ולוחצים "שילמתי". אני שולחת לכם את המדריך כקובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
+    answer: 'משאירים שם, טלפון ומייל ומשלמים 149 ₪ בעמוד מאובטח. אחרי התשלום אני שולחת לכם את המדריך כקובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
   },
   {
-    question: 'אין לי ביט. אפשר לשלם אחרת?',
-    answer: 'כן, בהעברה בנקאית. כתבו לי בוואטסאפ ואשלח לכם את הפרטים.',
+    question: 'איך אפשר לשלם?',
+    answer: 'בביט, בכרטיס אשראי, ב־Apple Pay, ב־Google Pay או ב־PayBox. התשלום נעשה בעמוד של חברת הסליקה Grow, ופרטי הכרטיס לא מגיעים אליי.',
   },
   {
     question: 'כבר חתמנו. זה עדיין רלוונטי?',
