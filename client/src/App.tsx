@@ -40,6 +40,7 @@ const Blog = lazy(() => import('./pages/Blog'));
 const Article = lazy(() => import('./pages/Article'));
 const PlanCheck = lazy(() => import('./pages/PlanCheck'));
 const PlotGuide = lazy(() => import('./pages/PlotGuide'));
+const PlanningMistakes = lazy(() => import('./pages/PlanningMistakes'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const ArticlesManagement = lazy(() => import('./pages/Admin/ArticlesManagement'));
 const CalculatorLeadsManagement = lazy(
@@ -133,6 +134,12 @@ export const appRoutes = [
     path: 'plot-guide',
     title: 'מדריך לקוני מגרש',
     element: <PlotGuide />,
+    notNavigateable: true,
+  },
+  {
+    path: 'planning-mistakes',
+    title: 'מדריך טעויות בתכנון',
+    element: <PlanningMistakes />,
     notNavigateable: true,
   },
   {
