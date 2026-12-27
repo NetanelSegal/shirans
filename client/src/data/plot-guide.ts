@@ -70,10 +70,10 @@ export const PLOT_GUIDE_INCLUDED = [
 export const PLOT_GUIDE_DISCLAIMER =
   'המדריך הוא מידע כללי ולא ייעוץ משפטי, שמאי או מיסויי. אני לא עורכת דין, לא שמאית ולא יועצת מס. ההחלטה והאחריות עליה הן שלכם, ולפני שחותמים בודקים את המגרש עם אנשי מקצוע.';
 
-/** Grow takes the payment and tells Shiran; she then sends the PDF herself. */
+/** Grow takes the payment, and a script in Shiran's Google account emails the files within minutes. */
 export const PLOT_GUIDE_STEPS = [
   { title: 'משלמים 149 ₪', text: 'בביט או בכרטיס אשראי, בעמוד תשלום מאובטח של Grow.' },
-  { title: 'מקבלים את המדריך', text: 'אני שולחת לכם את ה־PDF לוואטסאפ או למייל. פותחים, מדפיסים ומתחילים לבדוק.' },
+  { title: 'מקבלים את המדריך', text: 'המדריך מגיע למייל שלכם תוך כמה דקות. פותחים, מדפיסים ומתחילים לבדוק.' },
 ];
 
 export const plotGuideAbout = {
@@ -96,7 +96,7 @@ export const PLOT_GUIDE_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'משאירים שם, טלפון ומייל ומשלמים 149 ₪ בעמוד מאובטח. אחרי התשלום אני שולחת לכם את המדריך כקובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
+    answer: 'משאירים שם, טלפון ומייל ומשלמים 149 ₪ בעמוד מאובטח. תוך כמה דקות המדריך מגיע למייל שלכם בשני קבצי PDF, לטלפון ולהדפסה. לא הגיע? בדקו בספאם או כתבו לי.',
   },
   {
     question: 'איך אפשר לשלם?',
