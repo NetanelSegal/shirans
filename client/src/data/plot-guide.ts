@@ -11,8 +11,9 @@ import { PHONE_DISPLAY, buildWhatsAppHref } from '@/constants/contact';
 export const PLOT_GUIDE_PATH = '/plot-guide';
 export const PLOT_GUIDE_PRICE = 149;
 
+/** For questions. Ordering goes through the form, so Shiran has every buyer's phone and email. */
 export const PLOT_GUIDE_ORDER_HREF = buildWhatsAppHref(
-  'היי שירן, אשמח להזמין את המדריך "מה לבדוק לפני חתימה על מגרש" ב־149 ₪.',
+  'היי שירן, יש לי שאלה על המדריך "מה לבדוק לפני חתימה על מגרש": ',
 );
 
 /** Sent after paying in Bit, so Shiran can match the payment and send the PDF. */
@@ -20,7 +21,7 @@ export const PLOT_GUIDE_PAID_HREF = buildWhatsAppHref(
   'היי שירן, העברתי 149 ₪ בביט עבור המדריך "מה לבדוק לפני חתימה על מגרש". אשמח לקבל אותו. שם המשלם/ת: ',
 );
 
-/** Where the "pay in Bit" buttons jump to: the ordering steps. */
+/** Where the order buttons jump to: the order form, and after it the payment steps. */
 export const PLOT_GUIDE_PAY_ID = 'plot-guide-pay';
 
 export const plotGuideHero = {
@@ -75,7 +76,7 @@ export const PLOT_GUIDE_DISCLAIMER =
 export const PLOT_GUIDE_STEPS = [
   { title: 'מעבירים 149 ₪ בביט', text: `פותחים את ביט ומעבירים למספר ${PHONE_DISPLAY}, שירן גלעד.` },
   { title: 'כותבים לי ששילמתם', text: 'לוחצים על הכפתור. ההודעה כבר כתובה, רק מוסיפים שם.' },
-  { title: 'מקבלים את המדריך', text: 'אני שולחת לכם את ה־PDF לוואטסאפ. פותחים, מדפיסים ומתחילים לבדוק.' },
+  { title: 'מקבלים את המדריך', text: 'אני שולחת לכם את ה־PDF לוואטסאפ או למייל. פותחים, מדפיסים ומתחילים לבדוק.' },
 ];
 
 export const plotGuideAbout = {
@@ -98,7 +99,7 @@ export const PLOT_GUIDE_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'מעבירים 149 ₪ בביט וכותבים לי בוואטסאפ, ואני שולחת לכם את המדריך כקובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
+    answer: 'משאירים שם, טלפון ומייל, מעבירים 149 ₪ בביט ולוחצים "שילמתי". אני שולחת לכם את המדריך כקובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
   },
   {
     question: 'אין לי ביט. אפשר לשלם אחרת?',
