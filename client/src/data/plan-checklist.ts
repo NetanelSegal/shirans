@@ -4,7 +4,7 @@ import { buildWhatsAppHref } from '@/constants/contact';
 /**
  * "מה לבדוק בתוכנית לפני שמאשרים אותה": Shiran's paid checklist (PDF, 9 pages).
  * Name and price are from her messages of 27.12.2026. The PDF itself is
- * not in the repo or on the site: she sends it to buyers on WhatsApp. The page
+ * not in the repo or on the site: it is emailed to buyers after payment. The page
  * and the build-time HTML (src/prerender) both read this file.
  */
 
@@ -91,10 +91,10 @@ export const PLAN_CHECKLIST_INCLUDED = [
 export const PLAN_CHECKLIST_DISCLAIMER =
   'הצ׳ק־ליסט הוא מידע כללי, ולא תכנון או ייעוץ לבית מסוים. ההחלטות והאחריות עליהן הן שלכם, ולפני שמאשרים בודקים עם אנשי המקצוע שלכם.';
 
-/** Grow takes the payment and tells Shiran; she then sends the PDF herself. */
+/** Grow takes the payment, and a script in Shiran's Google account emails the files within minutes. */
 export const PLAN_CHECKLIST_STEPS = [
   { title: 'משלמים 99 ₪', text: 'בביט או בכרטיס אשראי, בעמוד תשלום מאובטח של Grow.' },
-  { title: 'מקבלים את הצ׳ק־ליסט', text: 'אני שולחת לכם את ה־PDF לוואטסאפ או למייל. פותחים אותו ליד התוכנית ומתחילים לסמן.' },
+  { title: 'מקבלים את הצ׳ק־ליסט', text: 'הצ׳ק־ליסט מגיע למייל שלכם תוך כמה דקות. פותחים אותו ליד התוכנית ומתחילים לסמן.' },
 ];
 
 export const planChecklistAbout = {
@@ -125,7 +125,7 @@ export const PLAN_CHECKLIST_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'משאירים שם, טלפון ומייל ומשלמים 99 ₪ בעמוד מאובטח. אחרי התשלום אני שולחת לכם קובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
+    answer: 'משאירים שם, טלפון ומייל ומשלמים 99 ₪ בעמוד מאובטח. תוך כמה דקות הצ׳ק־ליסט מגיע למייל שלכם בשני קבצי PDF, לטלפון ולהדפסה. לא הגיע? בדקו בספאם או כתבו לי.',
   },
   {
     question: 'איך אפשר לשלם?',

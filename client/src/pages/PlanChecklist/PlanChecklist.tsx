@@ -41,7 +41,7 @@ import {
 /**
  * The landing page of Shiran's paid checklist for families about to approve a house plan: a
  * campaign page, in the look of /plot-guide. No download here:
- * the buyer leaves a phone and email, pays on Grow's page, and she sends the PDF herself.
+ * the buyer leaves a phone and email, pays on Grow's page, and gets the PDF by email.
  */
 export default function PlanChecklist() {
   const meta = getPageMeta(PLAN_CHECKLIST_PATH);
