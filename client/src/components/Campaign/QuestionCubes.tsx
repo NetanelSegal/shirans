@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
+import { Carousel } from '@/components/ui/Carousel';
 import { Photo } from '@/components/ui/Photo';
 import type { SiteImage } from '@/constants/siteImages';
 import { cn } from '@/lib/cn';
@@ -14,7 +15,7 @@ export interface QuestionTile {
 }
 
 /** One question. Pressing it swaps the question for Shiran's answer, in place. */
-function Cube({ item, image, tone, big }: QuestionTile) {
+function Cube({ item, image, tone, big, compact }: QuestionTile & { compact?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <button
@@ -22,7 +23,8 @@ function Cube({ item, image, tone, big }: QuestionTile) {
       aria-expanded={open}
       onClick={() => setOpen((value) => !value)}
       className={cn(
-        'group relative isolate flex size-full flex-col justify-between gap-6 overflow-hidden rounded-tile p-5 text-start md:p-7',
+        'group relative isolate flex size-full flex-col justify-between gap-6 overflow-hidden rounded-tile p-5 text-start',
+        !compact && 'md:p-7',
         image ? 'text-on-dark' : tone,
       )}
     >
@@ -38,7 +40,7 @@ function Cube({ item, image, tone, big }: QuestionTile) {
             aria-hidden
             className={cn(
               'absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep/90 via-primary-deep/55 to-primary-deep/20 transition-colors duration-500 ease-out',
-              open && 'bg-primary-deep/60',
+              open && (compact ? 'bg-primary-deep/80' : 'bg-primary-deep/60'),
             )}
           />
         </>
@@ -53,7 +55,11 @@ function Cube({ item, image, tone, big }: QuestionTile) {
         <span
           className={cn(
             'text-balance transition duration-500 ease-out [grid-area:1/1] motion-reduce:transition-none',
-            big ? 'text-mega' : 'text-h3 font-bold leading-tight sm:text-h2 sm:font-extrabold sm:leading-none lg:text-h3 lg:font-extrabold lg:leading-tight 2xl:text-h2 2xl:leading-none',
+            compact && 'text-h3 font-extrabold leading-tight',
+            !compact &&
+              (big
+                ? 'text-mega'
+                : 'text-h3 font-bold leading-tight sm:text-h2 sm:font-extrabold sm:leading-none lg:text-h3 lg:font-extrabold lg:leading-tight 2xl:text-h2 2xl:leading-none'),
             open && '-translate-y-3 opacity-0',
           )}
         >
@@ -63,7 +69,8 @@ function Cube({ item, image, tone, big }: QuestionTile) {
           aria-hidden={!open}
           className={cn(
             'text-balance transition duration-500 ease-out [grid-area:1/1] motion-reduce:transition-none',
-            big ? 'max-w-measure text-h2' : 'text-small sm:text-lead',
+            compact && 'text-body leading-snug',
+            !compact && (big ? 'max-w-measure text-h2' : 'text-small sm:text-lead'),
             !open && 'translate-y-3 opacity-0',
           )}
         >
@@ -92,5 +99,18 @@ export function QuestionCubes({ tiles }: { tiles: QuestionTile[] }) {
         </motion.li>
       ))}
     </ul>
+  );
+}
+
+/** The same cubes in one short row: swiped on a phone, all five side by side on a desktop. */
+export function QuestionRow({ tiles, label }: { tiles: QuestionTile[]; label: string }) {
+  return (
+    <Carousel
+      label={label}
+      items={tiles}
+      getKey={(tile) => tile.item.question}
+      itemClassName='h-56 basis-[62%] sm:basis-[38%] lg:h-64 lg:basis-[calc((100%-6rem)/5)]'
+      renderItem={(tile) => <Cube {...tile} compact />}
+    />
   );
 }
