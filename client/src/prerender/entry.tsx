@@ -20,6 +20,8 @@ import {
   planCheckAbout,
   planCheckHero,
 } from '@/data/plan-check';
+import type { FaqItem } from '@/components/ui/Faq';
+import * as planChecklist from '@/data/plan-checklist';
 import {
   PLOT_GUIDE_CHAPTERS,
   PLOT_GUIDE_FAQ,
@@ -395,57 +397,73 @@ function planCheckPage(): PrerenderedPage {
   };
 }
 
-function plotGuidePage(): PrerenderedPage {
-  const { description } = getPageMeta(PLOT_GUIDE_PATH);
+/** What a paid guide's or checklist's page says. */
+interface Guide {
+  path: StaticPagePath;
+  hero: { name: string; subtitle: string };
+  price: number;
+  orderHref: string;
+  questionsTitle: string;
+  questions: { question: string; answer: string }[];
+  chapters: { title: string; text: string }[];
+  included: string[];
+  steps: { title: string; text: string }[];
+  about: { title: string; short: string };
+  faq: FaqItem[];
+}
+
+/** The landing page of a paid guide. */
+function guidePage(guide: Guide): PrerenderedPage {
+  const { description } = getPageMeta(guide.path);
   return {
-    path: PLOT_GUIDE_PATH,
+    path: guide.path,
     html: render(
       <>
         <header className='flex flex-col gap-4'>
-          <h1 className='text-h1'>{plotGuideHero.name}</h1>
-          <p className='text-lead text-ink-muted'>{plotGuideHero.subtitle}</p>
+          <h1 className='text-h1'>{guide.hero.name}</h1>
+          <p className='text-lead text-ink-muted'>{guide.hero.subtitle}</p>
           <p className='text-body'>
-            {PLOT_GUIDE_PRICE} ₪. <a href={PLOT_GUIDE_ORDER_HREF}>להזמנה בוואטסאפ</a> או{' '}
+            {guide.price} ₪. <a href={guide.orderHref}>להזמנה בוואטסאפ</a> או{' '}
             <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
         </header>
-        <Block title='רגע לפני שחותמים'>
+        <Block title={guide.questionsTitle}>
           <ul className='flex flex-col gap-2'>
-            {PLOT_GUIDE_QUESTIONS.map((item) => (
+            {guide.questions.map((item) => (
               <li key={item.question}>
                 <strong>{item.question}</strong> {item.answer}
               </li>
             ))}
           </ul>
         </Block>
-        <Block title='מה יש במדריך'>
+        <Block title='מה יש בפנים'>
           <ol className='flex flex-col gap-2'>
-            {PLOT_GUIDE_CHAPTERS.map((chapter) => (
+            {guide.chapters.map((chapter) => (
               <li key={chapter.title}>
                 <strong>{chapter.title}.</strong> {chapter.text}
               </li>
             ))}
           </ol>
           <ul className='flex flex-col gap-2'>
-            {PLOT_GUIDE_INCLUDED.map((item) => (
+            {guide.included.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </Block>
         <Block title='איך מזמינים'>
           <ol className='flex flex-col gap-2'>
-            {PLOT_GUIDE_STEPS.map((step) => (
+            {guide.steps.map((step) => (
               <li key={step.title}>
                 <strong>{step.title}.</strong> {step.text}
               </li>
             ))}
           </ol>
         </Block>
-        <Block title={plotGuideAbout.title}>
-          <p className='text-body'>שירן גלעד. {plotGuideAbout.short}</p>
+        <Block title={guide.about.title}>
+          <p className='text-body'>שירן גלעד. {guide.about.short}</p>
         </Block>
         <Block title='שאלות נפוצות'>
-          {PLOT_GUIDE_FAQ.map((item) => (
+          {guide.faq.map((item) => (
             <div key={item.question}>
               <h3 className='text-h3'>{item.question}</h3>
               <p className='text-body text-ink-muted'>{item.answer}</p>
@@ -457,11 +475,11 @@ function plotGuidePage(): PrerenderedPage {
     jsonLd: [
       businessJsonLd(),
       serviceJsonLd({
-        name: plotGuideHero.name,
+        name: guide.hero.name,
         description,
-        path: PLOT_GUIDE_PATH,
-        faq: PLOT_GUIDE_FAQ,
-        price: PLOT_GUIDE_PRICE,
+        path: guide.path,
+        faq: guide.faq,
+        price: guide.price,
       }),
     ],
   };
@@ -481,7 +499,32 @@ export function staticPages(): PrerenderedPage[] {
     homePage(),
     ...SERVICE_PAGES.map(servicePage),
     planCheckPage(),
-    plotGuidePage(),
+    guidePage({
+      path: PLOT_GUIDE_PATH,
+      hero: plotGuideHero,
+      price: PLOT_GUIDE_PRICE,
+      orderHref: PLOT_GUIDE_ORDER_HREF,
+      questionsTitle: 'רגע לפני שחותמים',
+      questions: PLOT_GUIDE_QUESTIONS,
+      chapters: PLOT_GUIDE_CHAPTERS,
+      included: PLOT_GUIDE_INCLUDED,
+      steps: PLOT_GUIDE_STEPS,
+      about: plotGuideAbout,
+      faq: PLOT_GUIDE_FAQ,
+    }),
+    guidePage({
+      path: planChecklist.PLAN_CHECKLIST_PATH,
+      hero: planChecklist.planChecklistHero,
+      price: planChecklist.PLAN_CHECKLIST_PRICE,
+      orderHref: planChecklist.PLAN_CHECKLIST_ORDER_HREF,
+      questionsTitle: 'רגע לפני שמאשרים',
+      questions: planChecklist.PLAN_CHECKLIST_QUESTIONS,
+      chapters: planChecklist.PLAN_CHECKLIST_TOPICS,
+      included: planChecklist.PLAN_CHECKLIST_INCLUDED,
+      steps: planChecklist.PLAN_CHECKLIST_STEPS,
+      about: planChecklist.planChecklistAbout,
+      faq: planChecklist.PLAN_CHECKLIST_FAQ,
+    }),
     simplePage(
       '/services',
       'שירותים',

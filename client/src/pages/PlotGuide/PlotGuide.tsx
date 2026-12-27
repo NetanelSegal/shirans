@@ -1,14 +1,14 @@
 import { Check } from 'lucide-react';
 import { AboutShiran } from '@/components/Campaign/AboutShiran';
+import { BitSteps } from '@/components/Campaign/BitSteps';
 import { CampaignHeading } from '@/components/Campaign/CampaignHeading';
+import { GuideHero } from '@/components/Campaign/GuideHero';
 import { OrderButtons } from '@/components/Campaign/OrderButtons';
 import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
 import { QuestionPanel } from '@/components/Campaign/QuestionPanel';
 import { ReviewTiles } from '@/components/Campaign/ReviewTiles';
-import { BitSteps } from '@/components/PlotGuide/BitSteps';
-import { GUIDE_PAGES } from '@/components/PlotGuide/guidePages';
+import { GUIDE_COVER, GUIDE_PAGES } from '@/components/PlotGuide/guidePages';
 import { PlotFit } from '@/components/PlotGuide/PlotFit';
-import { PlotGuideHero } from '@/components/PlotGuide/PlotGuideHero';
 import PageSeo from '@/components/Seo/PageSeo';
 import { ServiceStructuredData } from '@/components/Seo/StructuredData';
 import { Carousel } from '@/components/ui/Carousel';
@@ -24,10 +24,12 @@ import {
   PLOT_GUIDE_FAQ,
   PLOT_GUIDE_INCLUDED,
   PLOT_GUIDE_ORDER_HREF,
+  PLOT_GUIDE_PAID_HREF,
   PLOT_GUIDE_PATH,
   PLOT_GUIDE_PAY_ID,
   PLOT_GUIDE_PRICE,
   PLOT_GUIDE_QUESTIONS,
+  PLOT_GUIDE_STEPS,
   plotGuideAbout,
   plotGuideClosing,
   plotGuideHero,
@@ -52,7 +54,15 @@ export default function PlotGuide() {
         price={PLOT_GUIDE_PRICE}
       />
 
-      <PlotGuideHero />
+      <GuideHero
+        id='plot-guide'
+        {...plotGuideHero}
+        price={PLOT_GUIDE_PRICE}
+        orderHref={PLOT_GUIDE_ORDER_HREF}
+        payHref={`#${PLOT_GUIDE_PAY_ID}`}
+        cover={GUIDE_COVER}
+        behind={[GUIDE_PAGES[0].url, GUIDE_PAGES[3].url]}
+      />
 
       <Section spacing='tight' aria-labelledby='plot-guide-questions'>
         <CampaignHeading id='plot-guide-questions'>רגע לפני שחותמים.</CampaignHeading>
@@ -136,7 +146,7 @@ export default function PlotGuide() {
 
       <Section id={PLOT_GUIDE_PAY_ID} spacing='tight' aria-labelledby='plot-guide-steps' className='scroll-mt-nav pt-0'>
         <CampaignHeading id='plot-guide-steps'>איך מזמינים?</CampaignHeading>
-        <BitSteps />
+        <BitSteps steps={PLOT_GUIDE_STEPS} paidHref={PLOT_GUIDE_PAID_HREF} />
       </Section>
 
       <Section spacing='tight' container='narrow' aria-labelledby='plot-guide-faq' className='pt-0'>
