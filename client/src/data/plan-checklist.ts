@@ -11,8 +11,9 @@ import { PHONE_DISPLAY, buildWhatsAppHref } from '@/constants/contact';
 export const PLAN_CHECKLIST_PATH = '/checklist';
 export const PLAN_CHECKLIST_PRICE = 99;
 
+/** For questions. Ordering goes through the form, so Shiran has every buyer's phone and email. */
 export const PLAN_CHECKLIST_ORDER_HREF = buildWhatsAppHref(
-  'היי שירן, אשמח להזמין את הצ׳ק־ליסט "מה לבדוק בתוכנית לפני שמאשרים" ב־99 ₪.',
+  'היי שירן, יש לי שאלה על הצ׳ק־ליסט "מה לבדוק בתוכנית לפני שמאשרים": ',
 );
 
 /** Sent after paying in Bit, so Shiran can match the payment and send the PDF. */
@@ -20,7 +21,7 @@ export const PLAN_CHECKLIST_PAID_HREF = buildWhatsAppHref(
   'היי שירן, העברתי 99 ₪ בביט עבור הצ׳ק־ליסט "מה לבדוק בתוכנית לפני שמאשרים". אשמח לקבל אותו. שם המשלם/ת: ',
 );
 
-/** Where the "pay in Bit" buttons jump to: the ordering steps. */
+/** Where the order buttons jump to: the order form, and after it the payment steps. */
 export const PLAN_CHECKLIST_PAY_ID = 'plan-checklist-pay';
 
 export const planChecklistHero = {
@@ -96,7 +97,7 @@ export const PLAN_CHECKLIST_DISCLAIMER =
 export const PLAN_CHECKLIST_STEPS = [
   { title: 'מעבירים 99 ₪ בביט', text: `פותחים את ביט ומעבירים למספר ${PHONE_DISPLAY}, שירן גלעד.` },
   { title: 'כותבים לי ששילמתם', text: 'לוחצים על הכפתור. ההודעה כבר כתובה, רק מוסיפים שם.' },
-  { title: 'מקבלים את הצ׳ק־ליסט', text: 'אני שולחת לכם את ה־PDF לוואטסאפ. פותחים אותו ליד התוכנית ומתחילים לסמן.' },
+  { title: 'מקבלים את הצ׳ק־ליסט', text: 'אני שולחת לכם את ה־PDF לוואטסאפ או למייל. פותחים אותו ליד התוכנית ומתחילים לסמן.' },
 ];
 
 export const planChecklistAbout = {
@@ -127,7 +128,7 @@ export const PLAN_CHECKLIST_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'מעבירים 99 ₪ בביט וכותבים לי בוואטסאפ, ואני שולחת לכם קובץ PDF, בגרסה לטלפון ובגרסה להדפסה. אין לכם ביט? כתבו לי ואשלח פרטים להעברה בנקאית.',
+    answer: 'משאירים שם, טלפון ומייל, מעבירים 99 ₪ בביט ולוחצים "שילמתי". אני שולחת לכם קובץ PDF, בגרסה לטלפון ובגרסה להדפסה. אין לכם ביט? כתבו לי ואשלח פרטים להעברה בנקאית.',
   },
   {
     question: 'אפשר שאת תבדקי את התוכנית שלנו?',
