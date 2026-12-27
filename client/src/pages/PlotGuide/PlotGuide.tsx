@@ -11,7 +11,6 @@ import { PlotFit } from '@/components/PlotGuide/PlotFit';
 import { PlotGuideHero } from '@/components/PlotGuide/PlotGuideHero';
 import PageSeo from '@/components/Seo/PageSeo';
 import { ServiceStructuredData } from '@/components/Seo/StructuredData';
-import { ButtonLink } from '@/components/ui/Button';
 import { Carousel } from '@/components/ui/Carousel';
 import { Faq } from '@/components/ui/Faq';
 import { Photo } from '@/components/ui/Photo';
@@ -78,10 +77,7 @@ export default function PlotGuide() {
 
       <Section spacing='tight' aria-labelledby='plot-guide-projects' className='pt-0'>
         <CampaignHeading id='plot-guide-projects'>בתים שתכננתי.</CampaignHeading>
-        <ProjectTiles />
-        <ButtonLink to='/projects' variant='text' arrow className='mt-6'>
-          לכל הפרויקטים
-        </ButtonLink>
+        <ProjectTiles linked={false} />
       </Section>
 
       <Section spacing='tight' aria-labelledby='plot-guide-inside' className='pt-0'>
