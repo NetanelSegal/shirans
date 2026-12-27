@@ -34,6 +34,53 @@ function windows(length: number): [number, number, number, number][] {
   });
 }
 
+/** Ground lines are drawn this far outside the walls, in metres, so they don't disappear into the navy of the house. */
+const LINE_GAP = 0.35;
+/** How far outside the plot the setback dimensions are drawn, in metres. */
+const DIMENSION_GAP = 1.4;
+const TICK = 0.5;
+
+const LINE_KEY = [
+  { label: 'קו מגרש', className: 'stroke-primary', strokeWidth: 4 },
+  { label: 'קו בניין', className: 'stroke-primary', strokeWidth: 2.5, strokeDasharray: '7 4' },
+];
+
+/** The four building lines, each running across the whole plot the way a survey map draws them. */
+function buildingLines(width: number, depth: number, w: number, d: number): [Point, Point][] {
+  const [x, y] = [w + LINE_GAP, d + LINE_GAP];
+  return [
+    [[-x, -depth / 2], [-x, depth / 2]],
+    [[x, -depth / 2], [x, depth / 2]],
+    [[-width / 2, -y], [width / 2, -y]],
+    [[-width / 2, y], [width / 2, y]],
+  ];
+}
+
+/** The two setbacks, measured outside the corner nearest the viewer: a line with end ticks, and where its number goes. */
+function dimensions(width: number, depth: number, w: number, d: number) {
+  const [x, y] = [width / 2 + DIMENSION_GAP, depth / 2 + DIMENSION_GAP];
+  return [
+    {
+      metres: side,
+      lines: [
+        [[w, y], [width / 2, y]],
+        [[w, y - TICK], [w, y + TICK]],
+        [[width / 2, y - TICK], [width / 2, y + TICK]],
+      ] as Point[][],
+      label: [(w + width / 2) / 2 - 0.6, y + 2.4] as Point,
+    },
+    {
+      metres: front,
+      lines: [
+        [[x, d], [x, depth / 2]],
+        [[x - TICK, d], [x + TICK, d]],
+        [[x - TICK, depth / 2], [x + TICK, depth / 2]],
+      ] as Point[][],
+      label: [x + 2.4, (d + depth / 2) / 2 - 0.6] as Point,
+    },
+  ];
+}
+
 function getVerdict(houseWidth: number): string {
   if (houseWidth < 7.5) return 'בית צר וארוך. מעט חדרים יפנו לגינה.';
   if (houseWidth < 10.5) return 'נכנס, אבל צריך לתכנן חכם.';
@@ -51,35 +98,69 @@ export function PlotFit() {
 
   return (
     <div className='grid overflow-hidden rounded-tile bg-surface-sunken lg:grid-cols-[1.5fr_1fr]'>
-      <svg
-        viewBox='-26 -20 52 37'
-        role='img'
-        aria-label={`מגרש ברוחב ${width} מטר, ובתוכו בית ברוחב ${house.width} מטר לכל היותר`}
-        className='h-auto w-full self-center p-2 md:p-6'
-      >
-        <polygon points={polygon(...rect(width, depth))} className='fill-surface-raised stroke-primary' strokeWidth={0.25} />
-        <polygon points={polygon([w, -d], [w, d], [w, d, HOUSE_HEIGHT], [w, -d, HOUSE_HEIGHT])} className='fill-primary-deep' />
-        <polygon points={polygon([-w, d], [w, d], [w, d, HOUSE_HEIGHT], [-w, d, HOUSE_HEIGHT])} className='fill-primary' />
-        {windows(house.depth).map(([start, end, low, high]) => (
+      <div className='flex flex-col p-4 md:p-8'>
+        <ul className='flex flex-wrap gap-x-6 gap-y-2 text-body font-semibold text-ink'>
+          {LINE_KEY.map(({ label, ...line }) => (
+            <li key={label} className='flex items-center gap-2.5'>
+              <svg aria-hidden viewBox='0 0 40 6' className='h-1.5 w-10'>
+                <line x1={0} x2={40} y1={3} y2={3} {...line} />
+              </svg>
+              {label}
+            </li>
+          ))}
+        </ul>
+        <svg
+          viewBox='-26 -20 52 40'
+          role='img'
+          aria-label={`מגרש ברוחב ${width} מטר עם קו מגרש וקווי בניין: ${side} מטר בצדדים, ${front} מטר מלפנים ומאחור. בתוכם נשאר בית ברוחב ${house.width} מטר לכל היותר`}
+          className='my-auto h-auto w-full'
+        >
+          <polygon points={polygon(...rect(width, depth))} className='fill-surface-raised stroke-primary' strokeWidth={0.5} />
+          {buildingLines(width, depth, w, d).map((line) => (
+            <polyline
+              key={polygon(...line)}
+              points={polygon(...line)}
+              className='fill-none stroke-primary'
+              strokeWidth={0.32}
+              strokeDasharray='1 0.55'
+            />
+          ))}
+          {dimensions(width, depth, w, d).map(({ metres, lines, label }) => {
+            const [x, y] = project(label).split(',');
+            return (
+              <g key={metres}>
+                {lines.map((line) => (
+                  <polyline key={polygon(...line)} points={polygon(...line)} className='fill-none stroke-primary' strokeWidth={0.18} />
+                ))}
+                <text x={x} y={y} dy='0.7' textAnchor='middle' fontSize={2.1} className='fill-ink font-bold'>
+                  {metres} מ׳
+                </text>
+              </g>
+            );
+          })}
+          <polygon points={polygon([w, -d], [w, d], [w, d, HOUSE_HEIGHT], [w, -d, HOUSE_HEIGHT])} className='fill-primary-deep' />
+          <polygon points={polygon([-w, d], [w, d], [w, d, HOUSE_HEIGHT], [-w, d, HOUSE_HEIGHT])} className='fill-primary' />
+          {windows(house.depth).map(([start, end, low, high]) => (
+            <polygon
+              key={`side-${start}-${low}`}
+              points={polygon([w, start, low], [w, end, low], [w, end, high], [w, start, high])}
+              className='fill-primary'
+            />
+          ))}
+          {windows(house.width).map(([start, end, low, high]) => (
+            <polygon
+              key={`garden-${start}-${low}`}
+              points={polygon([start, d, low], [end, d, low], [end, d, high], [start, d, high])}
+              className='fill-surface'
+            />
+          ))}
           <polygon
-            key={`side-${start}-${low}`}
-            points={polygon([w, start, low], [w, end, low], [w, end, high], [w, start, high])}
-            className='fill-primary'
+            points={polygon(...rect(house.width, house.depth, HOUSE_HEIGHT))}
+            className='fill-surface stroke-primary'
+            strokeWidth={0.2}
           />
-        ))}
-        {windows(house.width).map(([start, end, low, high]) => (
-          <polygon
-            key={`garden-${start}-${low}`}
-            points={polygon([start, d, low], [end, d, low], [end, d, high], [start, d, high])}
-            className='fill-surface'
-          />
-        ))}
-        <polygon
-          points={polygon(...rect(house.width, house.depth, HOUSE_HEIGHT))}
-          className='fill-surface stroke-primary'
-          strokeWidth={0.2}
-        />
-      </svg>
+        </svg>
+      </div>
       <div className='flex flex-col justify-center gap-5 bg-primary-deep p-6 text-on-dark md:p-8'>
         <p>
           <span className='block text-small'>רוחב הבית שנשאר</span>
