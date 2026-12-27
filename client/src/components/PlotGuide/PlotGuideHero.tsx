@@ -20,7 +20,7 @@ export function PlotGuideHero() {
           <RotatingHeadline id='plot-guide-title' name={plotGuideHero.name} questions={plotGuideHero.questions} />
         </div>
 
-        <div className='mx-auto my-8 w-44 sm:w-60 lg:row-span-2 lg:w-[min(24rem,48svh)]'>
+        <div className='mx-auto my-8 w-44 sm:w-60 lg:row-span-2 lg:w-[min(20rem,20vw,48svh)] lg:-translate-x-6'>
           <div className='relative aspect-[760/1076]'>
             <img src={behindLeft.url} alt='' className={`${PAGE} -translate-x-[38%] translate-y-[5%] -rotate-[9deg]`} />
             <img src={behindRight.url} alt='' className={`${PAGE} translate-x-[38%] translate-y-[5%] rotate-[9deg]`} />
