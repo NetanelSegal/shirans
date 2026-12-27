@@ -28,6 +28,7 @@ import {
   PLOT_GUIDE_PATH,
   PLOT_GUIDE_PRICE,
   PLOT_GUIDE_QUESTIONS,
+  PLOT_GUIDE_REFUND,
   PLOT_GUIDE_STEPS,
   plotGuideAbout,
   plotGuideHero,
@@ -440,6 +441,7 @@ function plotGuidePage(): PrerenderedPage {
               </li>
             ))}
           </ol>
+          <p>ביטולים והחזרים: {PLOT_GUIDE_REFUND}</p>
         </Block>
         <Block title={plotGuideAbout.title}>
           <p className='text-body'>שירן גלעד. {plotGuideAbout.short}</p>
