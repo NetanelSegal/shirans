@@ -1,5 +1,5 @@
 import type { FaqItem } from '@/components/ui/Faq';
-import { PHONE_DISPLAY, buildWhatsAppHref } from '@/constants/contact';
+import { buildWhatsAppHref } from '@/constants/contact';
 
 /**
  * "מה לבדוק בתוכנית לפני שמאשרים אותה": Shiran's paid checklist (PDF, 9 pages).
@@ -16,10 +16,8 @@ export const PLAN_CHECKLIST_ORDER_HREF = buildWhatsAppHref(
   'היי שירן, יש לי שאלה על הצ׳ק־ליסט "מה לבדוק בתוכנית לפני שמאשרים": ',
 );
 
-/** Sent after paying in Bit, so Shiran can match the payment and send the PDF. */
-export const PLAN_CHECKLIST_PAID_HREF = buildWhatsAppHref(
-  'היי שירן, העברתי 99 ₪ בביט עבור הצ׳ק־ליסט "מה לבדוק בתוכנית לפני שמאשרים". אשמח לקבל אותו. שם המשלם/ת: ',
-);
+/** Her fixed-amount payment page at Grow. The price is set there too: change both together. */
+export const PLAN_CHECKLIST_PAY_HREF = 'https://pay.grow.link/ODk2ODE~63e7146b0acbc1efd91a0060d82368f9-NDUyMDgwNQ';
 
 /** Where the order buttons jump to: the order form, and after it the payment steps. */
 export const PLAN_CHECKLIST_PAY_ID = 'plan-checklist-pay';
@@ -93,10 +91,9 @@ export const PLAN_CHECKLIST_INCLUDED = [
 export const PLAN_CHECKLIST_DISCLAIMER =
   'הצ׳ק־ליסט הוא מידע כללי, ולא תכנון או ייעוץ לבית מסוים. ההחלטות והאחריות עליהן הן שלכם, ולפני שמאשרים בודקים עם אנשי המקצוע שלכם.';
 
-/** Payment is a manual Bit transfer to Shiran's phone; there is no payment provider behind it. */
+/** Grow takes the payment and tells Shiran; she then sends the PDF herself. */
 export const PLAN_CHECKLIST_STEPS = [
-  { title: 'מעבירים 99 ₪ בביט', text: `פותחים את ביט ומעבירים למספר ${PHONE_DISPLAY}, שירן גלעד.` },
-  { title: 'כותבים לי ששילמתם', text: 'לוחצים על הכפתור. ההודעה כבר כתובה, רק מוסיפים שם.' },
+  { title: 'משלמים 99 ₪', text: 'בביט או בכרטיס אשראי, בעמוד תשלום מאובטח של Grow.' },
   { title: 'מקבלים את הצ׳ק־ליסט', text: 'אני שולחת לכם את ה־PDF לוואטסאפ או למייל. פותחים אותו ליד התוכנית ומתחילים לסמן.' },
 ];
 
@@ -128,7 +125,11 @@ export const PLAN_CHECKLIST_FAQ: FaqItem[] = [
   },
   {
     question: 'איך מקבלים אותו?',
-    answer: 'משאירים שם, טלפון ומייל, מעבירים 99 ₪ בביט ולוחצים "שילמתי". אני שולחת לכם קובץ PDF, בגרסה לטלפון ובגרסה להדפסה. אין לכם ביט? כתבו לי ואשלח פרטים להעברה בנקאית.',
+    answer: 'משאירים שם, טלפון ומייל ומשלמים 99 ₪ בעמוד מאובטח. אחרי התשלום אני שולחת לכם קובץ PDF, בגרסה לטלפון ובגרסה להדפסה.',
+  },
+  {
+    question: 'איך אפשר לשלם?',
+    answer: 'בביט, בכרטיס אשראי, ב־Apple Pay, ב־Google Pay או ב־PayBox. התשלום נעשה בעמוד של חברת הסליקה Grow, ופרטי הכרטיס לא מגיעים אליי.',
   },
   {
     question: 'אפשר שאת תבדקי את התוכנית שלנו?',

@@ -1,10 +1,10 @@
 import { Check } from 'lucide-react';
 import { AboutShiran } from '@/components/Campaign/AboutShiran';
-import { BitSteps } from '@/components/Campaign/BitSteps';
 import { CampaignHeading } from '@/components/Campaign/CampaignHeading';
 import { GuideHero } from '@/components/Campaign/GuideHero';
-import { OrderForm } from '@/components/Campaign/OrderForm';
 import { OrderButtons } from '@/components/Campaign/OrderButtons';
+import { OrderForm } from '@/components/Campaign/OrderForm';
+import { PaySteps } from '@/components/Campaign/PaySteps';
 import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
 import { QuestionPanel } from '@/components/Campaign/QuestionPanel';
 import { ReviewTiles } from '@/components/Campaign/ReviewTiles';
@@ -26,8 +26,8 @@ import {
   PLAN_CHECKLIST_FAQ,
   PLAN_CHECKLIST_INCLUDED,
   PLAN_CHECKLIST_ORDER_HREF,
-  PLAN_CHECKLIST_PAID_HREF,
   PLAN_CHECKLIST_PATH,
+  PLAN_CHECKLIST_PAY_HREF,
   PLAN_CHECKLIST_PAY_ID,
   PLAN_CHECKLIST_PRICE,
   PLAN_CHECKLIST_QUESTIONS,
@@ -41,7 +41,7 @@ import {
 /**
  * The landing page of Shiran's paid checklist for families about to approve a house plan: a
  * campaign page, in the look of /plot-guide. No download here:
- * the buyer leaves a phone and email, pays in Bit, and she sends the PDF herself.
+ * the buyer leaves a phone and email, pays on Grow's page, and she sends the PDF herself.
  */
 export default function PlanChecklist() {
   const meta = getPageMeta(PLAN_CHECKLIST_PATH);
@@ -167,7 +167,7 @@ export default function PlanChecklist() {
           price={PLAN_CHECKLIST_PRICE}
           helpHref={PLAN_CHECKLIST_ORDER_HREF}
         >
-          <BitSteps steps={PLAN_CHECKLIST_STEPS} paidHref={PLAN_CHECKLIST_PAID_HREF} />
+          <PaySteps steps={PLAN_CHECKLIST_STEPS} payHref={PLAN_CHECKLIST_PAY_HREF} price={PLAN_CHECKLIST_PRICE} />
         </OrderForm>
       </Section>
 

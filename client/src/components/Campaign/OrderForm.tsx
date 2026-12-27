@@ -27,7 +27,7 @@ type Status = 'idle' | 'sending' | 'sent' | 'failed';
 
 const storageKey = (id: string) => `order-sent:${id}`;
 
-/** Only a flag, never the details: a phone may reload the tab while the buyer is in the Bit app. */
+/** Only a flag, never the details: a phone may reload the tab while the buyer is paying. */
 function wasSent(id: string): boolean {
   try {
     return sessionStorage.getItem(storageKey(id)) === '1';
