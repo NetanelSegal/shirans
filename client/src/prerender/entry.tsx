@@ -425,7 +425,7 @@ function guidePage(guide: Guide): PrerenderedPage {
           <h1 className='text-h1'>{guide.hero.name}</h1>
           <p className='text-lead text-ink-muted'>{guide.hero.subtitle}</p>
           <p className='text-body'>
-            {guide.price} ₪. <a href={guide.orderHref}>להזמנה בוואטסאפ</a> או{' '}
+            {guide.price} ₪. <a href={guide.orderHref}>לשאלות בוואטסאפ</a> או{' '}
             <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
           </p>
         </header>

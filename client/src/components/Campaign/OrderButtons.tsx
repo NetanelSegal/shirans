@@ -5,17 +5,17 @@ import { PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
 interface OrderButtonsProps {
   href: string;
   label?: string;
-  /** An in-page anchor to the payment steps. When given, paying comes first and WhatsApp second. */
+  /** An in-page anchor to the order form. When given, ordering comes first and WhatsApp is for questions. */
   payHref?: string;
 }
 
-/** A campaign page's actions, always together and always on a dark band: pay (where the page has it), order on WhatsApp, or call. */
-export function OrderButtons({ href, payHref, label = payHref ? 'וואטסאפ' : 'להזמנה בוואטסאפ' }: OrderButtonsProps) {
+/** A campaign page's actions, always together and always on a dark band: order, WhatsApp, or call. */
+export function OrderButtons({ href, payHref, label = payHref ? 'שאלה בוואטסאפ' : 'להזמנה בוואטסאפ' }: OrderButtonsProps) {
   return (
     <div className='flex flex-wrap gap-3'>
       {payHref && (
         <a href={payHref} className={buttonStyles({ variant: 'light' })}>
-          לתשלום בביט
+          להזמנה
         </a>
       )}
       <ButtonLink to={href} variant={payHref ? 'outline' : 'light'}>
