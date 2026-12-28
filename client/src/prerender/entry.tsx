@@ -21,6 +21,7 @@ import {
   planCheckHero,
 } from '@/data/plan-check';
 import {
+  PLOT_GUIDE_ARTICLE_SLUG,
   PLOT_GUIDE_CHAPTERS,
   PLOT_GUIDE_FAQ,
   PLOT_GUIDE_INCLUDED,
@@ -30,6 +31,7 @@ import {
   PLOT_GUIDE_QUESTIONS,
   PLOT_GUIDE_REFUND,
   PLOT_GUIDE_STEPS,
+  plotGuideArticleBox,
   plotGuideAbout,
   plotGuideHero,
 } from '@/data/plot-guide';
@@ -730,6 +732,12 @@ export function articlePage(article: ArticleSummary): PrerenderedPage {
         <a href='/blog'>חזרה למרכז הידע</a>
         <h1 className='text-h1'>{article.title}</h1>
         <div dangerouslySetInnerHTML={{ __html: article.body ?? '' }} />
+        {article.slug === PLOT_GUIDE_ARTICLE_SLUG && (
+          <p>
+            {plotGuideArticleBox.title} {plotGuideArticleBox.text}{' '}
+            <a href={PLOT_GUIDE_PATH}>{plotGuideArticleBox.cta}</a>, {PLOT_GUIDE_PRICE} ₪.
+          </p>
+        )}
         {faq.length > 0 && (
           <section className='flex flex-col gap-4'>
             <h2 className='text-h2'>שאלות נפוצות</h2>

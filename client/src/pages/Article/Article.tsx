@@ -4,12 +4,14 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import PageSeo from '@/components/Seo/PageSeo';
 import { ArticleCard } from '@/components/Articles/ArticleCard';
+import { PlotGuideBox } from '@/components/Articles/PlotGuideBox';
 import { Faq } from '@/components/ui/Faq';
 import { Container, Section } from '@/components/ui/Section';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { ArticleDetailSkeleton } from '@/components/skeletons';
 import { BASE_URL } from '@/constants/urls';
 import { SITE_NAME } from '@/constants/pageMeta';
+import { PLOT_GUIDE_ARTICLE_SLUG } from '@/data/plot-guide';
 import { useArticle, useArticles } from '@/hooks/useArticles';
 import { articleDate } from '@/components/Articles/ArticleCard';
 
@@ -125,6 +127,11 @@ export default function Article() {
             className='article-body text-body text-ink-muted'
             dangerouslySetInnerHTML={{ __html: article.body }}
           />
+          {article.slug === PLOT_GUIDE_ARTICLE_SLUG && (
+            <div className='mt-12'>
+              <PlotGuideBox />
+            </div>
+          )}
         </Section>
 
         {article.faq.length > 0 && (

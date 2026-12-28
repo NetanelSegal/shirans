@@ -34,6 +34,15 @@ export const plotGuideHero = {
   subtitle: 'את הבית אפשר לתקן על הנייר. את המגרש כבר לא. מדריך של 30 עמודים שאומר לכם מה לבקש, ממי, ומה לעשות עם התשובה.',
 };
 
+/** The article that ends with a box offering the guide: same subject, same readers. */
+export const PLOT_GUIDE_ARTICLE_SLUG = 'buying-plot-checklist';
+
+export const plotGuideArticleBox = {
+  title: 'עומדים לחתום על מגרש?',
+  text: 'במדריך שלי, 30 עמודים, תמצאו מה לבקש, ממי, ומה לעשות עם התשובה.',
+  cta: 'למדריך',
+};
+
 /** What families ask themselves before they sign, and Shiran's answer under each. */
 export const PLOT_GUIDE_QUESTIONS = [
   {
