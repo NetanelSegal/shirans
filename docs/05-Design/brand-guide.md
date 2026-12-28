@@ -89,7 +89,7 @@ Cards of text, form fields and buttons keep their radius.
 
 ### Campaign pages are the exception
 
-A landing page promoted on its own (first: `/plan-check`, Dec 2026) is louder than the rest of the site, after Shiran found the quieter version dated. It uses the same navy, cream and Assistant, with two tokens of its own: `text-mega` (weight 800, the look of her post covers) and `rounded-tile` (28px, on big tiles and on the photos in them). Keep both off the regular pages.
+A landing page promoted on its own (`/plan-check` and `/plot-guide`, Dec 2026) is louder than the rest of the site, after Shiran found the quieter version dated. It uses the same navy, cream and Assistant, with two tokens of its own: `text-mega` (weight 800, the look of her post covers) and `rounded-tile` (28px, on big tiles and on the photos in them). Keep both off the regular pages.
 
 ### Hover zoom must be clipped
 

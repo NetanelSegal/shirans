@@ -1,21 +1,21 @@
-import type { ReactNode } from 'react';
-import { Check, Phone } from 'lucide-react';
+import { Check } from 'lucide-react';
+import { AboutShiran } from '@/components/Campaign/AboutShiran';
+import { CampaignHeading } from '@/components/Campaign/CampaignHeading';
+import { OrderButtons } from '@/components/Campaign/OrderButtons';
+import { QuestionCubes, type QuestionTile } from '@/components/Campaign/QuestionCubes';
 import { AisleSlider } from '@/components/PlanCheck/AisleSlider';
 import { HouseTour } from '@/components/PlanCheck/HouseTour';
 import { PlanCheckHero } from '@/components/PlanCheck/PlanCheckHero';
 import { PlanDrawing } from '@/components/PlanCheck/PlanDrawing';
-import { ProjectTiles } from '@/components/PlanCheck/ProjectTiles';
-import { QuestionCubes } from '@/components/PlanCheck/QuestionCubes';
-import { ReviewTiles } from '@/components/PlanCheck/ReviewTiles';
+import { ProjectTiles } from '@/components/Campaign/ProjectTiles';
+import { ReviewTiles } from '@/components/Campaign/ReviewTiles';
 import PageSeo from '@/components/Seo/PageSeo';
 import { ServiceStructuredData } from '@/components/Seo/StructuredData';
-import { ButtonLink, type ButtonVariant } from '@/components/ui/Button';
+import { ButtonLink } from '@/components/ui/Button';
 import { Faq } from '@/components/ui/Faq';
 import { Photo } from '@/components/ui/Photo';
 import { Section } from '@/components/ui/Section';
 import { ShekelAmount } from '@/components/ui/ShekelAmount';
-import { CountUp } from '@/components/ui/StatsBand';
-import { PHONE_DISPLAY, PHONE_HREF } from '@/constants/contact';
 import { getPageMeta } from '@/constants/pageMeta';
 import { SITE_IMAGES } from '@/constants/siteImages';
 import {
@@ -27,6 +27,7 @@ import {
   PLAN_CHECK_ORDER_HREF,
   PLAN_CHECK_PATH,
   PLAN_CHECK_PRICE,
+  PLAN_CHECK_QUESTIONS,
   PLAN_CHECK_STEPS,
   PLAN_NOTES,
   planCheckAbout,
@@ -35,39 +36,15 @@ import {
 } from '@/data/plan-check';
 import { cn } from '@/lib/cn';
 
-/** Shiran's own numbers (27.11.2026) and her Google rating, as on the about page. */
-const STATS = [
-  { value: 10, label: 'שנות ניסיון' },
-  { value: 40, prefix: '+', label: 'לקוחות מרוצים' },
-  { value: 5, suffix: '.0', label: 'דירוג בגוגל' },
+const [good, onSite, trust, fine, forgotten] = PLAN_CHECK_QUESTIONS;
+
+const QUESTION_TILES: QuestionTile[] = [
+  { item: good, image: SITE_IMAGES.openPlanLiving, big: true },
+  { item: onSite, tone: 'bg-primary text-on-dark' },
+  { item: trust, tone: 'bg-surface-raised text-ink' },
+  { item: fine, tone: 'bg-surface-sunken text-ink' },
+  { item: forgotten, image: SITE_IMAGES.kitchenIsland },
 ];
-
-/** The page's two actions, always together: order on WhatsApp, or call. */
-function OrderButtons({ tone }: { tone: 'light' | 'dark' }) {
-  const [order, call]: ButtonVariant[] = tone === 'dark' ? ['light', 'outline'] : ['primary', 'secondary'];
-  return (
-    <div className='flex flex-wrap gap-3'>
-      <ButtonLink to={PLAN_CHECK_ORDER_HREF} variant={order}>
-        להזמנה בוואטסאפ
-      </ButtonLink>
-      <ButtonLink to={PHONE_HREF} variant={call} aria-label={`התקשרו ${PHONE_DISPLAY}`} className='px-3.5'>
-        <Phone aria-hidden strokeWidth={1.75} className='size-5' />
-      </ButtonLink>
-    </div>
-  );
-}
-
-/** This page's section heading: heavy and tight, like the covers of Shiran's posts. */
-function Heading({ id, children, sub }: { id: string; children: ReactNode; sub?: string }) {
-  return (
-    <div className='mb-7 md:mb-12'>
-      <h2 id={id} className='text-balance text-h1 font-extrabold leading-none'>
-        {children}
-      </h2>
-      {sub && <p className='mt-4 max-w-measure text-lead text-ink-muted'>{sub}</p>}
-    </div>
-  );
-}
 
 const TILE = 'rounded-tile p-6 md:p-8';
 
@@ -92,64 +69,33 @@ export default function PlanCheck() {
       />
 
       <PlanCheckHero>
-        <OrderButtons tone='dark' />
+        <OrderButtons href={PLAN_CHECK_ORDER_HREF} />
       </PlanCheckHero>
 
       <Section spacing='tight' aria-labelledby='plan-check-questions'>
-        <Heading id='plan-check-questions'>תשאלו את עצמכם.</Heading>
-        <QuestionCubes />
+        <CampaignHeading id='plan-check-questions'>תשאלו את עצמכם.</CampaignHeading>
+        <QuestionCubes tiles={QUESTION_TILES} />
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-check-game' className='pt-0'>
-        <Heading id='plan-check-game' sub='מצאו אותן לפני שהן הופכות לקירות.'>
+        <CampaignHeading id='plan-check-game' sub='מצאו אותן לפני שהן הופכות לקירות.'>
           בבית הזה מסתתרות 5 בעיות.
-        </Heading>
+        </CampaignHeading>
         <HouseTour />
         <p className='mt-3 text-small text-ink-muted'>בית לדוגמה, להמחשה בלבד.</p>
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-check-about' className='pt-0'>
-        <div className='relative isolate flex min-h-[38rem] flex-col justify-end overflow-hidden rounded-tile text-on-dark lg:min-h-[44rem]'>
-          <Photo
-            image={SITE_IMAGES.shiranPortrait}
-            className='absolute inset-0 -z-20 size-full object-[50%_20%] lg:object-[50%_30%]'
-          />
-          <div
-            aria-hidden
-            className='absolute inset-0 -z-10 bg-gradient-to-t from-primary-deep via-primary-deep/60 via-45% to-transparent to-75%'
-          />
-          <div className='grid gap-6 p-6 md:p-10 lg:grid-cols-2 lg:items-end lg:gap-16'>
-            <div>
-              <p className='text-body font-semibold'>{planCheckAbout.title}</p>
-              <h2 id='plan-check-about' className='mt-1 text-mega'>
-                שירן גלעד
-              </h2>
-              <p className='mt-4 max-w-measure text-body text-on-dark/90'>{planCheckAbout.short}</p>
-            </div>
-            <dl className='grid grid-cols-3 gap-2 md:gap-3'>
-              {STATS.map((stat) => (
-                <div
-                  key={stat.label}
-                  className='flex flex-col-reverse justify-end gap-1 rounded-panel bg-white/15 p-3 backdrop-blur-md md:p-5'
-                >
-                  <dt className='text-small leading-tight'>{stat.label}</dt>
-                  <dd className='text-h2 font-extrabold leading-none'>
-                    <CountUp value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+        <AboutShiran id='plan-check-about' title={planCheckAbout.title} text={planCheckAbout.short} />
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-check-testimonials' className='pt-0'>
-        <Heading id='plan-check-testimonials'>משפחות מספרות.</Heading>
+        <CampaignHeading id='plan-check-testimonials'>משפחות מספרות.</CampaignHeading>
         <ReviewTiles />
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-check-projects' className='pt-0'>
-        <Heading id='plan-check-projects'>בתים שתכננתי.</Heading>
+        <CampaignHeading id='plan-check-projects'>בתים שתכננתי.</CampaignHeading>
         <ProjectTiles />
         <ButtonLink to='/projects' variant='text' arrow className='mt-6'>
           לכל הפרויקטים
@@ -157,7 +103,7 @@ export default function PlanCheck() {
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-check-receive' className='pt-0'>
-        <Heading id='plan-check-receive'>מה מקבלים?</Heading>
+        <CampaignHeading id='plan-check-receive'>מה מקבלים?</CampaignHeading>
         <div className='grid gap-3 md:gap-4 lg:grid-cols-3'>
           <div className={cn(TILE, 'flex flex-col justify-between gap-6 bg-surface-raised lg:col-span-2')}>
             <h3 className='text-h2 font-extrabold leading-none text-ink'>את התוכנית שלכם, מסומנת.</h3>
@@ -194,7 +140,7 @@ export default function PlanCheck() {
                 <ShekelAmount value={PLAN_CHECK_PRICE} className='text-mega' />
                 <p className='mt-3 text-balance text-lead'>{planCheckHero.credit}</p>
               </div>
-              <OrderButtons tone='dark' />
+              <OrderButtons href={PLAN_CHECK_ORDER_HREF} />
             </div>
             <div className='flex flex-col justify-between gap-6'>
               <ul className='flex flex-col gap-3'>
@@ -214,14 +160,14 @@ export default function PlanCheck() {
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-check-aisle' className='pt-0'>
-        <Heading id='plan-check-aisle' sub='הזיזו את האי, ותראו מה כמה סנטימטרים עושים.'>
+        <CampaignHeading id='plan-check-aisle' sub='הזיזו את האי, ותראו מה כמה סנטימטרים עושים.'>
           זה הבדל קטן. עד שגרים שם.
-        </Heading>
+        </CampaignHeading>
         <AisleSlider />
       </Section>
 
       <Section spacing='tight' aria-labelledby='plan-check-steps' className='pt-0'>
-        <Heading id='plan-check-steps'>מתי כדאי לבדוק?</Heading>
+        <CampaignHeading id='plan-check-steps'>מתי כדאי לבדוק?</CampaignHeading>
         <ul className='mb-3 grid gap-3 md:mb-4 md:grid-cols-3 md:gap-4'>
           {PLAN_CHECK_MOMENTS.map((moment) => (
             <li key={moment.title} className={cn(TILE, 'bg-surface-raised')}>
@@ -246,7 +192,7 @@ export default function PlanCheck() {
       </Section>
 
       <Section spacing='tight' container='narrow' aria-labelledby='plan-check-faq' className='pt-0'>
-        <Heading id='plan-check-faq'>שאלות נפוצות</Heading>
+        <CampaignHeading id='plan-check-faq'>שאלות נפוצות</CampaignHeading>
         <Faq items={PLAN_CHECK_FAQ} />
       </Section>
 
@@ -257,7 +203,7 @@ export default function PlanCheck() {
           <h2 id='plan-check-closing' className='max-w-4xl text-balance text-mega'>
             {planCheckClosing.title}
           </h2>
-          <OrderButtons tone='dark' />
+          <OrderButtons href={PLAN_CHECK_ORDER_HREF} />
         </div>
       </Section>
     </>

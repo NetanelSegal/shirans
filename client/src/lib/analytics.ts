@@ -14,6 +14,9 @@ import { envConfig, isPreviewDeploy } from '@/config/env';
 /** The event name Google uses for a lead, in both GA4 and GTM. */
 const LEAD_EVENT = 'generate_lead';
 
+/** GA4's own name for starting to pay. The payment itself happens on Grow's page, which the site can't see. */
+const CHECKOUT_EVENT = 'begin_checkout';
+
 export type LeadSource = 'contact_form' | 'cost_calculator';
 
 type DataLayerEntry = Record<string, unknown> | IArguments;
@@ -66,7 +69,7 @@ export function initAnalytics(): void {
   if (gtmId) startGtm(gtmId);
   else startGtag([ga4Id, adsId].filter(Boolean));
 
-  document.addEventListener('click', handleContactLinkClick, { capture: true });
+  document.addEventListener('click', handleLinkClick, { capture: true });
 }
 
 export type ContactChannelKind = 'whatsapp' | 'phone' | 'email';
@@ -79,21 +82,42 @@ function contactChannelOf(href: string): ContactChannelKind | null {
   return null;
 }
 
+/** A link to one of Shiran's fixed-price payment pages at Grow. */
+function isPaymentLink(href: string): boolean {
+  return href.startsWith('https://pay.grow.link/');
+}
+
 /**
- * One listener for every WhatsApp, call and email link on the site, so a new
- * button anywhere (a page, an article body, the footer) is measured without
+ * One listener for every WhatsApp, call, email and payment link on the site, so a
+ * new button anywhere (a page, an article body, the footer) is measured without
  * remembering to wire it. A link can name where it sits with
  * data-track-placement; otherwise the page path stands in.
  */
-function handleContactLinkClick(event: MouseEvent): void {
+function handleLinkClick(event: MouseEvent): void {
   const link = (event.target as Element | null)?.closest?.('a[href]');
   if (!link) return;
-  const channel = contactChannelOf(link.getAttribute('href') ?? '');
-  if (!channel) return;
+  const href = link.getAttribute('href') ?? '';
+  const channel = contactChannelOf(href);
+  if (!channel && !isPaymentLink(href)) return;
   const placement =
     link.closest('[data-track-placement]')?.getAttribute('data-track-placement') ??
     window.location.pathname;
-  trackContactClick(channel, placement);
+  if (channel) trackContactClick(channel, placement);
+  else trackPaymentClick(placement, Number(link.closest('[data-track-price]')?.getAttribute('data-track-price')));
+}
+
+/**
+ * Report a tap on a payment button. Not a sale: the buyer may still leave
+ * Grow's page without paying. The price comes from data-track-price.
+ */
+export function trackPaymentClick(placement: string, price: number): void {
+  if (!isEnabled()) return;
+  const params = { placement, currency: 'ILS', value: price };
+  if (envConfig.analytics.gtmId) {
+    window.dataLayer?.push({ event: CHECKOUT_EVENT, ...params });
+    return;
+  }
+  window.gtag?.('event', CHECKOUT_EVENT, params);
 }
 
 /**

@@ -20,6 +20,19 @@ import {
   planCheckAbout,
   planCheckHero,
 } from '@/data/plan-check';
+import {
+  PLOT_GUIDE_CHAPTERS,
+  PLOT_GUIDE_FAQ,
+  PLOT_GUIDE_INCLUDED,
+  PLOT_GUIDE_ORDER_HREF,
+  PLOT_GUIDE_PATH,
+  PLOT_GUIDE_PRICE,
+  PLOT_GUIDE_QUESTIONS,
+  PLOT_GUIDE_REFUND,
+  PLOT_GUIDE_STEPS,
+  plotGuideAbout,
+  plotGuideHero,
+} from '@/data/plot-guide';
 import { PRIVACY_INTRO, PRIVACY_SECTIONS, PRIVACY_UPDATED } from '@/data/privacy-policy';
 import { fallbackTestimonials } from '@/data/shiran.testimonials';
 import { EXPERIENCE_STATS, homeAbout, homeFaq, homeHero } from '@/data/home-content';
@@ -383,6 +396,79 @@ function planCheckPage(): PrerenderedPage {
   };
 }
 
+function plotGuidePage(): PrerenderedPage {
+  const { description } = getPageMeta(PLOT_GUIDE_PATH);
+  return {
+    path: PLOT_GUIDE_PATH,
+    html: render(
+      <>
+        <header className='flex flex-col gap-4'>
+          <h1 className='text-h1'>{plotGuideHero.name}</h1>
+          <p className='text-lead text-ink-muted'>{plotGuideHero.subtitle}</p>
+          <p className='text-body'>
+            {PLOT_GUIDE_PRICE} ₪. <a href={PLOT_GUIDE_ORDER_HREF}>לשאלות בוואטסאפ</a> או{' '}
+            <a href={PHONE_HREF}>{PHONE_DISPLAY}</a>
+          </p>
+        </header>
+        <Block title='רגע לפני שחותמים'>
+          <ul className='flex flex-col gap-2'>
+            {PLOT_GUIDE_QUESTIONS.map((item) => (
+              <li key={item.question}>
+                <strong>{item.question}</strong> {item.answer}
+              </li>
+            ))}
+          </ul>
+        </Block>
+        <Block title='מה יש במדריך'>
+          <ol className='flex flex-col gap-2'>
+            {PLOT_GUIDE_CHAPTERS.map((chapter) => (
+              <li key={chapter.title}>
+                <strong>{chapter.title}.</strong> {chapter.text}
+              </li>
+            ))}
+          </ol>
+          <ul className='flex flex-col gap-2'>
+            {PLOT_GUIDE_INCLUDED.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </Block>
+        <Block title='איך מזמינים'>
+          <ol className='flex flex-col gap-2'>
+            {PLOT_GUIDE_STEPS.map((step) => (
+              <li key={step.title}>
+                <strong>{step.title}.</strong> {step.text}
+              </li>
+            ))}
+          </ol>
+          <p>ביטולים והחזרים: {PLOT_GUIDE_REFUND}</p>
+        </Block>
+        <Block title={plotGuideAbout.title}>
+          <p className='text-body'>שירן גלעד. {plotGuideAbout.short}</p>
+        </Block>
+        <Block title='שאלות נפוצות'>
+          {PLOT_GUIDE_FAQ.map((item) => (
+            <div key={item.question}>
+              <h3 className='text-h3'>{item.question}</h3>
+              <p className='text-body text-ink-muted'>{item.answer}</p>
+            </div>
+          ))}
+        </Block>
+      </>,
+    ),
+    jsonLd: [
+      businessJsonLd(),
+      serviceJsonLd({
+        name: plotGuideHero.name,
+        description,
+        path: PLOT_GUIDE_PATH,
+        faq: PLOT_GUIDE_FAQ,
+        price: PLOT_GUIDE_PRICE,
+      }),
+    ],
+  };
+}
+
 function simplePage(path: StaticPagePath, crumb: string, body: ReactNode): PrerenderedPage {
   return {
     path,
@@ -397,6 +483,7 @@ export function staticPages(): PrerenderedPage[] {
     homePage(),
     ...SERVICE_PAGES.map(servicePage),
     planCheckPage(),
+    plotGuidePage(),
     simplePage(
       '/services',
       'שירותים',

@@ -13,17 +13,17 @@ import { splitProjectTitle } from '@/utils/projectTitle';
 export function ProjectTile({
   project,
   className,
+  linked = true,
 }: {
   project: ProjectResponse;
   className?: string;
+  /** False shows the photo and title only, on a page that shouldn't lead away. */
+  linked?: boolean;
 }) {
   const { name, tagline } = splitProjectTitle(project.title);
-  return (
-    <Link
-      to={`/projects/${project.id}`}
-      state={{ project }}
-      className={cn('group relative block aspect-[4/3] overflow-hidden bg-surface-sunken', className)}
-    >
+  const tileClass = cn('group relative block aspect-[4/3] overflow-hidden bg-surface-sunken', className);
+  const content = (
+    <>
       <Image
         draggable='false'
         className='size-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]'
@@ -41,10 +41,19 @@ export function ProjectTile({
           <h3 className='text-h3 font-normal text-balance text-on-dark'>{name}</h3>
           {tagline && <p className='text-small text-on-dark/75'>{tagline}</p>}
         </div>
-        <span className='inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-on-dark/50 transition-colors duration-300 group-hover:bg-on-dark group-hover:text-ink'>
-          <ArrowLeft className='size-4' strokeWidth={1.75} aria-hidden />
-        </span>
+        {linked && (
+          <span className='inline-flex size-10 shrink-0 items-center justify-center rounded-full border border-on-dark/50 transition-colors duration-300 group-hover:bg-on-dark group-hover:text-ink'>
+            <ArrowLeft className='size-4' strokeWidth={1.75} aria-hidden />
+          </span>
+        )}
       </div>
+    </>
+  );
+
+  if (!linked) return <div className={tileClass}>{content}</div>;
+  return (
+    <Link to={`/projects/${project.id}`} state={{ project }} className={tileClass}>
+      {content}
     </Link>
   );
 }

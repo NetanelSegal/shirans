@@ -116,6 +116,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://shiran-gilad.com/plot-guide</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://shiran-gilad.com/blog</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>monthly</changefreq>
@@ -173,6 +179,12 @@
   </url>
 
   <!-- Articles -->
+  <url>
+    <loc>https://shiran-gilad.com/blog/plan-check-before-approval</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
   <url>
     <loc>https://shiran-gilad.com/blog/building-price-per-meter</loc>
     <lastmod>2026-12-24</lastmod>

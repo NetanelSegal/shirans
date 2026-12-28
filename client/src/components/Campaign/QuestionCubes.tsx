@@ -2,32 +2,19 @@ import { useState } from 'react';
 import { Plus } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Photo } from '@/components/ui/Photo';
-import { SITE_IMAGES, type SiteImage } from '@/constants/siteImages';
-import { PLAN_CHECK_QUESTIONS } from '@/data/plan-check';
+import type { SiteImage } from '@/constants/siteImages';
 import { cn } from '@/lib/cn';
 
-type Question = (typeof PLAN_CHECK_QUESTIONS)[number];
-
-interface Tile {
-  item: Question;
+export interface QuestionTile {
+  item: { question: string; answer: string };
   /** A photo fills the tile, under a navy wash; without one the tile is a flat colour. */
   image?: SiteImage;
   tone?: string;
   big?: boolean;
 }
 
-const [good, onSite, trust, fine, forgotten] = PLAN_CHECK_QUESTIONS;
-
-const TILES: Tile[] = [
-  { item: good, image: SITE_IMAGES.openPlanLiving, big: true },
-  { item: onSite, tone: 'bg-primary text-on-dark' },
-  { item: trust, tone: 'bg-surface-raised text-ink' },
-  { item: fine, tone: 'bg-surface-sunken text-ink' },
-  { item: forgotten, image: SITE_IMAGES.kitchenIsland },
-];
-
 /** One question. Pressing it swaps the question for Shiran's answer, in place. */
-function QuestionTile({ item, image, tone, big }: Tile) {
+function Cube({ item, image, tone, big }: QuestionTile) {
   const [open, setOpen] = useState(false);
   return (
     <button
@@ -87,12 +74,12 @@ function QuestionTile({ item, image, tone, big }: Tile) {
   );
 }
 
-/** The questions people ask themselves about their plan, as big tiles that open to an answer. */
-export function QuestionCubes() {
+/** The questions people ask themselves, as big tiles that open to an answer. Five tiles fill the grid, one of them big. */
+export function QuestionCubes({ tiles }: { tiles: QuestionTile[] }) {
   const reduceMotion = useReducedMotion();
   return (
     <ul className='grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:grid-rows-2'>
-      {TILES.map((tile, index) => (
+      {tiles.map((tile, index) => (
         <motion.li
           key={tile.item.question}
           initial={reduceMotion ? false : { opacity: 0, y: 32 }}
@@ -101,7 +88,7 @@ export function QuestionCubes() {
           transition={{ duration: 0.7, delay: index * 0.06, ease: [0.23, 1, 0.32, 1] }}
           className={tile.big ? 'col-span-2 min-h-96 lg:row-span-2' : 'min-h-52 sm:min-h-80'}
         >
-          <QuestionTile {...tile} />
+          <Cube {...tile} />
         </motion.li>
       ))}
     </ul>
