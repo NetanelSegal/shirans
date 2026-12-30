@@ -16,6 +16,9 @@
 export const BASE_URL = 'https://shiran-gilad.com';
 const OG_LOCALE = 'he_IL';
 
+/** The element src/lib/pageData.ts reads; keep the two in step. */
+const PAGE_DATA_ID = 'page-data';
+
 /** `<` escaped so article text can never close the script tag early. */
 export const jsonForScript = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
 
@@ -71,6 +74,10 @@ export function buildHead(meta, { path, title, description, image, imageAlt, noI
 /**
  * The full HTML of one route. `template` is the untouched dist/index.html;
  * `page.prerendered` (from src/prerender/entry.tsx) adds the text and JSON-LD.
+ * `page.data` is the article or project itself, for the app's first render: the
+ * app replaces the text above as soon as it starts, and without the data it had
+ * only a loading skeleton to show until the API answered: an empty page, which
+ * is the likely cause of Google's "Soft 404" report of 2026-12-30.
  */
 export function renderPageHtml(template, meta, page, imageSize) {
   const { prerendered } = page;
@@ -88,6 +95,12 @@ export function renderPageHtml(template, meta, page, imageSize) {
       throw new Error('dist/index.html has no empty <div id="root"></div> to fill.');
     }
     html = html.replace('<div id="root"></div>', () => `<div id="root">${prerendered.html}</div>`);
+  }
+  if (page.data) {
+    html = html.replace(
+      '</body>',
+      () => `  <script type="application/json" id="${PAGE_DATA_ID}">${jsonForScript(page.data)}</script>\n</body>`,
+    );
   }
   return html;
 }
@@ -124,6 +137,11 @@ export function articleRoute(meta, article) {
       updatedAt: article.updatedAt,
       faq: article.faq,
     },
+    // The list endpoint has no body or FAQ, and the page can't render without them.
+    data:
+      typeof article.body === 'string' && Array.isArray(article.faq)
+        ? { type: 'article', article }
+        : undefined,
   };
 }
 
@@ -147,6 +165,7 @@ export function projectRoute(project, imageUrl) {
       description: project.description,
       imageUrl: imageUrl || undefined,
     },
+    data: { type: 'project', project },
   };
 }
 

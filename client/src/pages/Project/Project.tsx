@@ -23,21 +23,16 @@ export default function Project() {
   const { categoriesMap } = useCategoriesMap();
   const {
     project,
-    projectFromList,
     projectsLoading,
     directLoading,
     directErrorMessage,
   } = useProject(id);
 
-  if (projectsLoading && !projectFromList) {
+  if (!project && (projectsLoading || directLoading)) {
     return <ProjectDetailSkeleton />;
   }
 
-  if (directLoading) {
-    return <ProjectDetailSkeleton />;
-  }
-
-  if (directErrorMessage) {
+  if (!project && directErrorMessage) {
     return (
       <ErrorState
         message={directErrorMessage}
