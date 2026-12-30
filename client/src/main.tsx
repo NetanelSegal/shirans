@@ -11,6 +11,8 @@ import './index.css';
 import App from './App.tsx';
 import { envConfig } from '@/config/env';
 import { initAnalytics } from '@/lib/analytics';
+import { seedPageData } from '@/lib/pageData';
+import { queryClient } from '@/lib/queryClient';
 
 /**
  * Search engines and AI crawlers that run JavaScript (Googlebot, Bingbot…)
@@ -29,6 +31,7 @@ MotionGlobalConfig.skipAnimations =
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 initAnalytics();
+seedPageData(queryClient);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -46,6 +46,11 @@ export function shouldUseFallback(error: unknown): boolean {
   return false;
 }
 
+/** The API answered that the item doesn't exist, as opposed to not answering. */
+export function isNotFoundError(error: unknown): boolean {
+  return !!error && transformError(error).statusCode === HTTP_STATUS.NOT_FOUND;
+}
+
 /**
  * Map HTTP status code to user-friendly Hebrew message
  */

@@ -11,13 +11,14 @@ import { ArticleDetailSkeleton } from '@/components/skeletons';
 import { BASE_URL } from '@/constants/urls';
 import { SITE_NAME } from '@/constants/pageMeta';
 import { useArticle, useArticles } from '@/hooks/useArticles';
+import { isNotFoundError } from '@/utils/errorHandler';
 import { articleDate } from '@/components/Articles/ArticleCard';
 
 const plain = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
 
 export default function Article() {
   const { slug } = useParams<{ slug: string }>();
-  const { data: article, isLoading, isError } = useArticle(slug);
+  const { data: article, isLoading, isError, error } = useArticle(slug);
   const { data: all = [] } = useArticles();
 
   const more = useMemo(
@@ -66,7 +67,8 @@ export default function Article() {
     return { '@context': 'https://schema.org', '@graph': graph };
   }, [article]);
 
-  if (isError) return <Navigate to='/blog' replace />;
+  // With the page's own copy in hand (lib/pageData.ts), only a deleted article leaves the page.
+  if (isError && (!article || isNotFoundError(error))) return <Navigate to='/blog' replace />;
   if (isLoading || !article) return <ArticleDetailSkeleton />;
 
   const date = articleDate(article);

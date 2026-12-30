@@ -4,6 +4,12 @@
 # builds call the API directly and never hit this rule.
 /api/*  https://server-production-a5a6.up.railway.app/api/:splat  200
 
+# Project pages from before the move to the current database (2026), still known to
+# Google under their old ids. The other old ids belong to projects no longer shown,
+# and correctly get a 404.
+/projects/6723e461b0a875a1848156e9  /projects/cmlnw0f7f00038guc3bjqnjnn  301
+/projects/6723e461b0a875a1848156ea  /projects/cmlnw0g50000c8gucxzyfhgmh  301
+
 # App routes with no page file of their own. Every public page has one, written
 # at build time by scripts/generate-share-pages.mjs, and Netlify serves an existing
 # file before these rules. Project and article pages without a file (published since
@@ -13,7 +19,6 @@
 /admin/*  /index.html  200
 /login    /index.html  200
 /register /index.html  200
-/calculator/*  /index.html  200
 
 # Anything else is not a page. There is deliberately no `/*  /404.html  404` rule here:
 # Netlify already answers any path without a file, rule or function with dist/404.html

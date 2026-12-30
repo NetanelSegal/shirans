@@ -1,12 +1,14 @@
 import { useQuery } from '@tanstack/react-query';
 import { fetchProject } from '@/services/projects.service';
-import { transformError } from '@/utils/errorHandler';
+import { isNotFoundError, transformError } from '@/utils/errorHandler';
 import { getClientErrorMessage } from '@/constants/errorMessages';
 import { queryKeys } from '@/constants/queryKeys';
 import { useProjects } from '@/hooks/useProjects';
 
 /**
  * Resolves a project from the list cache when possible, otherwise fetches by id.
+ * On a direct visit `directProject` starts as the copy that came with the page's
+ * HTML (lib/pageData.ts), so there is a project to show before the API answers.
  */
 export function useProject(projectId: string | undefined) {
   const { projects, isLoading: projectsLoading } = useProjects();
@@ -30,14 +32,15 @@ export function useProject(projectId: string | undefined) {
     enabled: detailFetchEnabled,
   });
 
-  const project = projectFromList ?? directProject ?? null;
+  // The HTML's copy may outlive the project: a 404 from the API wins over it.
+  const project =
+    projectFromList ?? (isNotFoundError(directError) ? null : directProject) ?? null;
   const directErrorMessage = directError
     ? getClientErrorMessage(transformError(directError).errorKey)
     : null;
 
   return {
     project,
-    projectFromList,
     projectsLoading,
     directLoading,
     directErrorMessage,
