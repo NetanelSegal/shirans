@@ -44,32 +44,6 @@ import p2_img31 from './project2/images/31_desktop.webp';
 import p2_imgMain from './project2/images/main_desktop.webp';
 import p2_plan1 from './project2/plans/1_desktop.webp';
 
-// ========== PROJECT 3 ==========
-import p3_img1 from './project3/images/1_desktop.webp';
-import p3_img2 from './project3/images/2_desktop.webp';
-import p3_img3 from './project3/images/3_desktop.webp';
-import p3_img4 from './project3/images/4_desktop.webp';
-import p3_img5 from './project3/images/5_desktop.webp';
-import p3_img6 from './project3/images/6_desktop.webp';
-import p3_img7 from './project3/images/7_desktop.webp';
-import p3_img8 from './project3/images/8_desktop.webp';
-import p3_img9 from './project3/images/9_desktop.webp';
-import p3_imgMain from './project3/images/main_desktop.webp';
-import p3_plan1 from './project3/plans/1_desktop.webp';
-import p3_plan2 from './project3/plans/2_desktop.webp';
-
-// ========== PROJECT 4 ==========
-import p4_img1 from './project4/images/1_desktop.webp';
-import p4_img2 from './project4/images/2_desktop.webp';
-import p4_img3 from './project4/images/3_desktop.webp';
-import p4_img4 from './project4/images/4_desktop.webp';
-import p4_img5 from './project4/images/5_desktop.webp';
-import p4_img6 from './project4/images/6_desktop.webp';
-import p4_img7 from './project4/images/7_desktop.webp';
-import p4_img8 from './project4/images/8_desktop.webp';
-import p4_imgMain from './project4/images/main_desktop.webp';
-import p4_plan1 from './project4/plans/2_desktop.webp';
-
 // ========== PROJECT 5 ==========
 import p5_img1 from './project5/images/1_desktop.webp';
 import p5_img2 from './project5/images/2_desktop.webp';
@@ -135,9 +109,14 @@ function buildMedia(
 }
 
 // ========== EXPORTS ==========
+/**
+ * Shown when the API can't be reached. The ids are the ones in the database: with
+ * the old '1' to '6', the links here led to addresses the server answers with a
+ * 404, and Google listed them as missing pages (2026-12-30).
+ */
 export const projects: ProjectResponse[] = [
   {
-    id: '1',
+    id: 'cmlnw0f7f00038guc3bjqnjnn',
     title: 'תכנון ובנייה של בית מגורים לזוג צעיר במושב ילדותם',
     categories: ['privateHouses'],
     description: `זוג צעיר ומקסים הגיע למשרדי לאחר תהליך כואב ומתסכל עם אדריכלית קודמת, שלא הצליחה לפתור את האתגרים שעמדו בפניהם.
@@ -156,7 +135,7 @@ export const projects: ProjectResponse[] = [
     favourite: true,
   },
   {
-    id: '2',
+    id: 'cmlnw0g50000c8gucxzyfhgmh',
     title: 'משפחה, חיבור ועיצוב שמספר סיפור',
     categories: ['privateHouses'],
     description: `זוג צעיר ומקסים, שכבר זכיתי לתכנן עבורם את ביתם הראשון, פנו אליי שוב עם בקשה ייחודית ומלאת משמעות: לתכנן ולעצב עבורם בית חדש, מחובר לבית של אמא אך עם כניסה נפרדת ועצמאות מלאה.
@@ -206,69 +185,7 @@ export const projects: ProjectResponse[] = [
     favourite: true,
   },
   {
-    id: '3',
-    title: 'בית של חלומות, בים של חיים - מחכה להתגשם',
-    categories: ['privateHouses'],
-    description: `זוג מקסים עם ארבעה ילדים פנה אליי ללוות אותם בתכנון בית חלומותיהם בפרדס חנה הכפרית. 
-אחרי שנים של חיסכון ועבודה קשה, הם היו מוכנים להגשים את חלומם ולבנות בית פרטי, מרווח ומותאם בדיוק לצרכיהם.
-בית רחב ידיים, עם חדר לכל ילד, מרחב אישי לצד אזורים משפחתיים מחבקים, וחיבור טבעי בין הפנים לחוץ. התכנון שם דגש על אור, אוויר, זרימה טבעית ונוחות מקסימלית - בית שמרגיש חם, פונקציונלי ומלא השראה.
-בעקבות המצב הביטחוני בארץ, הפרויקט טרם הסתיים, אך התכנון כבר מוכן ומחכה לרגע שבו המשפחה תוכל סוף סוף לראות את החלום שלהם קורם עור וגידים
-זהו בית של אהבה, שורשים, התחלה חדשה - ומקום שבו כל דלת שנפתחת תספר על העתיד שנבנה כאן, ביום הנכון.`,
-    media: buildMedia('p3', {
-      main: p3_imgMain,
-      images: [
-        p3_img1,
-        p3_img2,
-        p3_img3,
-        p3_img4,
-        p3_img5,
-        p3_img6,
-        p3_img7,
-        p3_img8,
-        p3_img9,
-      ],
-      plans: [p3_plan1, p3_plan2],
-    }),
-    location: 'פרדס חנה',
-    client: 'זוג + 4',
-    isCompleted: false,
-    constructionArea: 160,
-    favourite: true,
-  },
-  {
-    id: '4',
-    categories: ['privateHouses'],
-    client: 'זוג + 2',
-    isCompleted: true,
-    constructionArea: 130,
-    favourite: true,
-    location: 'גן שורק',
-    title: 'להעניק חיים חדשים לבית של סבתא',
-    description: `יש בתים שמספרים היסטוריה, שנושאים איתם זיכרונות, דור אחרי דור. הזוג המקסים הזה, יחד עם שני ילדיהם, קיבלו לידיהם את ביתה הישן של סבתא - בית בן 100 שנה, מלא באופי, אבל גם במציאות לא פשוטה: קירות מתפוררים, גג לא יציב וחללים צפופים שלא תואמים את צורכי המשפחה המודרנית.
-החלום שלהם היה ברור - להפיח חיים חדשים בבית הזה, לשמר את הנשמה שבו, אבל להפוך אותו לבית מרווח, מואר ופונקציונלי שיתאים לשגרת החיים שלהם. תכננתי עבורם בית שעונה בדיוק על הצרכים שלהם: לכל ילד חדר משלו, משרד ביתי שישתלב בנוחות בחלל, מרפסת רחבה שפונה אל הנוף המרהיב של גן שורק, ושילוב חכם בין ישן לחדש - בין זיכרונות העבר לאורח החיים העכשווי.
-זהו פרויקט שמביא איתו לא רק תכנון ועיצוב, אלא גם רגש עמוק וכבוד לשורשים המשפחתיים. בית חדש שקם מתוך הישן, עם כל מה שחשוב באמת: מרחב, אור, אוויר - והרבה אהבה.
-`,
-    media: buildMedia('p4', {
-      main: p4_imgMain,
-      images: [
-        p4_img1,
-        p4_img2,
-        p4_img3,
-        p4_img4,
-        p4_img5,
-        p4_img6,
-        p4_img7,
-        p4_img8,
-      ],
-      plans: [p4_plan1],
-      videos: [
-        'https://www.youtube.com/embed/XPgwUDZXKkk',
-        'https://www.youtube.com/embed/Kn7jyqiiHck',
-      ],
-    }),
-  },
-  {
-    id: '5',
+    id: 'cmlnw0ixy001z8guc51cux5lf',
     categories: ['privateHouses'],
     client: 'זוג',
     isCompleted: true,
@@ -285,7 +202,7 @@ export const projects: ProjectResponse[] = [
     }),
   },
   {
-    id: '6',
+    id: 'cmlnw0jv500258gucaexeh35p',
     categories: ['privateHouses'],
     client: 'דירת שותפים',
     isCompleted: true,

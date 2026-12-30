@@ -13,6 +13,10 @@ async function getFileProjects(): Promise<ProjectResponse[]> {
   return projects;
 }
 
+/** A project from the file, not the API (`buildMedia` in data/shiran.projects.ts names its media). */
+export const isBackupProject = (project: ProjectResponse) =>
+  project.media.some((item) => item.id.startsWith('static-'));
+
 /** When the API sent the project; it does, though the shared type leaves it out. */
 const createdAt = (project: LegacyProjectPayload) =>
   (project as LegacyProjectPayload & { createdAt?: string }).createdAt ?? '';
@@ -64,22 +68,10 @@ export async function fetchProject(id: string): Promise<ProjectResponse> {
     }
     return project;
   }
-  const fallbackProjects = await getFileProjects();
-  const fallback = fallbackProjects.find((p) => p.id === id);
-  if (!fallback) {
-    const { data } = await apiClient.get<LegacyProjectPayload>(
-      urls.singleProject,
-      {
-        params: { id },
-      },
-    );
-    return normalizeProjectResponse(data);
-  }
-  const { data } = await fetchWithFallback(async () => {
-    const res = await apiClient.get<LegacyProjectPayload>(urls.singleProject, {
-      params: { id },
-    });
-    return normalizeProjectResponse(res.data);
-  }, fallback);
-  return data;
+  // No backup copy here: useProject already finds it in the list when the API is
+  // down, and a project the API says is gone must not come back from the file.
+  const { data } = await apiClient.get<LegacyProjectPayload>(urls.singleProject, {
+    params: { id },
+  });
+  return normalizeProjectResponse(data);
 }

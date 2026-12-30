@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
-import { fetchProject } from '@/services/projects.service';
+import { fetchProject, isBackupProject } from '@/services/projects.service';
 import { isNotFoundError, transformError } from '@/utils/errorHandler';
 import { getClientErrorMessage } from '@/constants/errorMessages';
 import { queryKeys } from '@/constants/queryKeys';
@@ -32,9 +32,13 @@ export function useProject(projectId: string | undefined) {
     enabled: detailFetchEnabled,
   });
 
-  // The HTML's copy may outlive the project: a 404 from the API wins over it.
+  // The HTML's copy may outlive the project: a 404 from the API wins over it. It is
+  // newer than the backup list shown when the API is down, so it wins over that.
+  const pageCopy = isNotFoundError(directError) ? null : directProject;
   const project =
-    projectFromList ?? (isNotFoundError(directError) ? null : directProject) ?? null;
+    projectFromList && !(pageCopy && isBackupProject(projectFromList))
+      ? projectFromList
+      : (pageCopy ?? null);
   const directErrorMessage = directError
     ? getClientErrorMessage(transformError(directError).errorKey)
     : null;
