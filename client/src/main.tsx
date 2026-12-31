@@ -8,7 +8,7 @@ import '@fontsource/assistant/600.css';
 import '@fontsource/assistant/700.css';
 import '@fontsource/assistant/800.css';
 import './index.css';
-import App from './App.tsx';
+import App, { preloadPage } from './App.tsx';
 import { envConfig } from '@/config/env';
 import { initAnalytics } from '@/lib/analytics';
 import { seedPageData } from '@/lib/pageData';
@@ -33,8 +33,32 @@ MotionGlobalConfig.skipAnimations =
 initAnalytics();
 seedPageData(queryClient);
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const root = document.getElementById('root')!;
+
+const render = () =>
+  createRoot(root).render(
+    <StrictMode>
+      <App />
+    </StrictMode>,
+  );
+
+/**
+ * The first render replaces the text that came with the HTML, so it waits for
+ * the page's own code. Rendering sooner left an empty page with a loader, and a
+ * crawler that looked at that moment found no content ("Soft 404", 2026-12-30).
+ * If the code can't be loaded even on a second try, the text stays: more use to
+ * a reader than an error screen.
+ */
+async function start() {
+  if (root.hasChildNodes()) {
+    try {
+      await preloadPage(location.pathname).catch(() => preloadPage(location.pathname));
+    } catch (error) {
+      console.error('Could not load the page code', error);
+      return;
+    }
+  }
+  render();
+}
+
+void start();
