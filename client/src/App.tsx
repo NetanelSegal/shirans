@@ -1,10 +1,11 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, matchRoutes, RouterProvider } from 'react-router-dom';
 import { lazy, Suspense, useEffect } from 'react';
 import { QueryClientProvider } from '@tanstack/react-query';
 import ScreenProvider from './contexts/ScreenProvider';
 import { AuthProvider } from './contexts/AuthContext';
 import { HelmetProvider } from 'react-helmet-async';
 import { queryClient } from './lib/queryClient';
+import { lazyPage, type LazyPage } from './lib/lazyPage';
 import { ProtectedRoute } from './components/Auth/ProtectedRoute'; // Import ProtectedRoute
 import Layout from './components/Layout';
 import PageLoader from './components/Loader/PageLoader';
@@ -16,14 +17,14 @@ import { USE_FILE_DATA } from './constants/dataSource';
 import { SERVICE_PAGES } from './data/service-pages';
 import { SITE_CONFIG } from './constants/siteConfig';
 
-const Home = lazy(() => import('./pages/Home'));
-const Process = lazy(() => import('./pages/Process'));
-const Services = lazy(() => import('./pages/Services'));
-const Projects = lazy(() => import('./pages/Projects'));
-const Project = lazy(() => import('./pages/Project'));
-const NotFound = lazy(() => import('./pages/NotFound/NotFound'));
-const Login = lazy(() => import('./pages/Auth/Login'));
-const Register = lazy(() => import('./pages/Auth/Register'));
+const Home = lazyPage(() => import('./pages/Home'));
+const Process = lazyPage(() => import('./pages/Process'));
+const Services = lazyPage(() => import('./pages/Services'));
+const Projects = lazyPage(() => import('./pages/Projects'));
+const Project = lazyPage(() => import('./pages/Project'));
+const NotFound = lazyPage(() => import('./pages/NotFound/NotFound'));
+const Login = lazyPage(() => import('./pages/Auth/Login'));
+const Register = lazyPage(() => import('./pages/Auth/Register'));
 const Dashboard = lazy(() => import('./pages/Admin/Dashboard'));
 const Overview = lazy(() => import('./pages/Admin/Overview'));
 const ProjectsManagement = lazy(() => import('./pages/Admin/ProjectsManagement'));
@@ -31,17 +32,17 @@ const CategoriesManagement = lazy(() => import('./pages/Admin/CategoriesManageme
 const TestimonialsManagement = lazy(() => import('./pages/Admin/TestimonialsManagement'));
 const ContactsManagement = lazy(() => import('./pages/Admin/ContactsManagement'));
 const UsersManagement = lazy(() => import('./pages/Admin/UsersManagement'));
-const LandingCalculator = lazy(() => import('./pages/LandingCalculator'));
-const CalculatorResult = lazy(() => import('./pages/CalculatorResult'));
-const About = lazy(() => import('./pages/About'));
-const Contact = lazy(() => import('./pages/Contact'));
-const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
-const Blog = lazy(() => import('./pages/Blog'));
-const Article = lazy(() => import('./pages/Article'));
-const PlanCheck = lazy(() => import('./pages/PlanCheck'));
-const PlotGuide = lazy(() => import('./pages/PlotGuide'));
-const PlanChecklist = lazy(() => import('./pages/PlanChecklist'));
-const Privacy = lazy(() => import('./pages/Privacy'));
+const LandingCalculator = lazyPage(() => import('./pages/LandingCalculator'));
+const CalculatorResult = lazyPage(() => import('./pages/CalculatorResult'));
+const About = lazyPage(() => import('./pages/About'));
+const Contact = lazyPage(() => import('./pages/Contact'));
+const ServiceDetail = lazyPage(() => import('./pages/ServiceDetail'));
+const Blog = lazyPage(() => import('./pages/Blog'));
+const Article = lazyPage(() => import('./pages/Article'));
+const PlanCheck = lazyPage(() => import('./pages/PlanCheck'));
+const PlotGuide = lazyPage(() => import('./pages/PlotGuide'));
+const PlanChecklist = lazyPage(() => import('./pages/PlanChecklist'));
+const Privacy = lazyPage(() => import('./pages/Privacy'));
 const ArticlesManagement = lazy(() => import('./pages/Admin/ArticlesManagement'));
 const CalculatorLeadsManagement = lazy(
   () => import('./pages/Admin/CalculatorLeadsManagement')
@@ -186,6 +187,13 @@ export const appRoutes = [
     notNavigateable: true,
   },
 ];
+
+/** Fetches the code of the public page at `pathname`, so its first render has no loader. */
+export async function preloadPage(pathname: string): Promise<void> {
+  const routes = appRoutes.map(({ path, element }) => ({ path, element }));
+  const element = matchRoutes(routes, pathname)?.at(-1)?.route.element;
+  await (element?.type as LazyPage | undefined)?.preload();
+}
 
 const router = createBrowserRouter([
   {

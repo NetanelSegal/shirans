@@ -75,8 +75,9 @@ export {
  *
  * This is a plain, readable version of each page built from the same data
  * files the React pages render, not a copy of their layout. The app replaces
- * it with `createRoot().render()` as soon as it starts, so it only shows for
- * the moment before the script runs, and never needs to match the React tree.
+ * it with `createRoot().render()` once the page's own code has loaded (see
+ * main.tsx), so it shows only until then, and never needs to match the React
+ * tree.
  */
 
 export interface PrerenderedPage {
